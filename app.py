@@ -31,6 +31,7 @@ import news_brief
 import pages_extra
 import pages_fno
 import pages_traders
+import live_rank
 
 DATA_FILE = Path(__file__).with_name("picks.json")
 
@@ -280,7 +281,7 @@ st.sidebar.caption(f"Data file: {DATA_FILE.name}\nResearch snapshot as of {data[
 # sources. Each source keeps its own cache time (Upstox ~1 min, Yahoo 2 min, news 5 min), so a
 # refresh never calls a source more often than that. "Refresh now" clears those caches.
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-AR_OPTIONS = {"Off": 0, "30 seconds": 30, "1 minute": 60, "2 minutes": 120, "5 minutes": 300}
+AR_OPTIONS = {"Off": 0, "30 seconds": 30, "1 minute": 60, "2 minutes": 120, "5 minutes": 300, "15 minutes": 900}
 st.sidebar.header("Auto refresh")
 ar_label = st.sidebar.selectbox("Refresh every", list(AR_OPTIONS), index=2, key="ar_every",
                                 help="Re-fetches live prices, global markets and news on this timer. "
@@ -848,8 +849,90 @@ def render_trade_plan(p: dict, s: intraday.Setup | None):
                    "(dotted), and the plan's stop and targets (dashed). Triangles mark entries, crosses exits.")
 
 
+
+@st.cache_data(ttl=600, show_spinner=False)
+def get_pick_prices(syms_json: str) -> dict:
+    """Daily % move for picks and peers from Yahoo Finance (used when no Upstox token is set)."""
+    syms = json.loads(syms_json)
+    df, _ = ld.fetch_global({s: f"{s}.NS" for s in syms})
+    if df.empty:
+        return {}
+    return {r.ticker[:-3]: (r.last, r.chg_pct) for r in df.itertuples()}
+
+
+def global_ticker_map() -> dict:
+    tk = dict(data.get("global_tickers", {}))
+    tk.update({f"ADR {a['adr']}": a["adr"] for a in data.get("adrs", [])})
+    for reg in REGIONS.values():
+        for n, t in reg["indices"].items():
+            if t not in tk.values():
+                tk[n] = t
+    for n, t in EXTRA_TICKERS.items():
+        if t not in tk.values():
+            tk[n] = t
+    return tk
+
+
+def render_live_ranking(picks: list[dict], tr_rows: list[dict]):
+    cur = live_rank.slot(now_ist)
+    st.subheader("Live ranking: picks re-scored every 15 minutes")
+    cache = st.session_state.get("_live_rank")
+    if cache is None or cache[0] != cur or st.session_state.get("_live_rank_force"):
+        syms = sorted({s for p in picks for s in [pick_symbol(p)] + p.get("peer_symbols", [])})
+        prices = get_pick_prices(json.dumps(syms))
+        prices.update({k: v for k, v in live_px.items() if v and v[1] is not None})
+        gl, _ = get_global(json.dumps(global_ticker_map())) if use_global else (pd.DataFrame(), [])
+        gl_map = {r.ticker: r for r in gl.itertuples()} if not gl.empty else {}
+        df = live_rank.rank(picks, all_news, REGIONS, gl_map, prices, tr_rows, now_ist)
+        st.session_state["_live_rank"] = (cur, df, now_ist)
+        st.session_state["_live_rank_force"] = False
+    _, df, at = st.session_state["_live_rank"]
+    if df.empty:
+        st.caption("No data to rank yet.")
+        return
+    st.session_state["_live_rank_order"] = list(df[df["Pick"] == "★"]["Stock"])
+    nxt = (dt.datetime.strptime(cur, "%Y-%m-%d %H:%M") + dt.timedelta(minutes=live_rank.SLOT_MIN)).strftime("%H:%M")
+    a, b = st.columns([4, 1])
+    a.caption(f"Scored at {at:%H:%M} IST from live news, global cues, today's price move, trader setups and the "
+              f"research bias. Next re-score at {nxt} IST (the page must be open; keep Auto refresh on).")
+    if b.button("Re-score now", icon=":material/refresh:", key="rank_now"):
+        st.session_state["_live_rank_force"] = True
+        st.rerun()
+    flips = df[df["Bias flipped"]]
+    if not flips.empty:
+        st.warning("Live signals now disagree with the research bias for: " + ", ".join(
+            f"**{r['Stock']}** ({r['Research bias']} → {r['Live bias']})" for r in flips.to_dict("records")),
+            icon=":material/swap_vert:")
+    picks_df = df[df["Pick"] == "★"]
+    top = picks_df.head(3)
+    cols = st.columns(len(top) or 1)
+    for col, r in zip(cols, top.to_dict("records")):
+        lb = r["Live bias"]
+        col.metric(f"#{r['Rank']} {r['Stock']}", f"{r['Score']:+.2f}", lb,
+                   delta_color="normal" if lb == "Upside" else "inverse" if lb == "Downside" else "off",
+                   help=r["Drivers"])
+    peers = df[(df["Pick"] == "peer") & (df["Score"].abs() >= 2.5)]
+    if not peers.empty:
+        st.info("New candidates from the picks' sector peers with strong live signals: " + ", ".join(
+            f"**{r['Stock']}** {r['Live bias'].lower()} ({r['Score']:+.1f})" for r in peers.head(5).to_dict("records")),
+            icon=":material/new_releases:")
+    show = st.segmented_control("Rank", ["Picks", "Picks and peers"], default="Picks", key="rank_scope")
+    view_df = picks_df if show != "Picks and peers" else df
+    cols_out = ["Rank", "Stock", "Pick", "Research bias", "Live bias", "Score", "News", "Headlines", "Global",
+                "Price %", "Setups", "Drivers", "Top headline"]
+    def paint(row):
+        c = {"Upside": "rgba(46,158,91,0.18)", "Downside": "rgba(209,69,59,0.22)"}.get(row["Live bias"], "")
+        return [f"background-color: {c}" if c else ""] * len(row)
+    st.dataframe(view_df[cols_out].style.apply(paint, axis=1).format(
+        {"Score": "{:+.2f}", "News": "{:+.2f}", "Global": "{:+.2f}", "Price %": "{:+.2f}", "Setups": "{:+.0f}"},
+        na_rep="-"), hide_index=True, width="stretch")
+    st.caption("Score = news tone + global cues + price move + trader setups + research bias. Above +1.5 reads as "
+               "upside, below -1.5 as downside. The cards below follow this order. A rules-based screen, not advice.")
+
+
 if SHOW_PICKS:
     with sec_picks:
+        rank_box = st.container()   # live ranking, filled once the trader setups are scanned
         # ---------- Chart ----------
         st.subheader("How the rate-sensitive watchlist closed")
         closes = [p for p in data["picks"] if p["chg_pct"] is not None]
@@ -887,6 +970,11 @@ if SHOW_PICKS:
         setups = intraday_setups(shown)
         render_plan_summary(shown, setups)
         tr_rows = pages_traders.render_pick_setups(shown, token, setups, pick_symbol, now_ist.date()) or []
+        # ---------- Live re-ranking every 15 minutes ----------
+        with rank_box:
+            render_live_ranking(shown, tr_rows)
+        _order = {s: i for i, s in enumerate(st.session_state.get("_live_rank_order", []))}
+        shown.sort(key=lambda p: _order.get(pick_symbol(p), 999))
         for i in range(0, len(shown), 2):
             cols = st.columns(2)
             for col, p in zip(cols, shown[i : i + 2]):
