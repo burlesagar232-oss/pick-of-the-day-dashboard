@@ -47,14 +47,34 @@ public class MainActivity extends Activity {
         root.addView(bar, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 12));
         setContentView(root);
 
+        // Android 15+ draws apps edge-to-edge: keep the page clear of the status and navigation
+        // bars so Streamlit's top-left sidebar arrow can be tapped.
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int l, t, r, b;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets i = insets.getInsets(
+                        android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout()
+                                | android.view.WindowInsets.Type.ime());
+                l = i.left; t = i.top; r = i.right; b = i.bottom;
+            } else {
+                l = insets.getSystemWindowInsetLeft(); t = insets.getSystemWindowInsetTop();
+                r = insets.getSystemWindowInsetRight(); b = insets.getSystemWindowInsetBottom();
+            }
+            v.setPadding(l, t, r, b);
+            return insets;
+        });
+
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
-        s.setLoadWithOverviewMode(true);
-        s.setUseWideViewPort(true);
-        s.setBuiltInZoomControls(true);
-        s.setDisplayZoomControls(false);
+        // Use the page's own mobile layout; no desktop-width rendering or pinch-zoom re-layouts.
+        s.setLoadWithOverviewMode(false);
+        s.setUseWideViewPort(false);
+        s.setBuiltInZoomControls(false);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setMediaPlaybackRequiresUserGesture(true);
+        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         // Drop the WebView marker so sign-in pages treat this like a normal mobile browser.
         s.setUserAgentString(s.getUserAgentString().replace("; wv", ""));
 
@@ -123,6 +143,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        web.onPause();   // stop timers/refresh while the app is in the background
         CookieManager.getInstance().flush();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        web.onResume();
     }
 }

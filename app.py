@@ -250,8 +250,10 @@ data = load_data(str(DATA_FILE))
 macro = {m["key"]: m for m in data["macro"]}
 
 # ---------- Sidebar ----------
-view = st.sidebar.radio("View", ["Dashboard", "F&O market", "Paper trading", "F&O paper trading", "Backtest"],
-                        horizontal=False)
+# Page switcher sits at the top of the main area so it is one tap away on phones too
+# (the sidebar is hidden behind an arrow on small screens).
+view = st.radio("View", ["Dashboard", "F&O market", "Paper trading", "F&O paper trading", "Backtest"],
+                horizontal=True, label_visibility="collapsed", key="view")
 st.sidebar.header("Filters")
 biases = sorted({p["bias"] for p in data["picks"]})
 pick_bias = st.sidebar.multiselect("Bias", biases, default=biases)
