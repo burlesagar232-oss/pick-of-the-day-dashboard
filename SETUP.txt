@@ -1,0 +1,34 @@
+PICK OF THE DAY DASHBOARD - QUICK SETUP
+=======================================
+
+1. Install Python 3.11 or newer from https://www.python.org/downloads/
+   (Windows: tick "Add python.exe to PATH" during install.)
+
+2. Unzip PickOfTheDay_Dashboard.zip into any folder.
+
+3. Start it
+   Windows : double-click run_dashboard.bat
+             (first run installs the packages, takes 1-3 minutes; then your browser opens)
+             Later you can use Start-Dashboard.ps1 (right-click > Run with PowerShell),
+             which starts it in the background and opens the browser.
+   Mac/Linux: open a terminal in the folder and run:  bash run.sh
+
+4. Open http://localhost:8501 if the browser does not open by itself.
+
+5. Live prices (optional): paste YOUR OWN Upstox access token in the sidebar.
+   It is kept in memory only and never saved. Without a token the dashboard shows the
+   research snapshot plus free Yahoo Finance, Moneycontrol and Investing.com data.
+
+Share with people on the same Wi-Fi/network
+   Windows : right-click Start-Dashboard.ps1 > Run with PowerShell, after adding -Lan, or run
+             powershell -ExecutionPolicy Bypass -File Start-Dashboard.ps1 -Lan
+             It shows the address others can open (e.g. http://192.168.1.20:8501).
+             Windows may ask to allow Python through the firewall: allow Private networks only.
+   Mac/Linux: bash run.sh --lan
+
+Stop it
+   Windows : close the run_dashboard.bat window, or run Stop-Dashboard.ps1
+   Mac/Linux: Ctrl+C in the terminal
+
+Paper trading (equity and F&O) is a local simulation only. Nothing is sent to any broker.
+Research and education only. Not financial advice.

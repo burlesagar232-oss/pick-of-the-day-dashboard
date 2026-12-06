@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+*.pyc
+*.zip
+.streamlit/secrets.toml
+*.jks
+*.keystore
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.env

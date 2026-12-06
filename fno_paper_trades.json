@@ -1,0 +1,54 @@
+{
+ "cash": 980155.0,
+ "start_capital": 1000000.0,
+ "orders": [
+  {
+   "id": "15846c39",
+   "time": "2026-12-04 09:31:04",
+   "symbol": "MAXHEALTH 29DEC26 1110 CE",
+   "side": "BUY",
+   "qty": 525,
+   "type": "MARKET",
+   "price": 37.8,
+   "trigger": 54.0,
+   "target": null,
+   "stop": 30.0,
+   "status": "FILLED",
+   "triggered": false,
+   "fill_price": 37.8,
+   "fill_time": "2026-12-04 09:31:04",
+   "note": "",
+   "cross": null
+  }
+ ],
+ "trades": [
+  {
+   "time": "2026-12-04 09:31:04",
+   "order_id": "15846c39",
+   "symbol": "MAXHEALTH 29DEC26 1110 CE",
+   "side": "BUY",
+   "qty": 525,
+   "price": 37.8,
+   "type": "MARKET",
+   "realised_pnl": 0.0
+  }
+ ],
+ "positions": {
+  "MAXHEALTH 29DEC26 1110 CE": {
+   "qty": 525,
+   "avg": 37.8,
+   "realised": 0.0
+  }
+ },
+ "meta": {
+  "MAXHEALTH 29DEC26 1110 CE": {
+   "underlying": "MAXHEALTH",
+   "kind": "CE",
+   "expiry": "2026-12-29",
+   "strike": 1110.0,
+   "lot": 525,
+   "key": "NSE_FO|113189",
+   "ukey": "NSE_EQ|INE027H01010"
+  }
+ }
+}

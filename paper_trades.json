@@ -1,0 +1,43 @@
+{
+ "cash": 997571.4,
+ "start_capital": 1000000.0,
+ "orders": [
+  {
+   "id": "861e7710",
+   "time": "2026-12-04 02:11:25",
+   "symbol": "VOLTAS",
+   "side": "BUY",
+   "qty": 2,
+   "type": "MARKET",
+   "price": null,
+   "trigger": null,
+   "target": null,
+   "stop": null,
+   "status": "FILLED",
+   "triggered": false,
+   "fill_price": 1214.3,
+   "fill_time": "2026-12-04 02:24:57",
+   "note": "",
+   "cross": null
+  }
+ ],
+ "trades": [
+  {
+   "time": "2026-12-04 02:24:57",
+   "order_id": "861e7710",
+   "symbol": "VOLTAS",
+   "side": "BUY",
+   "qty": 2,
+   "price": 1214.3,
+   "type": "MARKET",
+   "realised_pnl": 0.0
+  }
+ ],
+ "positions": {
+  "VOLTAS": {
+   "qty": 2,
+   "avg": 1214.3,
+   "realised": 0.0
+  }
+ }
+}

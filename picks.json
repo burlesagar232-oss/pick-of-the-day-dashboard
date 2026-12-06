@@ -1,0 +1,870 @@
+{
+ "as_of": "2026-12-06 14:30 IST",
+ "session": "Monday 7 Dec 2026",
+ "headline": "RBI surprised with a 50 bp hike to 6.00% on Friday, yet banks rallied (faster loan repricing) while NBFCs, realty and autos fell. Monday opens into a weak global handoff: Nasdaq -2.4% and chip index -6.4% on Friday (Nvidia filing delay, OpenAI revenue miss), US payrolls -6,000, Kospi -5%, Bitcoin near $43k. US Fed decision early Thursday IST (25 bp hike expected), US CPI Thursday evening. New from Monday: F&O trades till 3:45 PM with a 3:30-3:40 PM closing auction.",
+ "macro": [
+  {
+   "key": "nifty",
+   "label": "Nifty 50",
+   "value": 25698.9,
+   "chg_pct": 0.2,
+   "unit": "pts",
+   "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-4-hcl-tech-soars-4-axis-bank-jumps-3-ultra-tech-cement-drops-3-check-list/article-204511/"
+  },
+  {
+   "key": "sensex",
+   "label": "Sensex",
+   "value": 83796.94,
+   "chg_pct": 0.52,
+   "unit": "pts",
+   "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-4-hcl-tech-soars-4-axis-bank-jumps-3-ultra-tech-cement-drops-3-check-list/article-204511/"
+  },
+  {
+   "key": "banknifty",
+   "label": "Bank Nifty",
+   "value": 64118.75,
+   "chg_pct": 1.71,
+   "unit": "pts",
+   "source": "https://www.goodreturns.in/news/indian-stock-market-outlook-next-week-7-11-dec-sensex-nifty-may-extend-gains-amid-india-us-trade-1551707.html"
+  },
+  {
+   "key": "psubank",
+   "label": "Nifty PSU Bank (week +1.1%)",
+   "value": null,
+   "chg_pct": null,
+   "unit": "pts",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "key": "vix",
+   "label": "India VIX",
+   "value": 15.06,
+   "chg_pct": -1.63,
+   "unit": "",
+   "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-4-hcl-tech-soars-4-axis-bank-jumps-3-ultra-tech-cement-drops-3-check-list/article-204511/"
+  },
+  {
+   "key": "fii",
+   "label": "FII net, week to 4 Dec (₹ cr)",
+   "value": 6645.0,
+   "chg_pct": null,
+   "unit": "₹ cr",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "key": "dii",
+   "label": "DII net, week to 4 Dec (₹ cr)",
+   "value": 604.0,
+   "chg_pct": null,
+   "unit": "₹ cr",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "key": "repo",
+   "label": "RBI repo rate (hiked 50 bp on 4 Dec)",
+   "value": 6.0,
+   "chg_pct": null,
+   "unit": "%",
+   "source": "https://www.angelone.in/news/research/rbi-monetary-policy-review-report-december-2026-repo-rate-hiked-by-50-bps-to-6-growth-and-inflation-projections"
+  },
+  {
+   "key": "cpi",
+   "label": "CPI inflation (Oct)",
+   "value": 6.09,
+   "chg_pct": null,
+   "unit": "%",
+   "source": "https://www.angelone.in/news/research/rbi-monetary-policy-review-report-december-2026-repo-rate-hiked-by-50-bps-to-6-growth-and-inflation-projections"
+  },
+  {
+   "key": "gdp",
+   "label": "GDP growth (Jul–Sep)",
+   "value": 7.9,
+   "chg_pct": null,
+   "unit": "%",
+   "source": "https://www.angelone.in/news/research/rbi-monetary-policy-review-report-december-2026-repo-rate-hiked-by-50-bps-to-6-growth-and-inflation-projections"
+  },
+  {
+   "key": "usdinr",
+   "label": "USD/INR",
+   "value": 93.0,
+   "chg_pct": null,
+   "unit": "₹",
+   "source": "https://hdfcsky.com/news/rupee-slips-3-paise-to-93-00-as-rbis-50-bps-hike-fails-to-offset-dollars-21-month-high"
+  },
+  {
+   "key": "brent",
+   "label": "Brent crude ($/bbl)",
+   "value": 91.63,
+   "chg_pct": -1.4,
+   "unit": "$",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "key": "dxy",
+   "label": "Dollar index",
+   "value": 105.23,
+   "chg_pct": 0.19,
+   "unit": "",
+   "source": "https://hdfcsky.com/news/rupee-slips-3-paise-to-93-00-as-rbis-50-bps-hike-fails-to-offset-dollars-21-month-high"
+  },
+  {
+   "key": "fedfunds_hi",
+   "label": "US Fed funds upper (25 bp hike expected 9 Dec)",
+   "value": 4.0,
+   "chg_pct": null,
+   "unit": "%",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "key": "nifty_s1",
+   "label": "Nifty support 1",
+   "value": 25565,
+   "chg_pct": null,
+   "unit": "pts",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "key": "nifty_s2",
+   "label": "Nifty support 2 (20-day EMA)",
+   "value": 25296,
+   "chg_pct": null,
+   "unit": "pts",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "key": "nifty_r1",
+   "label": "Nifty resistance 1 (Friday's high)",
+   "value": 25802,
+   "chg_pct": null,
+   "unit": "pts",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "key": "nifty_r2",
+   "label": "Nifty resistance 2",
+   "value": 26150,
+   "chg_pct": null,
+   "unit": "pts",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "key": "nifty_callwall",
+   "label": "Nifty big resistance",
+   "value": 26000,
+   "chg_pct": null,
+   "unit": "pts",
+   "source": "https://www.goodreturns.in/news/indian-stock-market-outlook-next-week-7-11-dec-sensex-nifty-may-extend-gains-amid-india-us-trade-1551707.html"
+  },
+  {
+   "key": "bank_s1",
+   "label": "Bank Nifty support",
+   "value": 63200,
+   "chg_pct": null,
+   "unit": "pts",
+   "source": "https://www.goodreturns.in/news/indian-stock-market-outlook-next-week-7-11-dec-sensex-nifty-may-extend-gains-amid-india-us-trade-1551707.html"
+  },
+  {
+   "key": "bank_r1",
+   "label": "Bank Nifty resistance",
+   "value": 65300,
+   "chg_pct": null,
+   "unit": "pts",
+   "source": "https://www.goodreturns.in/news/indian-stock-market-outlook-next-week-7-11-dec-sensex-nifty-may-extend-gains-amid-india-us-trade-1551707.html"
+  }
+ ],
+ "picks": [
+  {
+   "name": "State Bank of India",
+   "symbol": "SBIN",
+   "sector": "PSU Banks",
+   "bias": "Upside bias",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "PSU banks rallied after the 50 bp hike (Bank of India +5.1%, PNB +3.1%, Bank of Baroda +2.7%) because repo-linked loans reprice faster than deposits.",
+    "Weekly PSU Bank index +1.1% on 18.8% credit growth and lower bad loans. Risk: a global gap-down open on Monday; buy only if it holds the first-hour low."
+   ],
+   "peers": "Bank of Baroda, Punjab National Bank (higher beta), Bank of India, Canara Bank",
+   "peer_symbols": [
+    "BANKBARODA",
+    "PNB",
+    "BANKINDIA",
+    "CANBK"
+   ],
+   "nse_symbols": [
+    "SBIN"
+   ],
+   "keywords": [
+    "State Bank of India",
+    "SBIN",
+    "SBI",
+    "State Bank"
+   ],
+   "value_alt": {
+    "alts": "Canara Bank (P/E 5.7x), Union Bank (7.7x), Bank of Baroda (7.9x), Indian Bank (P/E 9.45 vs industry 13.2, ROE 16.6%)",
+    "reason": "Same PSU-bank rate trade at lower multiples. Indian Bank has the best return on equity and profit growth of the group. These carry the same bond-loss risk as SBI on a hawkish RBI.",
+    "source": "bullrun.co.in low-P/E list; Univest (1 Dec close)"
+   }
+  },
+  {
+   "name": "Axis Bank",
+   "symbol": "AXISBANK",
+   "sector": "Private Banks",
+   "bias": "Upside bias",
+   "close": null,
+   "chg_pct": 2.52,
+   "why": [
+    "Top Nifty gainer among banks on Friday (+2.5%); private bank index +2.9% for the week. Axis Direct expects margin expansion from Q4.",
+    "FPIs named financials among their top bets. A break above Friday's high with Bank Nifty above 64,000 confirms; Bank Nifty resistance 65,300."
+   ],
+   "peers": "Kotak Mahindra Bank (+2.4% Fri), ICICI Bank, HDFC Bank, Federal Bank",
+   "peer_symbols": [
+    "KOTAKBANK",
+    "ICICIBANK",
+    "HDFCBANK",
+    "FEDERALBNK"
+   ],
+   "nse_symbols": [
+    "AXISBANK"
+   ],
+   "keywords": [
+    "Axis Bank",
+    "AXISBANK",
+    "Axis"
+   ],
+   "value_alt": {
+    "alts": "Federal Bank, RBL Bank (+4.9% Fri)",
+    "reason": "Smaller private banks with the same repricing benefit; RBL is higher risk. Valuations not re-verified this weekend.",
+    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-4-hcl-tech-soars-4-axis-bank-jumps-3-ultra-tech-cement-drops-3-check-list/article-204511/"
+   }
+  },
+  {
+   "name": "Bajaj Finance",
+   "symbol": "BAJFINANCE",
+   "sector": "NBFC",
+   "bias": "Downside bias",
+   "close": null,
+   "chg_pct": -2.8,
+   "why": [
+    "Second-biggest Nifty loser on Friday (-2.8%). NBFCs borrow at market rates, so a 50 bp hike raises funding costs faster than they can reprice loans.",
+    "MFIs also fell (CreditAccess -2.9%, Fusion -3.4%). Weak global risk mood adds pressure. Short only below Friday's low with a strict stop."
+   ],
+   "peers": "Bajaj Finserv (-2.3%), Cholamandalam Investment, Shriram Finance, Muthoot Finance",
+   "peer_symbols": [
+    "BAJAJFINSV",
+    "CHOLAFIN",
+    "SHRIRAMFIN",
+    "MUTHOOTFIN"
+   ],
+   "nse_symbols": [
+    "BAJFINANCE"
+   ],
+   "keywords": [
+    "Bajaj Finance",
+    "BAJFINANCE",
+    "Bajaj Fin"
+   ],
+   "value_alt": {
+    "alts": "Bank stocks instead of NBFCs (SBI, Axis Bank)",
+    "reason": "The rate hike helps banks and hurts NBFCs, so the value switch is within financials.",
+    "source": "https://www.businesstoday.in/markets/stocks/story/rbi-rate-hike-2-reasons-why-bank-stocks-jumped-why-nbfc-realty-auto-shares-fell-571244-2026-12-04"
+   }
+  },
+  {
+   "name": "DLF",
+   "symbol": "DLF",
+   "sector": "Realty",
+   "bias": "Downside bias",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "Realty fell after the hike (Brigade, Lodha, DLF, Anant Raj down 1-2.4%). EMIs rise about Rs 1,325/month on a Rs 40 lakh loan, hurting affordability.",
+    "Realty index was a weekly laggard (-0.4%). RBI projects CPI above 6% through Q4 FY27, so rate relief is not near."
+   ],
+   "peers": "Lodha Developers, Godrej Properties, Prestige Estates, Brigade",
+   "peer_symbols": [
+    "LODHA",
+    "GODREJPROP",
+    "PRESTIGE",
+    "BRIGADE"
+   ],
+   "nse_symbols": [
+    "DLF"
+   ],
+   "keywords": [
+    "DLF"
+   ],
+   "value_alt": {
+    "alts": "Avoid fresh longs; cement and building-material names are also weak (UltraTech -2.9%)",
+    "reason": "No value alternative in rate-sensitive realty this week.",
+    "source": "https://www.businesstoday.in/markets/stocks/story/rbi-rate-hike-2-reasons-why-bank-stocks-jumped-why-nbfc-realty-auto-shares-fell-571244-2026-12-04"
+   }
+  },
+  {
+   "name": "Maruti Suzuki",
+   "symbol": "MARUTI",
+   "sector": "Auto",
+   "bias": "Downside bias",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "Autos fell after the hike on demand worries: November wholesale growth was muted after October festive stocking. Auto index -0.8% for the week.",
+    "Higher car-loan EMIs plus year-end discounts squeeze margins. Either-side risk if December retail data surprises."
+   ],
+   "peers": "Hyundai Motor India, Bajaj Auto, Eicher Motors, Hero MotoCorp",
+   "peer_symbols": [
+    "HYUNDAI",
+    "BAJAJ-AUTO",
+    "EICHERMOT",
+    "HEROMOTOCO"
+   ],
+   "nse_symbols": [
+    "MARUTI"
+   ],
+   "keywords": [
+    "Maruti Suzuki",
+    "Maruti",
+    "MARUTI"
+   ],
+   "value_alt": {
+    "alts": "Tractor and rural names only on dips",
+    "reason": "Two-wheelers and cars both feel the rate hike; wait for retail data.",
+    "source": "https://www.businesstoday.in/markets/stocks/story/rbi-rate-hike-2-reasons-why-bank-stocks-jumped-why-nbfc-realty-auto-shares-fell-571244-2026-12-04"
+   }
+  },
+  {
+   "name": "ONGC",
+   "symbol": "ONGC",
+   "sector": "Oil & Gas (upstream)",
+   "bias": "Downside bias",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "Brent fell about 4% last week to $91.6 (Feb contract), with rising US inventories and demand worries; lower crude cuts upstream realisations.",
+    "Oil & gas was a weekly laggard (-1.0%); Oil India fell 2.7% on Friday. A Gulf shipping flare-up would reverse this."
+   ],
+   "peers": "Oil India (-2.7% Fri), Reliance Industries, GAIL",
+   "peer_symbols": [
+    "OIL",
+    "RELIANCE",
+    "GAIL"
+   ],
+   "nse_symbols": [
+    "ONGC"
+   ],
+   "keywords": [
+    "ONGC",
+    "Oil and Natural Gas"
+   ],
+   "value_alt": {
+    "alts": "BPCL, HPCL, IOC (oil marketers)",
+    "reason": "Cheaper crude helps refiners and marketers, partly offset by the weak rupee at 93/$.",
+    "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+   }
+  },
+  {
+   "name": "HCL Technologies",
+   "symbol": "HCLTECH",
+   "sector": "IT services",
+   "bias": "Either side",
+   "close": null,
+   "chg_pct": 4.37,
+   "why": [
+    "Top Nifty gainer Friday (+4.4%): the OpenAI revenue miss eased fears that AI replaces outsourced IT work, so Indian IT rose while US tech fell.",
+    "But Nasdaq fell 2.4% and Nvidia 7.8% later on Friday, so Monday can give back gains. Rupee at 93/$ supports earnings."
+   ],
+   "peers": "Tech Mahindra (+2%), TCS (+1.8%), Coforge, Infosys",
+   "peer_symbols": [
+    "TECHM",
+    "TCS",
+    "COFORGE",
+    "INFY"
+   ],
+   "nse_symbols": [
+    "HCLTECH"
+   ],
+   "keywords": [
+    "HCL Technologies",
+    "HCLTech",
+    "HCL Tech",
+    "HCLTECH"
+   ],
+   "value_alt": {
+    "alts": "Infosys, Wipro (down 27-28% this year)",
+    "reason": "The year's biggest IT laggards have the most room if the \"AI hedge\" view holds; HSBC still sees only 2.5-3% sector growth.",
+    "source": "https://theinference.org/article/indian-it-stocks-rose-1-6-and-nasdaq-futures-fell-2-6-after-a-report-on-openai-s-revenue-miss"
+   }
+  },
+  {
+   "name": "Bharat Electronics",
+   "symbol": "BEL",
+   "sector": "Defence",
+   "bias": "Upside bias",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "Defence was the best sector last week (+4.5%, +4.6% on Friday). Defence Acquisition Council approvals are Rs 3.7 lakh crore so far this year, and the ministry wants 20% more capex.",
+    "Momentum trade; book partial profits into strength because a global risk-off open can trigger profit-taking."
+   ],
+   "peers": "Hindustan Aeronautics, Bharat Dynamics, BEML, Data Patterns",
+   "peer_symbols": [
+    "HAL",
+    "BDL",
+    "BEML",
+    "DATAPATTNS"
+   ],
+   "nse_symbols": [
+    "BEL"
+   ],
+   "keywords": [
+    "Bharat Electronics",
+    "BEL",
+    "defence",
+    "defense"
+   ],
+   "value_alt": {
+    "alts": "Bharat Forge, Solar Industries",
+    "reason": "Defence exposure with a broader business; check valuations, which were not re-verified.",
+    "source": "https://www.kotakneo.com/news/stocks/why-defence-stocks-are-up-today/"
+   }
+  },
+  {
+   "name": "Glenmark Pharmaceuticals",
+   "symbol": "GLENMARK",
+   "sector": "Pharma",
+   "bias": "Upside bias",
+   "close": null,
+   "chg_pct": 2.85,
+   "why": [
+    "Pharma was a top sector last week (+2.9%) and Glenmark was a top midcap gainer Friday (+2.9%).",
+    "Defensive with dollar earnings: benefits from the rupee at 93/$ and from rotation out of rate-sensitives and US tech."
+   ],
+   "peers": "Sun Pharma, Dr. Reddy's, Cipla, Lupin",
+   "peer_symbols": [
+    "SUNPHARMA",
+    "DRREDDY",
+    "CIPLA",
+    "LUPIN"
+   ],
+   "nse_symbols": [
+    "GLENMARK"
+   ],
+   "keywords": [
+    "Glenmark",
+    "GLENMARK"
+   ],
+   "value_alt": {
+    "alts": "Cipla, Dr. Reddy's",
+    "reason": "Large exporters with steadier earnings than mid-caps. Valuations were not re-verified this weekend.",
+    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-4-hcl-tech-soars-4-axis-bank-jumps-3-ultra-tech-cement-drops-3-check-list/article-204511/"
+   }
+  },
+  {
+   "name": "Multi Commodity Exchange",
+   "symbol": "MCX",
+   "sector": "Exchanges",
+   "bias": "Upside bias",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "Commodity swings are large: silver fell nearly 5% on Friday, gold reversed, crude fell over 3% for the week. Big swings usually mean higher MCX volumes.",
+    "Fed decision and US CPI this week should keep bullion and crude volatile."
+   ],
+   "peers": "BSE, CDSL, Angel One, Groww (+4.9% Fri)",
+   "peer_symbols": [
+    "BSE",
+    "CDSL",
+    "ANGELONE"
+   ],
+   "nse_symbols": [
+    "MCX"
+   ],
+   "keywords": [
+    "MCX",
+    "Multi Commodity Exchange"
+   ],
+   "value_alt": {
+    "alts": "CDSL",
+    "reason": "Volume-linked market play with a steadier fee model. Valuations not re-verified.",
+    "source": "https://english.hindusthansamachar.in/Encyc/2026/12/5/MCX-Commodity-Market-Review.php"
+   }
+  },
+  {
+   "name": "Tata Steel",
+   "symbol": "TATASTEEL",
+   "sector": "Metals",
+   "bias": "Downside bias",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "Base metals ended the week lower (copper and zinc fell) and Asia closed weak Friday (Shanghai -1.2%, Hang Seng -1.2%).",
+    "A strong dollar near 105 also weighs on metal prices. Either-side risk if China adds stimulus."
+   ],
+   "peers": "JSW Steel, Hindalco, Vedanta, Hindustan Zinc (silver-linked)",
+   "peer_symbols": [
+    "JSWSTEEL",
+    "HINDALCO",
+    "VEDL",
+    "HINDZINC"
+   ],
+   "nse_symbols": [
+    "TATASTEEL"
+   ],
+   "keywords": [
+    "Tata Steel",
+    "TATASTEEL"
+   ],
+   "value_alt": {
+    "alts": "SAIL, NMDC",
+    "reason": "Cheaper metal names, with the same commodity risk. Wait for base metals to stabilise.",
+    "source": "https://english.hindusthansamachar.in/Encyc/2026/12/5/MCX-Commodity-Market-Review.php"
+   }
+  },
+  {
+   "name": "UltraTech Cement",
+   "symbol": "ULTRACEMCO",
+   "sector": "Cement",
+   "bias": "Downside bias",
+   "close": null,
+   "chg_pct": -2.9,
+   "why": [
+    "Biggest Nifty loser Friday (-2.9%); cement was a laggard sector. The rate hike weighs on housing and real-estate demand.",
+    "Below Friday's low, the next leg lower is likely; a strong rebound in banks could limit the fall."
+   ],
+   "peers": "Ambuja Cements, Shree Cement, ACC, Dalmia Bharat",
+   "peer_symbols": [
+    "AMBUJACEM",
+    "SHREECEM",
+    "ACC",
+    "DALBHARAT"
+   ],
+   "nse_symbols": [
+    "ULTRACEMCO"
+   ],
+   "keywords": [
+    "UltraTech",
+    "UltraTech Cement",
+    "ULTRACEMCO"
+   ],
+   "value_alt": {
+    "alts": "Ambuja Cements, ACC",
+    "reason": "Same sector at lower valuations, but the same rate headwind.",
+    "source": "https://www.goodreturns.in/news/indian-stock-market-outlook-next-week-7-11-dec-sensex-nifty-may-extend-gains-amid-india-us-trade-1551707.html"
+   }
+  }
+ ],
+ "commodities": [
+  {
+   "key": "gold",
+   "name": "MCX Gold (Feb fut)",
+   "price": null,
+   "unit": "₹/10 g",
+   "chg_pct": null,
+   "bias": "Either side",
+   "source": "https://english.hindusthansamachar.in/Encyc/2026/12/5/MCX-Commodity-Market-Review.php",
+   "why": [
+    "Rallied early last week on safe-haven demand, then Friday profit-booking erased weekly gains (MCX Feb weekly high Rs 1,30,501).",
+    "Fed hike expected 9 Dec and the dollar near 105 cap upside; a weak US CPI on Thursday would help gold."
+   ],
+   "related": "Muthoot Finance, Manappuram, Titan, Kalyan Jewellers, GOLDBEES"
+  },
+  {
+   "key": "silver",
+   "name": "MCX Silver (Mar fut)",
+   "price": null,
+   "unit": "₹/kg",
+   "chg_pct": null,
+   "bias": "Downside bias",
+   "source": "https://english.hindusthansamachar.in/Encyc/2026/12/5/MCX-Commodity-Market-Review.php",
+   "why": [
+    "Fell nearly 5% on Friday from a weekly high of Rs 1,63,902 (Mar fut). Expect big swings; trade small.",
+    "Tech and crypto sell-off (Bitcoin near $43k) adds to risk-off pressure on industrial metals."
+   ],
+   "related": "Hindustan Zinc, SILVERBEES"
+  },
+  {
+   "key": "brent",
+   "name": "Brent crude",
+   "price": 91.63,
+   "unit": "$/bbl",
+   "chg_pct": -1.4,
+   "bias": "Downside bias",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/",
+   "why": [
+    "Down about 4% last week: rising US crude inventories, growing Gulf exports and weak US jobs data.",
+    "Up risk: shipping disruptions keep a risk premium in the price."
+   ],
+   "related": "ONGC, Oil India (gain); BPCL, HPCL, IOC, IndiGo, paints, tyres (lose)"
+  },
+  {
+   "key": "wti",
+   "name": "WTI crude (MCX Crude tracks this)",
+   "price": 83.15,
+   "unit": "$/bbl",
+   "chg_pct": -1.4,
+   "bias": "Downside bias",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/",
+   "why": [
+    "MCX crude tracks WTI.",
+    "Same drivers as Brent."
+   ],
+   "related": "Same as Brent"
+  },
+  {
+   "key": "natgas",
+   "name": "Natural gas (seasonal watch)",
+   "price": null,
+   "unit": "",
+   "chg_pct": null,
+   "bias": "Seasonal watch",
+   "source": "",
+   "why": [
+    "Dec-Feb is peak US heating season; weekly storage data and weather drive big moves.",
+    "Lower conviction: here for seasonality, not a news trigger. No verified price."
+   ],
+   "related": "GAIL, Petronet LNG, Gujarat Gas, IGL"
+  }
+ ],
+ "events": [
+  [
+   "Before 9:15 AM",
+   "GIFT Nifty likely to reflect Friday's US tech sell-off (Nasdaq -2.4%) and the weak Asian close; watch for a gap-down open."
+  ],
+  [
+   "9:15 AM",
+   "Follow-through test for banks after Friday's post-RBI rally; NBFCs, realty and autos under pressure from the 50 bp hike."
+  ],
+  [
+   "During day",
+   "Integris Medtech IPO closes 8 Dec; Matangi Rubber lists 8 Dec. New F&O timings start: trading till 3:45 PM, closing auction 3:30-3:40 PM."
+  ],
+  [
+   "This week",
+   "Fed decision 12:30 AM IST Thu 10 Dec (25 bp hike expected); US CPI 7:00 PM IST Thu; Broadcom and Adobe results Wed (US); InCred Holdings IPO 9-11 Dec."
+  ]
+ ],
+ "rbi_map": [
+  [
+   "Done: 50 bp hike to 6.00% (4 Dec)",
+   "Banks (loans reprice faster than deposits; RBI allowed general-purpose bonds). PSU and private banks rallied 1.5-5%.",
+   "NBFCs and MFIs (costlier funds), realty (EMIs up about Rs 1,325 on a Rs 40 lakh loan), autos (muted Nov wholesale)"
+  ],
+  [
+   "Next RBI meeting 3-5 Feb 2027",
+   "CPI projected 6.3% in Q3 and 6.1% in Q4 FY27, so more tightening is possible",
+   "Rate-sensitive consumer names stay under pressure while CPI is above 6%"
+  ],
+  [
+   "Fed hike 9 Dec (expected)",
+   "Exporters if the rupee weakens further",
+   "FII flows and the rupee (93/$ already); EM risk appetite"
+  ]
+ ],
+ "strategies": {
+  "Trending up (Nifty holds above 25,802)": [
+   "Buy banks on dips (SBI, Axis Bank, Kotak, PSU banks) while Bank Nifty holds 63,200; target Bank Nifty 65,300.",
+   "Nifty targets 26,000 (big resistance), then 26,150. Trail stops under higher lows.",
+   "Add defence (BEL, HAL) and pharma on pullbacks; avoid chasing a gap-up."
+  ],
+  "Trending down (Nifty breaks below 25,565)": [
+   "Sell rallies in NBFCs (Bajaj Finance), realty (DLF), cement (UltraTech) and autos with stops above Friday's highs.",
+   "Next supports 25,457, then 25,296 (20-day EMA). Prefer bear put spreads over naked puts.",
+   "Watch USD/INR above 93.5 and FII selling as confirmation."
+  ],
+  "Sideways (25,565-25,802)": [
+   "Range trade with exits on a 15-minute close outside the range.",
+   "Pair trade: long banks, short NBFCs (the cleanest RBI-hike theme).",
+   "Stock-specific: MCX, Glenmark, HCLTech."
+  ],
+  "Volatile / whipsaw (global tech sell-off, Fed week)": [
+   "Halve size, widen stops; no new trades in the first 15 minutes after a gap.",
+   "New F&O hours from Monday: derivatives till 3:45 PM and a 3:30-3:40 PM closing auction, so late-day moves may be larger.",
+   "MCX: expect large bullion and crude swings around the Fed (12:30 AM IST Thu) and US CPI (7:00 PM IST Thu)."
+  ]
+ },
+ "context": {
+  "Seasonality": [
+   "December is historically firm for Indian equities, but FIIs reduce risk into the holidays.",
+   "Wedding season supports jewellery demand; autos see year-end discounts."
+  ],
+  "Government and regulators": [
+   "RBI hiked 50 bp to 6.00% on 4 Dec; FY27 GDP forecast raised to 7.5%, CPI forecast 5.3%. Next meeting 3-5 Feb 2027.",
+   "RBI allowed banks to raise funds through general-purpose bonds.",
+   "SEBI: from 7 Dec, F&O trades till 3:45 PM with a 3:30-3:40 PM closing auction.",
+   "India-US trade: talks ended 2 Dec without a deal; the US proposed tariffs up to 25%, capped at 17% if a deal is signed."
+  ],
+  "Flows": [
+   "FPIs bought Rs 12,733 cr in the first four days of December (CDSL), almost all on Monday; they turned small sellers around the RBI decision.",
+   "Exchange data: FIIs net Rs 6,645 cr for the week; DIIs Rs 604 cr."
+  ],
+  "Results and calendar": [
+   "IPOs: Integris Medtech closes 8 Dec; InCred Holdings 9-11 Dec. Listings: Matangi Rubber 8 Dec; Monomark Engineering and Swara Baby Products 9 Dec.",
+   "US: Fed 9 Dec (decision 12:30 AM IST Thu), CPI Thu 7 PM IST, Broadcom and Adobe results Wed."
+  ]
+ },
+ "live": {
+  "indices": {
+   "Nifty 50": "NSE_INDEX|Nifty 50",
+   "Bank Nifty": "NSE_INDEX|Nifty Bank",
+   "Nifty PSU Bank": "NSE_INDEX|Nifty PSU Bank",
+   "India VIX": "NSE_INDEX|India VIX"
+  },
+  "mcx": {
+   "Gold": "GOLD",
+   "Silver": "SILVER",
+   "Crude oil": "CRUDEOIL",
+   "Natural gas": "NATURALGAS"
+  },
+  "news_feeds": {
+   "Moneycontrol – Latest": "https://www.moneycontrol.com/rss/latestnews.xml",
+   "Moneycontrol – Market reports": "https://www.moneycontrol.com/rss/marketreports.xml",
+   "Moneycontrol – Buzzing stocks": "https://www.moneycontrol.com/rss/buzzingstocks.xml",
+   "Moneycontrol – Business": "https://www.moneycontrol.com/rss/business.xml",
+   "Moneycontrol – Economy": "https://www.moneycontrol.com/rss/economy.xml"
+  },
+  "refresh_seconds": 60
+ },
+ "global_impacts": [
+  {
+   "factor": "Crude oil (Brent)",
+   "ticker": "BZ=F",
+   "snapshot": "$91.63 Feb Brent at Friday settle (-1.4%); about -4% for the week",
+   "reading": "Easing",
+   "impact": "India imports about 85% of its oil. Higher crude widens the trade deficit, weakens the rupee, lifts inflation (which makes RBI hikes likelier) and squeezes margins of fuel users. Analysts commonly estimate each $10/bbl rise adds roughly 0.3–0.4 percentage points to CPI.",
+   "winners": "ONGC, Oil India, Reliance (export-duty cut)",
+   "losers": "BPCL, HPCL, IOC, IndiGo, Asian Paints, Berger, tyre makers, chemicals",
+   "source": "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/"
+  },
+  {
+   "factor": "Dollar index (DXY)",
+   "ticker": "DX-Y.NYB",
+   "snapshot": "105.23 Friday, near a 21-month high; rupee 93.00/$",
+   "reading": "Strong dollar",
+   "impact": "A strong dollar pulls foreign money out of emerging markets (FIIs sold ₹1,096 cr Thursday) and pushes the rupee down. That helps exporters' earnings but hurts importers and companies with dollar debt.",
+   "winners": "IT services (Infosys, TCS, Cyient), pharma exporters (Dr. Reddy's, Sun Pharma), textiles",
+   "losers": "Oil marketers, airlines, electronics importers (Dixon), firms with foreign-currency loans",
+   "source": "https://hdfcsky.com/news/rupee-slips-3-paise-to-93-00-as-rbis-50-bps-hike-fails-to-offset-dollars-21-month-high"
+  },
+  {
+   "factor": "Gold",
+   "ticker": "GC=F",
+   "snapshot": "Friday profit-booking erased the week's gains; Fed hike expected 9 Dec",
+   "reading": "Volatile",
+   "impact": "Rising gold signals global risk-off. In India it raises the import bill (rupee pressure) but lifts collateral value for gold lenders and commodity-exchange volumes. Very high prices can cut jewellery volumes.",
+   "winners": "Muthoot Finance, Manappuram, MCX, GOLDBEES",
+   "losers": "Jewellery volumes (Titan, Kalyan) at record prices",
+   "source": "https://english.hindusthansamachar.in/Encyc/2026/12/5/MCX-Commodity-Market-Review.php"
+  },
+  {
+   "factor": "Silver",
+   "ticker": "SI=F",
+   "snapshot": "MCX silver fell nearly 5% on Friday",
+   "reading": "Falling, high beta",
+   "impact": "Silver is both a safe haven and an industrial metal (solar, electronics). Moves are larger than gold's.",
+   "winners": "Hindustan Zinc, Vedanta, SILVERBEES, MCX",
+   "losers": "Solar module makers' input costs",
+   "source": "https://english.hindusthansamachar.in/Encyc/2026/12/5/MCX-Commodity-Market-Review.php"
+  },
+  {
+   "factor": "India VIX",
+   "ticker": null,
+   "snapshot": "15.06 (-1.6%) Friday; Fed and US CPI this week",
+   "reading": "Moderate",
+   "impact": "VIX is the market's expected 30-day volatility. Above about 18 means fear: option premiums rise and stop-losses get hit more often. Below about 14 means calm. A falling VIX into RBI day suggests traders are not positioned for a shock, so a surprise could produce a sharp move.",
+   "winners": "Option sellers when VIX falls; defensives when it spikes",
+   "losers": "Option buyers after the event (premium collapse); high-beta stocks when VIX spikes",
+   "source": "https://www.multibagg.ai/market-pulse/articles/nifty-bank-nifty-rbi-test-cmx7mh658001u2do42tq8m4px"
+  },
+  {
+   "factor": "US market",
+   "ticker": "^GSPC",
+   "snapshot": "Friday: Dow -0.8%, Nasdaq -2.4%, chip index -6.4%, Nvidia -7.8% (filing delay), Oracle -9.4%. November payrolls -6,000.",
+   "reading": "Risk-off in tech",
+   "impact": "Wall Street sets the tone for GIFT Nifty. The AI sell-off hit chipmakers, but the OpenAI revenue miss helped Indian IT on Friday because it eases fears that AI replaces outsourcing. Weak jobs data lowered US yields, which helps emerging markets if it lasts.",
+   "winners": "Indian IT services (as an AI hedge), pharma exporters",
+   "losers": "Indian chip/electronics plays (Dixon, Kaynes), high-beta momentum stocks",
+   "source": "https://www.fxempire.com/forecasts/article/dow-jones-nvidia-sell-off-and-weak-jobs-data-put-49900-in-focus-1650015"
+  },
+  {
+   "factor": "European market",
+   "ticker": "^STOXX50E",
+   "snapshot": "Friday's close: see the live global market tiles (Yahoo Finance)",
+   "reading": "Check live tiles",
+   "impact": "Europe is a big client market for Indian IT and auto-component exporters. A flat close is neutral; European bank weakness and chipmaker strength were the notable moves.",
+   "winners": "Indian ER&D and IT exporters with European clients",
+   "losers": "Indian chip and electronics names if the European chip sell-off follows the US",
+   "source": "https://squawknews.com/news/1013187-european-markets-close-higher-euro-stoxx-50-0-17-dax-0-04-cac-40-0-08-ftse-100-0-02"
+  }
+ ],
+ "global_tickers": {
+  "Dow Jones": "^DJI",
+  "S&P 500": "^GSPC",
+  "Nasdaq": "^IXIC",
+  "US VIX": "^VIX",
+  "US 10Y yield": "^TNX",
+  "Euro Stoxx 50": "^STOXX50E",
+  "DAX": "^GDAXI",
+  "FTSE 100": "^FTSE",
+  "CAC 40": "^FCHI",
+  "Dollar index": "DX-Y.NYB",
+  "Brent": "BZ=F",
+  "WTI": "CL=F",
+  "Gold (COMEX)": "GC=F",
+  "Silver (COMEX)": "SI=F",
+  "USD/INR": "INR=X"
+ },
+ "adrs": [
+  {
+   "name": "Infosys",
+   "adr": "INFY",
+   "nse": "INFY",
+   "why": "IT bellwether; signals Indian IT open"
+  },
+  {
+   "name": "Wipro",
+   "adr": "WIT",
+   "nse": "WIPRO",
+   "why": "IT services"
+  },
+  {
+   "name": "HDFC Bank",
+   "adr": "HDB",
+   "nse": "HDFCBANK",
+   "why": "Largest private bank; FII sentiment on banks"
+  },
+  {
+   "name": "ICICI Bank",
+   "adr": "IBN",
+   "nse": "ICICIBANK",
+   "why": "Pick in this dashboard"
+  },
+  {
+   "name": "Dr. Reddy's",
+   "adr": "RDY",
+   "nse": "DRREDDY",
+   "why": "Pharma exporter; defensive"
+  },
+  {
+   "name": "MakeMyTrip",
+   "adr": "MMYT",
+   "nse": null,
+   "why": "US-listed Indian consumer play"
+  }
+ ],
+ "sources_week": [
+  "https://www.angelone.in/news/research/rbi-monetary-policy-review-report-december-2026-repo-rate-hiked-by-50-bps-to-6-growth-and-inflation-projections",
+  "https://www.businesstoday.in/markets/stocks/story/rbi-rate-hike-2-reasons-why-bank-stocks-jumped-why-nbfc-realty-auto-shares-fell-571244-2026-12-04",
+  "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-4-hcl-tech-soars-4-axis-bank-jumps-3-ultra-tech-cement-drops-3-check-list/article-204511/",
+  "https://www.goodreturns.in/news/indian-stock-market-outlook-next-week-7-11-dec-sensex-nifty-may-extend-gains-amid-india-us-trade-1551707.html",
+  "https://upstox.com/news/market-news/trading/week-ahead-us-fed-meeting-inflation-data-crude-oil-prices-and-fi-is-activity-among-key-market-triggers-to-watch/article-204531/",
+  "https://www.fxempire.com/forecasts/article/dow-jones-nvidia-sell-off-and-weak-jobs-data-put-49900-in-focus-1650015",
+  "https://jbiznews.com/asian-markets-slide-into-the-weekend-kospi-tumbles-5-01-and-nikkei-falls-2-70-as-bitcoin-crash-deepens-toward-43000/",
+  "https://hdfcsky.com/news/rupee-slips-3-paise-to-93-00-as-rbis-50-bps-hike-fails-to-offset-dollars-21-month-high",
+  "https://www.business-standard.com/markets/news/fpis-invest-12-733-cr-in-indian-equities-in-first-four-trading-days-of-dec-126120600252_1.html",
+  "https://theinference.org/article/indian-it-stocks-rose-1-6-and-nasdaq-futures-fell-2-6-after-a-report-on-openai-s-revenue-miss",
+  "https://english.hindusthansamachar.in/Encyc/2026/12/5/MCX-Commodity-Market-Review.php",
+  "https://www.kotakneo.com/news/stocks/why-defence-stocks-are-up-today/",
+  "https://www.indiaweekly.biz/india-us-trade-talks-end-tariff-pressure-exporters/",
+  "https://in.investing.com/news/stock-market-news/investingcoms-stocks-to-watch-in-the-week-ahead-december-711-2026-5742014"
+ ]
+}

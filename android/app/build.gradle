@@ -1,0 +1,41 @@
+plugins { id "com.android.application" }
+
+// Dashboard address: set the APP_URL repository variable on GitHub (Settings > Secrets and variables > Actions > Variables).
+def appUrl = System.getenv("APP_URL") ?: "https://pick-of-the-day.streamlit.app"
+def ksFile = System.getenv("KEYSTORE_FILE")
+
+android {
+    namespace "com.pickoftheday.dashboard"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.pickoftheday.dashboard"
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer)
+        versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        buildConfigField "String", "APP_URL", "\"" + appUrl + "\""
+    }
+    buildFeatures { buildConfig true }
+
+    signingConfigs {
+        release {
+            if (ksFile) {
+                storeFile file(ksFile)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS") ?: "dashboard"
+                keyPassword System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
