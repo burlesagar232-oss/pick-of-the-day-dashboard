@@ -158,84 +158,7 @@ def is_downside(bias: str) -> bool:
     return "downside" in (bias or "").lower()
 
 
-# How each overseas region usually feeds through to Indian shares. Indices are fetched live from Yahoo;
-# each "link" maps one driver index to the Indian sectors and NSE names that tend to follow it.
-# inverse=True means a rise in the driver is bad for those Indian shares (VIX, bond yields).
-REGIONS = {
-    "US": {
-        "indices": {"Dow Jones": "^DJI", "S&P 500": "^GSPC", "Nasdaq": "^IXIC"},
-        "timing": "Closes 2:30 AM IST, so it sets GIFT Nifty and the Indian open.",
-        "links": [
-            ("^IXIC", False, "IT services and ER&D (US tech spending)",
-             ["INFY", "TCS", "WIPRO", "HCLTECH", "CYIENT", "LTTS", "KPITTECH"]),
-            ("^GSPC", False, "FII-heavy large caps (risk appetite)",
-             ["HDFCBANK", "ICICIBANK", "RELIANCE", "BHARTIARTL"]),
-            ("^TNX", True, "Banks, NBFCs and realty (US yields pull FII money out)",
-             ["SBIN", "BAJFINANCE", "DLF", "GODREJPROP"]),
-            ("^VIX", True, "High-beta stocks (US fear gauge)", ["MCX", "ANGELONE", "TATASTEEL"]),
-        ],
-    },
-    "Europe": {
-        "indices": {"Euro Stoxx 50": "^STOXX50E", "DAX": "^GDAXI", "FTSE 100": "^FTSE", "CAC 40": "^FCHI"},
-        "timing": "Trades during the Indian afternoon; moves Indian stocks after about 1:30 PM IST.",
-        "links": [
-            ("^STOXX50E", False, "IT and ER&D with European clients",
-             ["CYIENT", "LTTS", "TATAELXSI", "INFY"]),
-            ("^GDAXI", False, "Autos and auto parts (German car demand, JLR)",
-             ["TMCV", "MOTHERSON", "SONACOMS", "BHARATFORG"]),
-            ("^FTSE", False, "Metals and miners (FTSE is miner-heavy)",
-             ["VEDL", "HINDALCO", "TATASTEEL"]),
-        ],
-    },
-    "Asia": {
-        "indices": {"Nikkei 225": "^N225", "Hang Seng": "^HSI", "Shanghai": "000001.SS",
-                    "KOSPI": "^KS11", "Taiwan": "^TWII"},
-        "timing": "Opens before India (5:30–7:15 AM IST), so it is the freshest cue at 9:15 AM.",
-        "links": [
-            ("000001.SS", False, "Metals (China steel and aluminium demand)",
-             ["TATASTEEL", "JSWSTEEL", "HINDALCO", "VEDL", "NMDC"]),
-            ("^HSI", False, "EM risk appetite (FII flows across Asia)",
-             ["HDFCBANK", "ICICIBANK", "RELIANCE"]),
-            ("^KS11", False, "Electronics and components (Korea/Taiwan chip cycle)",
-             ["DIXON", "AMBER", "KAYNES"]),
-            ("^N225", False, "Autos with Japanese parents (Suzuki, Honda, Toyota)",
-             ["MARUTI", "HEROMOTOCO"]),
-        ],
-    },
-}
-EXTRA_TICKERS = {"US VIX": "^VIX", "US 10Y yield": "^TNX"}
-
-# Moneycontrol articles from Google News RSS (used when Moneycontrol's own RSS refuses the request).
-# Override with live.news_feeds_fallback in picks.json.
-_GN = "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=site:moneycontrol.com/news/business"
-MC_FALLBACK_FEEDS = {
-    "Moneycontrol – Markets": _GN + "/markets+when:1d",
-    "Moneycontrol – Stocks & brokerage calls": _GN + "/stocks+when:1d",
-    "Moneycontrol – Economy & RBI": _GN + "/economy+when:1d",
-    "Moneycontrol – Business": _GN + "+when:1d",
-    "Moneycontrol – IPOs": _GN + "/ipo+when:2d",
-    "Moneycontrol – Earnings": _GN + "/earnings+when:2d",
-}
-
-# Investing.com public RSS feeds for international news. Override with live.intl_news_feeds in picks.json.
-INTL_FEEDS = {
-    "Investing.com – Stock market": "https://www.investing.com/rss/news_25.rss",
-    "Investing.com – Economy": "https://www.investing.com/rss/news_14.rss",
-    "Investing.com – Economic indicators": "https://www.investing.com/rss/news_95.rss",
-    "Investing.com – Commodities & futures": "https://www.investing.com/rss/news_11.rss",
-    "Investing.com – Forex": "https://www.investing.com/rss/news_1.rss",
-}
-# Headline keywords that tie international news to each region card.
-REGION_NEWS_KW = {
-    "US": ["Fed", "Federal Reserve", "Powell", "Wall Street", "S&P", "Nasdaq", "Dow", "Treasury", "Treasuries",
-           "U.S.", "US", "payrolls", "jobs report", "jobless", "Nvidia", "Apple", "Microsoft", "Salesforce",
-           "Tesla", "Bessent"],
-    "Europe": ["ECB", "Lagarde", "Europe", "European", "euro", "eurozone", "DAX", "FTSE", "Stoxx", "Germany",
-               "German", "France", "French", "UK", "Britain", "BoE", "Bank of England"],
-    "Asia": ["China", "Chinese", "Beijing", "yuan", "PBOC", "Japan", "Japanese", "yen", "BOJ", "Nikkei",
-             "Hang Seng", "Hong Kong", "Korea", "KOSPI", "Taiwan", "Asia", "Asian", "Suzuki", "Katayama"],
-}
-
+from market_config import REGIONS, EXTRA_TICKERS, MC_FALLBACK_FEEDS, INTL_FEEDS, REGION_NEWS_KW  # noqa: E402
 
 def cue(chg):
     """Label for a % move: Positive above +0.3%, Negative below -0.3%, else Neutral."""
@@ -876,25 +799,42 @@ def global_ticker_map() -> dict:
 def render_live_ranking(picks: list[dict], tr_rows: list[dict]):
     cur = live_rank.slot(now_ist)
     st.subheader("Live ranking: picks re-scored every 15 minutes")
+    # The GitHub job re-scores every 15 minutes in market hours and commits live_rank.json; use it when it
+    # is fresh and no Upstox token is set (with a token, score here so Upstox prices are used).
+    srv = None
+    srv_file = Path(__file__).with_name("live_rank.json")
+    if srv_file.exists() and not token and not st.session_state.get("_live_rank_force"):
+        try:
+            j = json.loads(srv_file.read_text())
+            at_srv = dt.datetime.fromisoformat(j["as_of"])
+            if (now_ist - at_srv).total_seconds() <= 20 * 60 and j.get("rows"):
+                srv = (j["slot"], pd.DataFrame(j["rows"]), at_srv, "server")
+        except Exception:
+            srv = None
     cache = st.session_state.get("_live_rank")
-    if cache is None or cache[0] != cur or st.session_state.get("_live_rank_force"):
+    if srv is not None:
+        st.session_state["_live_rank"] = srv
+    elif cache is None or cache[0] != cur or len(cache) < 4 or cache[3] != "here" \
+            or st.session_state.get("_live_rank_force"):
         syms = sorted({s for p in picks for s in [pick_symbol(p)] + p.get("peer_symbols", [])})
         prices = get_pick_prices(json.dumps(syms))
         prices.update({k: v for k, v in live_px.items() if v and v[1] is not None})
         gl, _ = get_global(json.dumps(global_ticker_map())) if use_global else (pd.DataFrame(), [])
         gl_map = {r.ticker: r for r in gl.itertuples()} if not gl.empty else {}
         df = live_rank.rank(picks, all_news, REGIONS, gl_map, prices, tr_rows, now_ist)
-        st.session_state["_live_rank"] = (cur, df, now_ist)
+        st.session_state["_live_rank"] = (cur, df, now_ist, "here")
         st.session_state["_live_rank_force"] = False
-    _, df, at = st.session_state["_live_rank"]
+    _, df, at, where = st.session_state["_live_rank"]
     if df.empty:
         st.caption("No data to rank yet.")
         return
     st.session_state["_live_rank_order"] = list(df[df["Pick"] == "★"]["Stock"])
     nxt = (dt.datetime.strptime(cur, "%Y-%m-%d %H:%M") + dt.timedelta(minutes=live_rank.SLOT_MIN)).strftime("%H:%M")
     a, b = st.columns([4, 1])
-    a.caption(f"Scored at {at:%H:%M} IST from live news, global cues, today's price move, trader setups and the "
-              f"research bias. Next re-score at {nxt} IST (the page must be open; keep Auto refresh on).")
+    src = ("by the 15-minute GitHub job (runs even when no one has the app open)" if where == "server" else
+           "in this page" + (" with Upstox prices" if token else ""))
+    a.caption(f"Scored at {at:%H:%M} IST {src}, from live news, global cues, today's price move, trader setups "
+              f"and the research bias. Next re-score at {nxt} IST.")
     if b.button("Re-score now", icon=":material/refresh:", key="rank_now"):
         st.session_state["_live_rank_force"] = True
         st.rerun()
