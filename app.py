@@ -250,10 +250,11 @@ data = load_data(str(DATA_FILE))
 macro = {m["key"]: m for m in data["macro"]}
 
 # ---------- Sidebar ----------
-# Page switcher sits at the top of the main area so it is one tap away on phones too
-# (the sidebar is hidden behind an arrow on small screens).
-view = st.radio("View", ["Dashboard", "F&O market", "Paper trading", "F&O paper trading", "Backtest"],
-                horizontal=True, label_visibility="collapsed", key="view")
+# The four tabs of the app, at the top of the main area so they are one tap away on phones.
+VIEWS = {"Market & news": ":material/public:", "Pick of the day": ":material/star:",
+         "Paper trading": ":material/account_balance_wallet:", "Backtest": ":material/history:"}
+view = st.segmented_control("View", list(VIEWS), default="Market & news", key="view_tab",
+                            format_func=lambda v: f"{VIEWS[v]} {v}", label_visibility="collapsed") or "Market & news"
 st.sidebar.header("Filters")
 biases = sorted({p["bias"] for p in data["picks"]})
 pick_bias = st.sidebar.multiselect("Bias", biases, default=biases)
@@ -293,10 +294,11 @@ if st.sidebar.button("Refresh now", icon=":material/refresh:"):
 st.session_state["_ar_last_run"] = dt.datetime.now(IST)
 _last = st.session_state["_ar_last_run"]
 _ar_note = (" · auto refresh off" if not ar_secs else
-            " · paused on Backtest" if view == "Backtest" else f" · next in about {ar_label}")
+            " · paused on Backtest" if view == "Backtest" else
+            " · Paper trading uses its own live P&L timer" if view == "Paper trading" else f" · next in about {ar_label}")
 st.sidebar.caption(f"Updated {_last:%H:%M:%S} IST{_ar_note}")
 
-if ar_secs and view != "Backtest":
+if ar_secs and view not in ("Backtest", "Paper trading"):
     @st.fragment(run_every=ar_secs)
     def _auto_refresh():
         # The fragment ticks every ar_secs; rerun the whole app only when the last full run is
@@ -402,21 +404,17 @@ if live is not None and not live["stocks"].empty:
     live_px = {r.symbol: (r.last_price, r.chg_pct) for r in live["stocks"].itertuples()}
 
 if view == "Paper trading":
-    pages_extra.render_paper(data, live_px)
+    pages_extra.render_paper_hub(data, live_px, token)
     st.stop()
 if view == "Backtest":
     pages_extra.render_backtest(data, token)
     st.stop()
-if view == "F&O market":
-    pages_fno.render_fno_market(data, token)
-    st.stop()
-if view == "F&O paper trading":
-    pages_fno.render_fno_paper(data, token)
-    st.stop()
+SHOW_MKT = view == "Market & news"
+SHOW_PICKS = view == "Pick of the day"
 
 # ---------- Header ----------
 st.caption(f"NSE / BSE / MCX · Prepared {data['as_of']} · For the session of {data['session']}")
-st.title(f"Spotlight picks for {data['session']}")
+st.title(f"Pick of the day for {data['session']}" if SHOW_PICKS else f"Market position and news for {data['session']}")
 st.write(data["headline"])
 st.warning(
     "**Not financial advice.** Research and education only, compiled from public news reports. "
@@ -424,311 +422,327 @@ st.warning(
     "stop-loss, and consult a SEBI-registered adviser. Derivatives can lose more than you invest."
 )
 
-# ---------- Tabs: market overview vs pick of the day ----------
-t_mkt, t_pick = st.tabs([":material/insights: Market overview", ":material/star: Pick of the day"])
-with t_mkt:
-    sec_live = st.container()
-    sec_events = st.container()
-    sec_trends = st.container()
-    sec_news = st.container()
-    sec_context = st.container()
-with t_pick:
+# ---------- Market & news view: overview + F&O market; Pick of the day view: the picks ----------
+if SHOW_MKT:
+    t_ov, t_fo = st.tabs([":material/insights: Market position and news", ":material/candlestick_chart: F&O market"],
+                         key="mkt_tabs", on_change="rerun")
+    if t_fo.open:
+        with t_fo:
+            pages_fno.render_fno_market(data, token)
+        st.stop()
+    with t_ov:
+        sec_live = st.container()
+        sec_events = st.container()
+        sec_trends = st.container()
+        sec_news = st.container()
+        sec_context = st.container()
+if SHOW_PICKS:
     sec_picks = st.container()
-with sec_events:
-    st.header("What moves the market today")
-with sec_trends:
-    st.header("Global and other market trends")
-with sec_news:
-    st.header("News")
-    # ---------- News brief: what matters for Indian stocks ----------
-    if not news.empty or not intl.empty:
-        brief = get_brief(news[["title", "link", "feed", "published"]] if not news.empty else news,
-                          intl[["title", "link", "feed", "published"]] if not intl.empty else intl,
-                          json.dumps(_pick_keywords(data["picks"])))
-        st.subheader("News brief: what matters for Indian stocks")
-        cards = brief["sectors"]
-        latest = brief["items"]["ts"].max() if not brief["items"].empty else None
-        st.info(brief["takeaway"], title="Market takeaway", icon=":material/lightbulb:")
-        st.caption(f"Built from {len(news)} Moneycontrol and {len(intl)} Investing.com headlines"
-                   + (f" · latest {latest.tz_convert('Asia/Kolkata'):%d %b %H:%M IST}" if latest is not None
-                      and not pd.isna(latest) else "")
-                   + ". Automated keyword reading of headlines (themes, companies, rise/fall words), "
-                     "not analysis or advice.")
-        DIR_COLOR = {"Positive": "green", "Negative": "red", "Mixed": "orange"}
-        top = cards.head(10)
-        for i in range(0, len(top), 2):
-            cols = st.columns(2)
-            for col, c in zip(cols, top.iloc[i:i + 2].itertuples()):
-                with col.container(border=True):
-                    clr = DIR_COLOR.get(c.direction, "gray")
-                    src_txt = " · both sources" if c.both_sources else ""
-                    st.markdown(f"**{c.theme}** · :{clr}-badge[{c.direction} for Indian stocks]")
-                    st.caption(f"{c.headlines} headline{'s' if c.headlines != 1 else ''}{src_txt} · "
-                               f"importance {c.importance}")
-                    for b in c.brief:
-                        st.markdown(f"- {b}")
-                    if c.affected:
-                        st.markdown(f"**Impact:** {c.affected}")
-                    if c.stocks:
-                        st.markdown("**Stocks named:** " + ", ".join(
-                            f":red[**{s}**]" if s in c.picks and c.direction == "Negative" else
-                            (f"**{s} ★**" if s in c.picks else s) for s in c.stocks[:10]))
-                    st.caption(" · ".join(f"[{src}]({lnk})" for _t, lnk, src in c.links))
-        stocks_df = brief["stocks"]
-        if not stocks_df.empty:
-            st.markdown("**Picks and F&O stocks in the news**")
-            show_s = stocks_df.head(25).drop(columns=["net tone"]).reset_index(drop=True)
-            neg = show_s["read"] == "Negative"
-            red = "background-color: rgba(209, 69, 59, 0.30); color: #ff8a80; font-weight: bold"
-            st.dataframe(show_s.style.apply(lambda r: [red if neg.loc[r.name] else ""] * len(r), axis=1),
-                         hide_index=True, width="stretch",
-                         column_config={"pick": st.column_config.CheckboxColumn("Today's pick"),
-                                        "link": st.column_config.LinkColumn("Article", display_text="Open")})
-            st.caption("★ = today's pick. Red rows read negative from their headlines.")
-        st.divider()
+if SHOW_MKT:
+    with sec_events:
+        st.header("What moves the market today")
+if SHOW_MKT:
+    with sec_trends:
+        st.header("Global and other market trends")
+if SHOW_MKT:
+    with sec_news:
+        st.header("News")
+        # ---------- News brief: what matters for Indian stocks ----------
+        if not news.empty or not intl.empty:
+            brief = get_brief(news[["title", "link", "feed", "published"]] if not news.empty else news,
+                              intl[["title", "link", "feed", "published"]] if not intl.empty else intl,
+                              json.dumps(_pick_keywords(data["picks"])))
+            st.subheader("News brief: what matters for Indian stocks")
+            cards = brief["sectors"]
+            latest = brief["items"]["ts"].max() if not brief["items"].empty else None
+            st.info(brief["takeaway"], title="Market takeaway", icon=":material/lightbulb:")
+            st.caption(f"Built from {len(news)} Moneycontrol and {len(intl)} Investing.com headlines"
+                       + (f" · latest {latest.tz_convert('Asia/Kolkata'):%d %b %H:%M IST}" if latest is not None
+                          and not pd.isna(latest) else "")
+                       + ". Automated keyword reading of headlines (themes, companies, rise/fall words), "
+                         "not analysis or advice.")
+            DIR_COLOR = {"Positive": "green", "Negative": "red", "Mixed": "orange"}
+            top = cards.head(10)
+            for i in range(0, len(top), 2):
+                cols = st.columns(2)
+                for col, c in zip(cols, top.iloc[i:i + 2].itertuples()):
+                    with col.container(border=True):
+                        clr = DIR_COLOR.get(c.direction, "gray")
+                        src_txt = " · both sources" if c.both_sources else ""
+                        st.markdown(f"**{c.theme}** · :{clr}-badge[{c.direction} for Indian stocks]")
+                        st.caption(f"{c.headlines} headline{'s' if c.headlines != 1 else ''}{src_txt} · "
+                                   f"importance {c.importance}")
+                        for b in c.brief:
+                            st.markdown(f"- {b}")
+                        if c.affected:
+                            st.markdown(f"**Impact:** {c.affected}")
+                        if c.stocks:
+                            st.markdown("**Stocks named:** " + ", ".join(
+                                f":red[**{s}**]" if s in c.picks and c.direction == "Negative" else
+                                (f"**{s} ★**" if s in c.picks else s) for s in c.stocks[:10]))
+                        st.caption(" · ".join(f"[{src}]({lnk})" for _t, lnk, src in c.links))
+            stocks_df = brief["stocks"]
+            if not stocks_df.empty:
+                st.markdown("**Picks and F&O stocks in the news**")
+                show_s = stocks_df.head(25).drop(columns=["net tone"]).reset_index(drop=True)
+                neg = show_s["read"] == "Negative"
+                red = "background-color: rgba(209, 69, 59, 0.30); color: #ff8a80; font-weight: bold"
+                st.dataframe(show_s.style.apply(lambda r: [red if neg.loc[r.name] else ""] * len(r), axis=1),
+                             hide_index=True, width="stretch",
+                             column_config={"pick": st.column_config.CheckboxColumn("Today's pick"),
+                                            "link": st.column_config.LinkColumn("Article", display_text="Open")})
+                st.caption("★ = today's pick. Red rows read negative from their headlines.")
+            st.divider()
 
-with sec_live:
-    # ---------- Live board ----------
-    st.header("Live highlights")
-    if not mkt_open:
-        st.caption(":material/schedule: Market closed (NSE trades 09:15–15:30 IST, Mon–Fri) — "
-                   "prices are as of the last close.")
-    if not upstox_idx:
-        if ymap:
-            shown = [(lbl, ymap[tk]) for lbl, tk in YAHOO_INDEX.values() if tk in ymap]
-            cols = st.columns(max(1, len(shown)))
-            for col, (lbl, r) in zip(cols, shown):
-                col.metric(lbl, ld_fmt(r.last), fmt_pct(r.chg_pct) or None,
-                           help=f"Yahoo Finance {r.ticker} · last data point {r.as_of[:10]}")
-            st.caption(f"Index prices: {yahoo_source_note()} · refreshes with auto refresh (cached ~1 min). "
-                       "Add an Upstox token in the sidebar for exchange-direct prices.")
+if SHOW_MKT:
+    with sec_live:
+        # ---------- Live board ----------
+        st.header("Live highlights")
+        if not mkt_open:
+            st.caption(":material/schedule: Market closed (NSE trades 09:15–15:30 IST, Mon–Fri) — "
+                       "prices are as of the last close.")
+        if not upstox_idx:
+            if ymap:
+                shown = [(lbl, ymap[tk]) for lbl, tk in YAHOO_INDEX.values() if tk in ymap]
+                cols = st.columns(max(1, len(shown)))
+                for col, (lbl, r) in zip(cols, shown):
+                    col.metric(lbl, ld_fmt(r.last), fmt_pct(r.chg_pct) or None,
+                               help=f"Yahoo Finance {r.ticker} · last data point {r.as_of[:10]}")
+                st.caption(f"Index prices: {yahoo_source_note()} · refreshes with auto refresh (cached ~1 min). "
+                           "Add an Upstox token in the sidebar for exchange-direct prices.")
+            else:
+                st.caption("⚠ Could not load index prices from Yahoo Finance"
+                           + (f": {yidx_err[0]}" if yidx_err else "") + ". Showing the research snapshot.")
+        if live_err:
+            st.error(f"Upstox: {live_err}")
+        elif live is None:
+            st.info("Add your Upstox access token in the sidebar (or set UPSTOX_ACCESS_TOKEN) to see live prices "
+                    "for picks, peers and MCX futures.")
         else:
-            st.caption("⚠ Could not load index prices from Yahoo Finance"
-                       + (f": {yidx_err[0]}" if yidx_err else "") + ". Showing the research snapshot.")
-    if live_err:
-        st.error(f"Upstox: {live_err}")
-    elif live is None:
-        st.info("Add your Upstox access token in the sidebar (or set UPSTOX_ACCESS_TOKEN) to see live prices "
-                "for picks, peers and MCX futures.")
-    else:
-        st.caption(f"Upstox prices fetched {live['fetched_at']} · refresh the page to update (cached ~1 min)")
-        cols = st.columns(max(1, len(live["indices"]) + len(live["mcx"])))
-        i = 0
-        for r in live["indices"].itertuples():
-            cols[i].metric(r.index, ld_fmt(r.last_price), fmt_pct(r.chg_pct) or None); i += 1
-        for r in live["mcx"].itertuples():
-            cols[i].metric(f"MCX {r.commodity}", ld_fmt(r.last_price), fmt_pct(r.chg_pct) or None, help=r.contract); i += 1
-        for e in live["errors"][:5]:
-            st.caption(f"⚠ {e}")
+            st.caption(f"Upstox prices fetched {live['fetched_at']} · refresh the page to update (cached ~1 min)")
+            cols = st.columns(max(1, len(live["indices"]) + len(live["mcx"])))
+            i = 0
+            for r in live["indices"].itertuples():
+                cols[i].metric(r.index, ld_fmt(r.last_price), fmt_pct(r.chg_pct) or None); i += 1
+            for r in live["mcx"].itertuples():
+                cols[i].metric(f"MCX {r.commodity}", ld_fmt(r.last_price), fmt_pct(r.chg_pct) or None, help=r.contract); i += 1
+            for e in live["errors"][:5]:
+                st.caption(f"⚠ {e}")
 
-        # Spotlight ranking across picks + peers: big % move plus news mentions
-        st.markdown("**Live spotlight ranking** · picks and their peers, ranked by size of move and news mentions")
-        rows = []
-        owner = {}
-        for p in data["picks"]:
-            for s in p.get("nse_symbols", []):
-                owner[s] = (p["name"], "pick")
-            for s in p.get("peer_symbols", []):
-                owner.setdefault(s, (p["name"], "peer"))
-        for r in live["stocks"].itertuples():
-            if r.chg_pct is None or pd.isna(r.chg_pct):
-                continue
-            hits = len(ld.match_news(all_news, [r.symbol])) if not all_news.empty else 0
-            rows.append({"Symbol": r.symbol, "Group": owner.get(r.symbol, ("", ""))[0],
-                         "Role": owner.get(r.symbol, ("", ""))[1], "LTP": r.last_price,
-                         "% chg": round(r.chg_pct, 2), "News hits": hits,
-                         "Score": round(abs(r.chg_pct) + 1.0 * hits, 2),
-                         "Direction": "Up" if r.chg_pct > 0 else "Down"})
-        rank = pd.DataFrame(rows)
-        if not rank.empty:
-            if ip is not None:
-                rank = rank.merge(ip, left_on="Symbol", right_on="symbol", how="left").drop(columns=["symbol"])
-            rank = rank.sort_values("Score", ascending=False)
-            c1, c2 = st.columns(2)
-            c1.markdown("Top up-movers")
-            c1.dataframe(rank[rank["Direction"] == "Up"].head(8), hide_index=True, width="stretch")
-            c2.markdown("Top down-movers")
-            c2.dataframe(rank[rank["Direction"] == "Down"].head(8), hide_index=True, width="stretch")
-            with st.expander("Full live table"):
-                st.dataframe(rank, hide_index=True, width="stretch")
-        st.caption("Score = absolute % change + 1 per matching Moneycontrol or Investing.com headline. "
-                   "A screening aid, not a signal.")
+            # Spotlight ranking across picks + peers: big % move plus news mentions
+            st.markdown("**Live spotlight ranking** · picks and their peers, ranked by size of move and news mentions")
+            rows = []
+            owner = {}
+            for p in data["picks"]:
+                for s in p.get("nse_symbols", []):
+                    owner[s] = (p["name"], "pick")
+                for s in p.get("peer_symbols", []):
+                    owner.setdefault(s, (p["name"], "peer"))
+            for r in live["stocks"].itertuples():
+                if r.chg_pct is None or pd.isna(r.chg_pct):
+                    continue
+                hits = len(ld.match_news(all_news, [r.symbol])) if not all_news.empty else 0
+                rows.append({"Symbol": r.symbol, "Group": owner.get(r.symbol, ("", ""))[0],
+                             "Role": owner.get(r.symbol, ("", ""))[1], "LTP": r.last_price,
+                             "% chg": round(r.chg_pct, 2), "News hits": hits,
+                             "Score": round(abs(r.chg_pct) + 1.0 * hits, 2),
+                             "Direction": "Up" if r.chg_pct > 0 else "Down"})
+            rank = pd.DataFrame(rows)
+            if not rank.empty:
+                if ip is not None:
+                    rank = rank.merge(ip, left_on="Symbol", right_on="symbol", how="left").drop(columns=["symbol"])
+                rank = rank.sort_values("Score", ascending=False)
+                c1, c2 = st.columns(2)
+                c1.markdown("Top up-movers")
+                c1.dataframe(rank[rank["Direction"] == "Up"].head(8), hide_index=True, width="stretch")
+                c2.markdown("Top down-movers")
+                c2.dataframe(rank[rank["Direction"] == "Down"].head(8), hide_index=True, width="stretch")
+                with st.expander("Full live table"):
+                    st.dataframe(rank, hide_index=True, width="stretch")
+            st.caption("Score = absolute % change + 1 per matching Moneycontrol or Investing.com headline. "
+                       "A screening aid, not a signal.")
 
-with sec_news:
-    if use_news:
-        st.markdown("#### Local news (Moneycontrol)")
-        st.caption(f"Source: {news_src} · {len(news)} headlines from the last day · newest first · "
-                   "refreshed every 5 minutes. Links open the Moneycontrol article.")
-        for e in news_err[:1]:
-            st.caption(f"ℹ {e}")
-        if news.empty:
-            st.info("No Moneycontrol headlines could be loaded right now.")
-        else:
-            present = set(news["feed"])
-            mc_feeds = [f for f in list(live_cfg.get("news_feeds", {})) + list(
-                live_cfg.get("news_feeds_fallback", MC_FALLBACK_FEEDS)) if f in present]
-            for tab, fd in zip(st.tabs([f.replace("Moneycontrol – ", "") for f in mc_feeds]), mc_feeds):
-                with tab:
-                    with st.container(height=420):
-                        for r in news[news["feed"] == fd].head(40).itertuples():
-                            when = r.ts.tz_convert("Asia/Kolkata").strftime("%d %b %H:%M IST") \
-                                if not pd.isna(r.ts) else r.published
-                            st.markdown(f"- [{r.title}]({r.link}) · {when}")
+if SHOW_MKT:
+    with sec_news:
+        if use_news:
+            st.markdown("#### Local news (Moneycontrol)")
+            st.caption(f"Source: {news_src} · {len(news)} headlines from the last day · newest first · "
+                       "refreshed every 5 minutes. Links open the Moneycontrol article.")
+            for e in news_err[:1]:
+                st.caption(f"ℹ {e}")
+            if news.empty:
+                st.info("No Moneycontrol headlines could be loaded right now.")
+            else:
+                present = set(news["feed"])
+                mc_feeds = [f for f in list(live_cfg.get("news_feeds", {})) + list(
+                    live_cfg.get("news_feeds_fallback", MC_FALLBACK_FEEDS)) if f in present]
+                for tab, fd in zip(st.tabs([f.replace("Moneycontrol – ", "") for f in mc_feeds]), mc_feeds):
+                    with tab:
+                        with st.container(height=420):
+                            for r in news[news["feed"] == fd].head(40).itertuples():
+                                when = r.ts.tz_convert("Asia/Kolkata").strftime("%d %b %H:%M IST") \
+                                    if not pd.isna(r.ts) else r.published
+                                st.markdown(f"- [{r.title}]({r.link}) · {when}")
 
-with sec_trends:
-    # ---------- Global cues ----------
-    st.subheader("Global cues and their impact on Indian stocks")
-    gl, gl_err = (pd.DataFrame(), [])
-    adr_df = pd.DataFrame()
-    if use_global:
-        tk = dict(data.get("global_tickers", {}))
-        tk.update({f"ADR {a['adr']}": a["adr"] for a in data.get("adrs", [])})
-        for reg in REGIONS.values():
-            for n, t in reg["indices"].items():
+if SHOW_MKT:
+    with sec_trends:
+        # ---------- Global cues ----------
+        st.subheader("Global cues and their impact on Indian stocks")
+        gl, gl_err = (pd.DataFrame(), [])
+        adr_df = pd.DataFrame()
+        if use_global:
+            tk = dict(data.get("global_tickers", {}))
+            tk.update({f"ADR {a['adr']}": a["adr"] for a in data.get("adrs", [])})
+            for reg in REGIONS.values():
+                for n, t in reg["indices"].items():
+                    if t not in tk.values():
+                        tk[n] = t
+            for n, t in EXTRA_TICKERS.items():
                 if t not in tk.values():
                     tk[n] = t
-        for n, t in EXTRA_TICKERS.items():
-            if t not in tk.values():
-                tk[n] = t
-        with st.spinner("Fetching global markets..."):
-            gl, gl_err = get_global(json.dumps(tk))
-    gl_map = {r.ticker: r for r in gl.itertuples()} if not gl.empty else {}
-    if gl_map:
-        shown_g = [n for n, t in data["global_tickers"].items() if t in gl_map]
-        for i in range(0, len(shown_g), 5):
-            cols = st.columns(5)
-            for col, n in zip(cols, shown_g[i:i + 5]):
-                r = gl_map[data["global_tickers"][n]]
-                col.metric(n, f"{r.last:,.2f}", fmt_pct(r.chg_pct), help=f"Last data point {r.as_of}")
-        st.caption("Live from Yahoo Finance (unofficial, may be delayed 15 min). Snapshot notes below are from Thursday's news.")
-    elif use_global:
-        st.caption("Live global data unavailable: " + "; ".join(gl_err[:2]))
+            with st.spinner("Fetching global markets..."):
+                gl, gl_err = get_global(json.dumps(tk))
+        gl_map = {r.ticker: r for r in gl.itertuples()} if not gl.empty else {}
+        if gl_map:
+            shown_g = [n for n, t in data["global_tickers"].items() if t in gl_map]
+            for i in range(0, len(shown_g), 5):
+                cols = st.columns(5)
+                for col, n in zip(cols, shown_g[i:i + 5]):
+                    r = gl_map[data["global_tickers"][n]]
+                    col.metric(n, f"{r.last:,.2f}", fmt_pct(r.chg_pct), help=f"Last data point {r.as_of}")
+            st.caption("Live from Yahoo Finance (unofficial, may be delayed 15 min). Snapshot notes below are from Thursday's news.")
+        elif use_global:
+            st.caption("Live global data unavailable: " + "; ".join(gl_err[:2]))
 
-    # ---------- US / Europe / Asia -> Indian shares ----------
-    st.markdown("#### How US, European and Asian shares feed into Indian shares")
-    pick_syms = {s for p in data["picks"] for s in p.get("nse_symbols", [])}
-    if not gl_map:
-        st.caption("Turn on live global markets in the sidebar to see today's regional cues.")
-    else:
-        reg_cols = st.columns(len(REGIONS))
-        for col, (region, cfg) in zip(reg_cols, REGIONS.items()):
-            moves = [gl_map[t].chg_pct for t in cfg["indices"].values() if t in gl_map]
-            avg = sum(moves) / len(moves) if moves else None
-            label, colr = cue(avg)
-            with col.container(border=True):
-                st.markdown(f"**{region}** · :{colr}-badge[{label} cue for India]")
-                if avg is not None:
-                    st.caption(f"Average index move {fmt_pct(avg)}. {cfg['timing']}")
-                for n, t in cfg["indices"].items():
-                    if t in gl_map:
-                        r = gl_map[t]
-                        c = "green" if r.chg_pct >= 0 else "red"
-                        st.markdown(f"{n}: {r.last:,.2f} :{c}[{fmt_pct(r.chg_pct)}]")
-                st.markdown("**Read for Indian shares**")
-                for tkr, inverse, sector, names in cfg["links"]:
-                    r = gl_map.get(tkr)
-                    if r is None:
-                        continue
-                    eff = -r.chg_pct if inverse else r.chg_pct
-                    lab, c = cue(eff)
-                    word = {"Positive": "Supportive", "Negative": "Pressure", "Neutral": "Neutral"}.get(lab, lab)
-                    hit = [s for s in names if s in pick_syms]
-                    hit_txt = f" · **Today's picks:** {', '.join(hit)}" if hit else ""
-                    st.markdown(f":{c}[**{word}**] {sector}{hit_txt}")
-                    st.caption(f"Driver {r.name} {fmt_pct(r.chg_pct)} · {', '.join(names)}")
-        st.caption("Rule of thumb: a region is a positive cue when its indices average above +0.3%, negative below "
-                   "-0.3%. 'Supportive' / 'Pressure' apply the driver's move to the Indian sector (rising US VIX or "
-                   "US yields count as pressure). These are typical links, not forecasts.")
-
-with sec_news:
-    # ---------- International news (Investing.com) ----------
-    if use_intl:
-        st.markdown("#### International news (Investing.com)")
-        if intl.empty:
-            st.caption("No Investing.com headlines right now. " + "; ".join(intl_err[:2]))
+        # ---------- US / Europe / Asia -> Indian shares ----------
+        st.markdown("#### How US, European and Asian shares feed into Indian shares")
+        pick_syms = {s for p in data["picks"] for s in p.get("nse_symbols", [])}
+        if not gl_map:
+            st.caption("Turn on live global markets in the sidebar to see today's regional cues.")
         else:
-            rcols = st.columns(len(REGION_NEWS_KW))
-            for col, (region, kws) in zip(rcols, REGION_NEWS_KW.items()):
-                pat = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(k) for k in kws) + r")(?!\w)")  # case-sensitive
-                hits = intl[(intl["title"].fillna("") + " " + intl["summary"].fillna("")).str.contains(pat)]
+            reg_cols = st.columns(len(REGIONS))
+            for col, (region, cfg) in zip(reg_cols, REGIONS.items()):
+                moves = [gl_map[t].chg_pct for t in cfg["indices"].values() if t in gl_map]
+                avg = sum(moves) / len(moves) if moves else None
+                label, colr = cue(avg)
                 with col.container(border=True):
-                    st.markdown(f"**{region}** · {len(hits)} headline{'s' if len(hits) != 1 else ''}")
-                    for r in hits.head(4).itertuples():
-                        st.markdown(f"- [{r.title}]({r.link})")
-                        st.caption(f"{r.feed.replace('Investing.com – ', '')} · {r.published}")
-                    if hits.empty:
-                        st.caption("No matching headlines.")
-            with st.expander(f"All Investing.com headlines ({len(intl)})"):
-                for e in intl_err:
-                    st.caption(f"⚠ {e}")
-                feeds = list(dict.fromkeys(intl["feed"]))
-                for tab, fd in zip(st.tabs([f.replace("Investing.com – ", "") for f in feeds]), feeds):
-                    with tab:
-                        for r in intl[intl["feed"] == fd].itertuples():
-                            st.markdown(f"- [{r.title}]({r.link}) · {r.published}")
-            st.caption("Source: Investing.com public RSS feeds, refreshed every 5 minutes. Times as published by "
-                       "Investing.com. Headlines are matched to regions and picks by keyword.")
+                    st.markdown(f"**{region}** · :{colr}-badge[{label} cue for India]")
+                    if avg is not None:
+                        st.caption(f"Average index move {fmt_pct(avg)}. {cfg['timing']}")
+                    for n, t in cfg["indices"].items():
+                        if t in gl_map:
+                            r = gl_map[t]
+                            c = "green" if r.chg_pct >= 0 else "red"
+                            st.markdown(f"{n}: {r.last:,.2f} :{c}[{fmt_pct(r.chg_pct)}]")
+                    st.markdown("**Read for Indian shares**")
+                    for tkr, inverse, sector, names in cfg["links"]:
+                        r = gl_map.get(tkr)
+                        if r is None:
+                            continue
+                        eff = -r.chg_pct if inverse else r.chg_pct
+                        lab, c = cue(eff)
+                        word = {"Positive": "Supportive", "Negative": "Pressure", "Neutral": "Neutral"}.get(lab, lab)
+                        hit = [s for s in names if s in pick_syms]
+                        hit_txt = f" · **Today's picks:** {', '.join(hit)}" if hit else ""
+                        st.markdown(f":{c}[**{word}**] {sector}{hit_txt}")
+                        st.caption(f"Driver {r.name} {fmt_pct(r.chg_pct)} · {', '.join(names)}")
+            st.caption("Rule of thumb: a region is a positive cue when its indices average above +0.3%, negative below "
+                       "-0.3%. 'Supportive' / 'Pressure' apply the driver's move to the Indian sector (rising US VIX or "
+                       "US yields count as pressure). These are typical links, not forecasts.")
 
-with sec_trends:
-    for g in data.get("global_impacts", []):
-        with st.container(border=True):
-            live_txt = ""
-            if g.get("ticker") and g["ticker"] in gl_map:
-                r = gl_map[g["ticker"]]
-                live_txt = f" · **Live:** {r.last:,.2f} ({fmt_pct(r.chg_pct)})"
-            st.markdown(f"**{g['factor']}** · {g['reading']}  \n*Snapshot:* {g['snapshot']}{live_txt}")
-            st.markdown(g["impact"])
-            c1, c2 = st.columns(2)
-            c1.markdown(f":green[**Gainers in India:**] {g['winners']}")
-            c2.markdown(f":red[**Losers in India:**] {g['losers']}")
+if SHOW_MKT:
+    with sec_news:
+        # ---------- International news (Investing.com) ----------
+        if use_intl:
+            st.markdown("#### International news (Investing.com)")
+            if intl.empty:
+                st.caption("No Investing.com headlines right now. " + "; ".join(intl_err[:2]))
+            else:
+                rcols = st.columns(len(REGION_NEWS_KW))
+                for col, (region, kws) in zip(rcols, REGION_NEWS_KW.items()):
+                    pat = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(k) for k in kws) + r")(?!\w)")  # case-sensitive
+                    hits = intl[(intl["title"].fillna("") + " " + intl["summary"].fillna("")).str.contains(pat)]
+                    with col.container(border=True):
+                        st.markdown(f"**{region}** · {len(hits)} headline{'s' if len(hits) != 1 else ''}")
+                        for r in hits.head(4).itertuples():
+                            st.markdown(f"- [{r.title}]({r.link})")
+                            st.caption(f"{r.feed.replace('Investing.com – ', '')} · {r.published}")
+                        if hits.empty:
+                            st.caption("No matching headlines.")
+                with st.expander(f"All Investing.com headlines ({len(intl)})"):
+                    for e in intl_err:
+                        st.caption(f"⚠ {e}")
+                    feeds = list(dict.fromkeys(intl["feed"]))
+                    for tab, fd in zip(st.tabs([f.replace("Investing.com – ", "") for f in feeds]), feeds):
+                        with tab:
+                            for r in intl[intl["feed"] == fd].itertuples():
+                                st.markdown(f"- [{r.title}]({r.link}) · {r.published}")
+                st.caption("Source: Investing.com public RSS feeds, refreshed every 5 minutes. Times as published by "
+                           "Investing.com. Headlines are matched to regions and picks by keyword.")
 
-    st.markdown("**Indian stocks listed in the US (ADRs)**: their overnight move often previews the Indian open")
-    adr_rows = []
-    for a in data.get("adrs", []):
-        r = gl_map.get(a["adr"])
-        adr_rows.append({"Company": a["name"], "ADR": a["adr"], "NSE": a["nse"] or "-",
-                         "ADR price ($)": round(r.last, 2) if r else None,
-                         "ADR % chg": round(r.chg_pct, 2) if r else None, "Why it matters": a["why"]})
-    st.dataframe(pd.DataFrame(adr_rows), hide_index=True, width="stretch")
+if SHOW_MKT:
+    with sec_trends:
+        for g in data.get("global_impacts", []):
+            with st.container(border=True):
+                live_txt = ""
+                if g.get("ticker") and g["ticker"] in gl_map:
+                    r = gl_map[g["ticker"]]
+                    live_txt = f" · **Live:** {r.last:,.2f} ({fmt_pct(r.chg_pct)})"
+                st.markdown(f"**{g['factor']}** · {g['reading']}  \n*Snapshot:* {g['snapshot']}{live_txt}")
+                st.markdown(g["impact"])
+                c1, c2 = st.columns(2)
+                c1.markdown(f":green[**Gainers in India:**] {g['winners']}")
+                c2.markdown(f":red[**Losers in India:**] {g['losers']}")
 
-with sec_events:
-    # ---------- Events ----------
-    st.subheader("What moves the market (IST)")
-    cols = st.columns(len(data["events"]))
-    for col, (t, txt) in zip(cols, data["events"]):
-        col.markdown(f"**{t}**  \n{txt}")
+        st.markdown("**Indian stocks listed in the US (ADRs)**: their overnight move often previews the Indian open")
+        adr_rows = []
+        for a in data.get("adrs", []):
+            r = gl_map.get(a["adr"])
+            adr_rows.append({"Company": a["name"], "ADR": a["adr"], "NSE": a["nse"] or "-",
+                             "ADR price ($)": round(r.last, 2) if r else None,
+                             "ADR % chg": round(r.chg_pct, 2) if r else None, "Why it matters": a["why"]})
+        st.dataframe(pd.DataFrame(adr_rows), hide_index=True, width="stretch")
 
-with sec_live:
-    # ---------- Tiles ----------
-    st.subheader("Where things stand")
-    tile_keys = ["nifty", "banknifty", "psubank", "vix", "fii", "usdinr", "brent", "dxy"]
-    up_idx = {r.index: r for r in live["indices"].itertuples()} if upstox_idx else {}
-    n_live = 0
-    for row_keys in (tile_keys[:4], tile_keys[4:]):
-        cols = st.columns(4)
-        for col, k in zip(cols, row_keys):
-            m = macro.get(k)
-            lbl, tk = (YAHOO_INDEX.get(k) or YAHOO_MACRO.get(k) or (m["label"] if m else k, None))
-            if m:
-                lbl = m["label"]
-            if lbl in up_idx and up_idx[lbl].last_price is not None:
-                r = up_idx[lbl]
-                col.metric(lbl, ld_fmt(r.last_price), fmt_pct(r.chg_pct) or None, help="Upstox live")
-                n_live += 1
-            elif tk in ymap:
-                r = ymap[tk]
-                col.metric(lbl, fmt_inr(r.last), fmt_pct(r.chg_pct) or None,
-                           help=f"Yahoo Finance {tk} · last data point {r.as_of[:10]}")
-                n_live += 1
-            elif m:
-                col.metric(lbl, fmt_inr(m["value"]), fmt_pct(m["chg_pct"]) or None,
-                           help=f"Research snapshot as of {data['as_of']}")
-    if n_live:
-        src = "Upstox live" if up_idx else yahoo_source_note()
-        st.caption(f"Prices: {src}. FII/DII flows and any tile without a live price are from the research "
-                   f"snapshot ({data['as_of']}).")
-    else:
-        st.caption(f"Research snapshot as of {data['as_of']}.")
+if SHOW_MKT:
+    with sec_events:
+        # ---------- Events ----------
+        st.subheader("What moves the market (IST)")
+        cols = st.columns(len(data["events"]))
+        for col, (t, txt) in zip(cols, data["events"]):
+            col.markdown(f"**{t}**  \n{txt}")
+
+if SHOW_MKT:
+    with sec_live:
+        # ---------- Tiles ----------
+        st.subheader("Where things stand")
+        tile_keys = ["nifty", "banknifty", "psubank", "vix", "fii", "usdinr", "brent", "dxy"]
+        up_idx = {r.index: r for r in live["indices"].itertuples()} if upstox_idx else {}
+        n_live = 0
+        for row_keys in (tile_keys[:4], tile_keys[4:]):
+            cols = st.columns(4)
+            for col, k in zip(cols, row_keys):
+                m = macro.get(k)
+                lbl, tk = (YAHOO_INDEX.get(k) or YAHOO_MACRO.get(k) or (m["label"] if m else k, None))
+                if m:
+                    lbl = m["label"]
+                if lbl in up_idx and up_idx[lbl].last_price is not None:
+                    r = up_idx[lbl]
+                    col.metric(lbl, ld_fmt(r.last_price), fmt_pct(r.chg_pct) or None, help="Upstox live")
+                    n_live += 1
+                elif tk in ymap:
+                    r = ymap[tk]
+                    col.metric(lbl, fmt_inr(r.last), fmt_pct(r.chg_pct) or None,
+                               help=f"Yahoo Finance {tk} · last data point {r.as_of[:10]}")
+                    n_live += 1
+                elif m:
+                    col.metric(lbl, fmt_inr(m["value"]), fmt_pct(m["chg_pct"]) or None,
+                               help=f"Research snapshot as of {data['as_of']}")
+        if n_live:
+            src = "Upstox live" if up_idx else yahoo_source_note()
+            st.caption(f"Prices: {src}. FII/DII flows and any tile without a live price are from the research "
+                       f"snapshot ({data['as_of']}).")
+        else:
+            st.caption(f"Research snapshot as of {data['as_of']}.")
 
 # ---------- Intraday chart and trade plan ----------
 def pick_symbol(p: dict) -> str:
@@ -834,130 +848,135 @@ def render_trade_plan(p: dict, s: intraday.Setup | None):
                    "(dotted), and the plan's stop and targets (dashed). Triangles mark entries, crosses exits.")
 
 
-with sec_picks:
-    # ---------- Chart ----------
-    st.subheader("How the rate-sensitive watchlist closed")
-    closes = [p for p in data["picks"] if p["chg_pct"] is not None]
-    df = pd.DataFrame(closes).sort_values("chg_pct")
-    if live_px:
-        df["chg_pct"] = df.apply(lambda r: live_px.get(r["symbol"], (None, r["chg_pct"]))[1], axis=1)
-        df = df.dropna(subset=["chg_pct"]).sort_values("chg_pct")
-    fig = go.Figure(
-        go.Bar(
-            x=df["chg_pct"],
-            y=df["symbol"],
-            orientation="h",
-            marker_color=["#2e9e5b" if v >= 0 else "#d1453b" for v in df["chg_pct"]],
-            text=[fmt_pct(v) for v in df["chg_pct"]],
-            textposition="outside",
-            hovertext=[f"{n}: ₹{fmt_inr(c)}" for n, c in zip(df["name"], df["close"])],
-            hoverinfo="text",
+if SHOW_PICKS:
+    with sec_picks:
+        # ---------- Chart ----------
+        st.subheader("How the rate-sensitive watchlist closed")
+        closes = [p for p in data["picks"] if p["chg_pct"] is not None]
+        df = pd.DataFrame(closes).sort_values("chg_pct")
+        if live_px:
+            df["chg_pct"] = df.apply(lambda r: live_px.get(r["symbol"], (None, r["chg_pct"]))[1], axis=1)
+            df = df.dropna(subset=["chg_pct"]).sort_values("chg_pct")
+        fig = go.Figure(
+            go.Bar(
+                x=df["chg_pct"],
+                y=df["symbol"],
+                orientation="h",
+                marker_color=["#2e9e5b" if v >= 0 else "#d1453b" for v in df["chg_pct"]],
+                text=[fmt_pct(v) for v in df["chg_pct"]],
+                textposition="outside",
+                hovertext=[f"{n}: ₹{fmt_inr(c)}" for n, c in zip(df["name"], df["close"])],
+                hoverinfo="text",
+            )
         )
-    )
-    fig.update_layout(height=40 * len(df) + 60, margin=dict(l=10, r=40, t=10, b=10), xaxis_title="% change")
-    st.plotly_chart(fig, width="stretch")
-    st.caption("Live % change vs previous close (Upstox)" if live_px else "Percent change on the snapshot day.")
+        fig.update_layout(height=40 * len(df) + 60, margin=dict(l=10, r=40, t=10, b=10), xaxis_title="% change")
+        st.plotly_chart(fig, width="stretch")
+        st.caption("Live % change vs previous close (Upstox)" if live_px else "Percent change on the snapshot day.")
 
-    # ---------- Picks ----------
-    st.subheader("Stock picks: why each was chosen, sector peers and value alternatives")
-    shown = [p for p in data["picks"] if p["bias"] in pick_bias and p["sector"] in pick_sector]
-    shown.sort(key=lambda p: not is_downside(p["bias"]))  # downside-bias picks first
-    down_picks = [p for p in data["picks"] if is_downside(p["bias"])]
-    if down_picks:
-        st.error(", ".join(f"{p['name']} ({p['symbol']})" for p in down_picks),
-                 title="Downside bias in today's research", icon=":material/trending_down:")
-    else:
-        st.caption("No pick carries a downside bias in today's research. See Backtest → Pick of the day for a "
-                   "price-trend check that flags shares trending down.")
-    setups = intraday_setups(shown)
-    render_plan_summary(shown, setups)
-    pages_traders.render_pick_setups(shown, token, setups, pick_symbol, now_ist.date())
-    for i in range(0, len(shown), 2):
+        # ---------- Picks ----------
+        st.subheader("Stock picks: why each was chosen, sector peers and value alternatives")
+        shown = [p for p in data["picks"] if p["bias"] in pick_bias and p["sector"] in pick_sector]
+        shown.sort(key=lambda p: not is_downside(p["bias"]))  # downside-bias picks first
+        down_picks = [p for p in data["picks"] if is_downside(p["bias"])]
+        if down_picks:
+            st.error(", ".join(f"{p['name']} ({p['symbol']})" for p in down_picks),
+                     title="Downside bias in today's research", icon=":material/trending_down:")
+        else:
+            st.caption("No pick carries a downside bias in today's research. See Backtest → Pick of the day for a "
+                       "price-trend check that flags shares trending down.")
+        setups = intraday_setups(shown)
+        render_plan_summary(shown, setups)
+        pages_traders.render_pick_setups(shown, token, setups, pick_symbol, now_ist.date())
+        for i in range(0, len(shown), 2):
+            cols = st.columns(2)
+            for col, p in zip(cols, shown[i : i + 2]):
+                with col.container(border=True):
+                    color = BIAS_COLOR.get(p["bias"], "gray")
+                    st.markdown(f"#### {p['name']}  \n`{p['symbol']}` · {p['sector']} · :{color}[**{p['bias']}**]")
+                    if is_downside(p["bias"]):
+                        st.markdown(":red-background[:material/trending_down: **Downside bias**: the research leans "
+                                    "lower for this share today.]")
+                    lives = [(s, live_px[s]) for s in p.get("nse_symbols", []) if s in live_px]
+                    for s, (lp, lc) in lives:
+                        st.markdown(f"**Live {s}:** ₹{ld_fmt(lp)} ({fmt_pct(lc)})")
+                    if lives:
+                        pass
+                    elif p["close"] is not None:
+                        st.markdown(f"**Close:** ₹{fmt_inr(p['close'])} ({fmt_pct(p['chg_pct'])})")
+                    else:
+                        st.caption("No verified close in the sources used.")
+                    for w in p["why"]:
+                        st.markdown(f"- {w}")
+                    render_trade_plan(p, setups.get(pick_symbol(p)))
+                    st.markdown(f"**Sector peers:** {p['peers']}")
+                    va = p.get("value_alt")
+                    if va:
+                        st.markdown(f":blue[**Value alternative:**] {va['alts']}  \n{va['reason']}")
+                        if va.get("source"):
+                            st.caption(f"Valuation source: {va['source']}. Check current P/E before acting.")
+                    peer_live = [f"{s} {fmt_pct(live_px[s][1])}" for s in p.get("peer_symbols", []) if s in live_px and live_px[s][1] is not None]
+                    if peer_live:
+                        st.caption("Peers live: " + " · ".join(peer_live))
+                    if ip is not None:
+                        iprow = ip[ip["symbol"].isin(p.get("nse_symbols", []))]
+                        if not iprow.empty:
+                            st.dataframe(iprow, hide_index=True, width="stretch")
+                    if use_news and not news.empty:
+                        hits = ld.match_news(news, p.get("keywords", []))
+                        for r in hits.head(3).itertuples():
+                            st.markdown(f"📰 [{r.title}]({r.link})")
+                    if use_intl and not intl.empty:
+                        for r in ld.match_news(intl, p.get("keywords", [])).head(2).itertuples():
+                            st.markdown(f":material/public: [{r.title}]({r.link}) · Investing.com")
+
+if SHOW_PICKS:
+    with sec_picks:
+        # ---------- Commodities ----------
+        st.subheader("Commodity picks (MCX)")
         cols = st.columns(2)
-        for col, p in zip(cols, shown[i : i + 2]):
-            with col.container(border=True):
-                color = BIAS_COLOR.get(p["bias"], "gray")
-                st.markdown(f"#### {p['name']}  \n`{p['symbol']}` · {p['sector']} · :{color}[**{p['bias']}**]")
-                if is_downside(p["bias"]):
-                    st.markdown(":red-background[:material/trending_down: **Downside bias**: the research leans "
-                                "lower for this share today.]")
-                lives = [(s, live_px[s]) for s in p.get("nse_symbols", []) if s in live_px]
-                for s, (lp, lc) in lives:
-                    st.markdown(f"**Live {s}:** ₹{ld_fmt(lp)} ({fmt_pct(lc)})")
-                if lives:
-                    pass
-                elif p["close"] is not None:
-                    st.markdown(f"**Close:** ₹{fmt_inr(p['close'])} ({fmt_pct(p['chg_pct'])})")
-                else:
-                    st.caption("No verified close in the sources used.")
-                for w in p["why"]:
+        for idx, c in enumerate(data["commodities"]):
+            with cols[idx % 2].container(border=True):
+                color = BIAS_COLOR.get(c["bias"], "gray")
+                st.markdown(f"#### {c['name']}  \n:{color}[**{c['bias']}**]")
+                if c["price"] is not None:
+                    st.markdown(f"**{fmt_inr(c['price'])} {c['unit']}** ({fmt_pct(c['chg_pct'])})")
+                for w in c["why"]:
                     st.markdown(f"- {w}")
-                render_trade_plan(p, setups.get(pick_symbol(p)))
-                st.markdown(f"**Sector peers:** {p['peers']}")
-                va = p.get("value_alt")
-                if va:
-                    st.markdown(f":blue[**Value alternative:**] {va['alts']}  \n{va['reason']}")
-                    if va.get("source"):
-                        st.caption(f"Valuation source: {va['source']}. Check current P/E before acting.")
-                peer_live = [f"{s} {fmt_pct(live_px[s][1])}" for s in p.get("peer_symbols", []) if s in live_px and live_px[s][1] is not None]
-                if peer_live:
-                    st.caption("Peers live: " + " · ".join(peer_live))
-                if ip is not None:
-                    iprow = ip[ip["symbol"].isin(p.get("nse_symbols", []))]
-                    if not iprow.empty:
-                        st.dataframe(iprow, hide_index=True, width="stretch")
-                if use_news and not news.empty:
-                    hits = ld.match_news(news, p.get("keywords", []))
-                    for r in hits.head(3).itertuples():
-                        st.markdown(f"📰 [{r.title}]({r.link})")
-                if use_intl and not intl.empty:
-                    for r in ld.match_news(intl, p.get("keywords", [])).head(2).itertuples():
-                        st.markdown(f":material/public: [{r.title}]({r.link}) · Investing.com")
+                st.markdown(f"**Related stocks:** {c['related']}")
 
-with sec_picks:
-    # ---------- Commodities ----------
-    st.subheader("Commodity picks (MCX)")
-    cols = st.columns(2)
-    for idx, c in enumerate(data["commodities"]):
-        with cols[idx % 2].container(border=True):
-            color = BIAS_COLOR.get(c["bias"], "gray")
-            st.markdown(f"#### {c['name']}  \n:{color}[**{c['bias']}**]")
-            if c["price"] is not None:
-                st.markdown(f"**{fmt_inr(c['price'])} {c['unit']}** ({fmt_pct(c['chg_pct'])})")
-            for w in c["why"]:
-                st.markdown(f"- {w}")
-            st.markdown(f"**Related stocks:** {c['related']}")
+if SHOW_MKT:
+    with sec_events:
+        # ---------- RBI map ----------
+        st.subheader("RBI outcome map")
+        st.table(pd.DataFrame(data["rbi_map"], columns=["Outcome", "Likely winners", "Likely losers"]))
 
-with sec_events:
-    # ---------- RBI map ----------
-    st.subheader("RBI outcome map")
-    st.table(pd.DataFrame(data["rbi_map"], columns=["Outcome", "Likely winners", "Likely losers"]))
+if SHOW_PICKS:
+    with sec_picks:
+        # ---------- Strategies ----------
+        st.subheader("Strategy by market scenario")
+        lv = lambda k: fmt_inr(macro[k]["value"], 0) if k in macro else "?"
+        st.caption(
+            f"Nifty support {lv('nifty_s1')} then {lv('nifty_s2')}; resistance {lv('nifty_r1')} then {lv('nifty_r2')}; "
+            f"highest call OI {lv('nifty_callwall')}. Bank Nifty support {lv('bank_s1')}, needs {lv('bank_r1')} to turn up."
+        )
+        tabs = st.tabs(list(data["strategies"].keys()))
+        for tab, (name, steps) in zip(tabs, data["strategies"].items()):
+            with tab:
+                for s in steps:
+                    st.markdown(f"- {s}")
 
-with sec_picks:
-    # ---------- Strategies ----------
-    st.subheader("Strategy by market scenario")
-    lv = lambda k: fmt_inr(macro[k]["value"], 0) if k in macro else "?"
-    st.caption(
-        f"Nifty support {lv('nifty_s1')} then {lv('nifty_s2')}; resistance {lv('nifty_r1')} then {lv('nifty_r2')}; "
-        f"highest call OI {lv('nifty_callwall')}. Bank Nifty support {lv('bank_s1')}, needs {lv('bank_r1')} to turn up."
-    )
-    tabs = st.tabs(list(data["strategies"].keys()))
-    for tab, (name, steps) in zip(tabs, data["strategies"].items()):
-        with tab:
-            for s in steps:
+if SHOW_MKT:
+    with sec_context:
+        # ---------- Context ----------
+        st.header("Seasonality, policy and results backdrop")
+        cols = st.columns(len(data["context"]))
+        for col, (title, items) in zip(cols, data["context"].items()):
+            with col.container(border=True):
+                st.markdown(f"**{title}**")
+                for it in items:
+                    st.markdown(f"- {it}")
+
+        with st.expander("Sources"):
+            srcs = sorted({m["source"] for m in data["macro"]} | {p.get("source", "") for p in data["commodities"]} - {""})
+            for s in srcs:
                 st.markdown(f"- {s}")
-
-with sec_context:
-    # ---------- Context ----------
-    st.header("Seasonality, policy and results backdrop")
-    cols = st.columns(len(data["context"]))
-    for col, (title, items) in zip(cols, data["context"].items()):
-        with col.container(border=True):
-            st.markdown(f"**{title}**")
-            for it in items:
-                st.markdown(f"- {it}")
-
-    with st.expander("Sources"):
-        srcs = sorted({m["source"] for m in data["macro"]} | {p.get("source", "") for p in data["commodities"]} - {""})
-        for s in srcs:
-            st.markdown(f"- {s}")

@@ -13,6 +13,7 @@ import fno
 import live_data as ld
 import pages_fno
 import pages_traders
+import live_pnl
 from paper import PaperBook
 
 ORDER_HELP = {
@@ -32,36 +33,97 @@ def _universe(data: dict) -> list[str]:
     return sorted(dict.fromkeys(syms))
 
 
-def render_paper(data: dict, live_px: dict):
+def render_paper_hub(data: dict, live_px: dict, token: str):
+    """Paper trading tab: equity and F&O books, each with a live P&L panel."""
     st.title("Paper trading")
     st.info("Simulation only. Nothing here is sent to Upstox or any broker. Orders are matched locally "
-            "against live Upstox prices (when your token is set) or prices you enter.")
-    book = PaperBook()
-    prices = {s: v[0] for s, v in live_px.items() if v and v[0] is not None}
+            "against live Upstox prices (when your token is set) or prices you enter.", icon=":material/science:")
+    every = live_pnl.refresh_control(token)
+    t_eq, t_fo = st.tabs([":material/show_chart: Equity", ":material/candlestick_chart: F&O"],
+                         key="paper_tabs", on_change="rerun")
+    if t_eq.open:
+        with t_eq:
+            render_paper(data, live_px, token, every)
+    if t_fo.open:
+        with t_fo:
+            pages_fno.render_fno_paper(data, token, every)
+
+
+def _manual_prices(text: str) -> dict:
+    out = {}
+    for line in text.splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            try:
+                out[k.strip().upper()] = float(v)
+            except ValueError:
+                st.warning(f"Ignored: {line}")
+    return out
+
+
+def render_paper(data: dict, live_px: dict, token: str = "", every: int = 0):
+    base = {s: v[0] for s, v in live_px.items() if v and v[0] is not None}
 
     with st.expander("Manual prices (use when live prices are off or the market is closed)"):
-        manual = st.text_area("One per line: SYMBOL=PRICE", placeholder="SBIN=1120\nMCX=4100")
-        for line in manual.splitlines():
-            if "=" in line:
-                k, v = line.split("=", 1)
-                try:
-                    prices[k.strip().upper()] = float(v)
-                except ValueError:
-                    st.warning(f"Ignored: {line}")
+        manual = _manual_prices(st.text_area("One per line: SYMBOL=PRICE", placeholder="SBIN=1120\nMCX=4100"))
 
-    events = book.process(prices)
-    for e in events:
-        st.toast(e)
+    def current_prices(book: PaperBook) -> tuple[dict, str | None]:
+        syms = {o["symbol"] for o in book.s["orders"] if o["status"] == "OPEN"}
+        syms |= {s for s, p in book.s["positions"].items() if p["qty"]}
+        prices, err = dict(base), None
+        if token and syms:
+            keys = live_pnl.equity_keys(token, tuple(sorted(syms)))
+            q, err = live_pnl.ltp_by_key(token, keys.values())
+            prices.update({s: q[k] for s, k in keys.items() if k in q})
+        prices.update(manual)
+        return prices, err
 
-    summ = book.summary(prices)
-    c = st.columns(5)
-    c[0].metric("Equity", f"₹{summ['equity']:,.0f}")
-    c[1].metric("Cash", f"₹{summ['cash']:,.0f}")
-    c[2].metric("Total P&L", f"₹{summ['pnl']:,.0f}")
-    c[3].metric("Realised", f"₹{summ['realised']:,.0f}")
-    c[4].metric("Unrealised", f"₹{summ['unrealised']:,.0f}")
+    # ---- live account panel: re-runs on its own every `every` seconds ----
+    @st.fragment(run_every=every or None)
+    def live_panel():
+        book = PaperBook()
+        prices, err = current_prices(book)
+        for e in book.process(prices):
+            st.toast(e)
+        summ = book.summary(prices)
+        c = st.columns(5)
+        c[0].metric("Equity", f"₹{summ['equity']:,.0f}")
+        c[1].metric("Cash", f"₹{summ['cash']:,.0f}")
+        c[2].metric("Total P&L", f"₹{summ['pnl']:,.0f}")
+        c[3].metric("Realised", f"₹{summ['realised']:,.0f}")
+        c[4].metric("Unrealised", f"₹{summ['unrealised']:,.0f}")
+        st.subheader("Positions")
+        pos = [r for r in book.positions(prices) if r["qty"] or r["realised"]]
+        if pos:
+            st.dataframe(pd.DataFrame(pos), hide_index=True, width="stretch")
+        else:
+            st.caption("No positions.")
+        st.subheader("Open orders")
+        open_o = [o for o in book.s["orders"] if o["status"] == "OPEN"]
+        if open_o:
+            df = pd.DataFrame(open_o)[["id", "time", "symbol", "side", "qty", "type", "price", "trigger",
+                                       "target", "stop", "triggered", "note"]]
+            df["ltp"] = df["symbol"].map(prices)
+            st.dataframe(df, hide_index=True, width="stretch")
+        else:
+            st.caption("No open orders.")
+        live_pnl.stamp(err, every)
+
+    live_panel()
+
+    book = PaperBook()
+    prices, _ = current_prices(book)
+    open_o = [o for o in book.s["orders"] if o["status"] == "OPEN"]
+    if open_o:
+        a, b = st.columns([3, 1])
+        cx = a.selectbox("Cancel order", ["—"] + [o["id"] for o in open_o], key="pp_cx")
+        if b.button("Cancel selected", key="pp_cxb") and cx != "—":
+            book.cancel(cx)
+            st.rerun()
 
     st.subheader("New order")
+    for m in st.session_state.pop("pp_msgs", []):
+        st.success(m)
     uni = _universe(data)
     with st.form("order", clear_on_submit=False):
         a, b, c2, d = st.columns(4)
@@ -86,44 +148,31 @@ def render_paper(data: dict, live_px: dict):
     if go_:
         s = (other or sym).upper()
         ref = prices.get(s)
+        if ref is None and token:
+            keys = live_pnl.equity_keys(token, (s,))
+            q, _ = live_pnl.ltp_by_key(token, keys.values())
+            ref = q.get(keys.get(s))
         try:
             o = book.place(s, side, int(qty), otype, price or None, trigger or None, target or None, stop or None,
                            ref_price=ref)
-            st.success(f"Paper order {o['id']} placed: {side} {qty} {s} {otype}")
+            msgs = [f"Paper order {o['id']} placed: {side} {qty} {s} {otype}"]
             if add_oco and otype in ("MARKET", "LIMIT"):
-                base = price or ref
-                if base:
+                base_px = price or ref
+                if base_px:
                     exit_side = "SELL" if side == "BUY" else "BUY"
-                    tgt = base * (1 + tp / 100) if side == "BUY" else base * (1 - tp / 100)
-                    stp = base * (1 - sp / 100) if side == "BUY" else base * (1 + sp / 100)
+                    tgt = base_px * (1 + tp / 100) if side == "BUY" else base_px * (1 - tp / 100)
+                    stp = base_px * (1 - sp / 100) if side == "BUY" else base_px * (1 + sp / 100)
                     o2 = book.place(s, exit_side, int(qty), "OCO", target=round(tgt, 2), stop=round(stp, 2),
                                     ref_price=ref, note=f"exit for {o['id']}")
-                    st.success(f"OCO exit {o2['id']} attached: target {tgt:,.2f}, stop {stp:,.2f}")
+                    msgs.append(f"OCO exit {o2['id']} attached: target {tgt:,.2f}, stop {stp:,.2f}")
                 else:
                     st.warning("No price known for this symbol, so the OCO exit was not attached.")
             if ref is not None:
-                for e2 in book.process(prices):
-                    st.toast(e2)
+                msgs += book.process({**prices, s: ref})
+            st.session_state["pp_msgs"] = msgs
+            st.rerun()
         except ValueError as e:
             st.error(str(e))
-
-    st.subheader("Open orders")
-    open_o = [o for o in book.s["orders"] if o["status"] == "OPEN"]
-    if open_o:
-        df = pd.DataFrame(open_o)[["id", "time", "symbol", "side", "qty", "type", "price", "trigger",
-                                   "target", "stop", "triggered", "note"]]
-        df["ltp"] = df["symbol"].map(prices)
-        st.dataframe(df, hide_index=True, width="stretch")
-        cx = st.selectbox("Cancel order", ["—"] + [o["id"] for o in open_o])
-        if st.button("Cancel selected") and cx != "—":
-            book.cancel(cx)
-            st.rerun()
-    else:
-        st.caption("No open orders.")
-
-    st.subheader("Positions")
-    pos = [r for r in book.positions(prices) if r["qty"] or r["realised"]]
-    st.dataframe(pd.DataFrame(pos), hide_index=True, width="stretch") if pos else st.caption("No positions.")
 
     st.subheader("Trade log")
     if book.s["trades"]:
@@ -136,8 +185,8 @@ def render_paper(data: dict, live_px: dict):
         if st.button("Reset (clears all paper orders and trades)"):
             book.reset(cap)
             st.rerun()
-    st.caption("Orders are checked against prices only when this page refreshes. Upstox prices refresh about "
-               "once a minute; press R in the browser to refresh. State is saved in paper_trades.json.")
+    st.caption("Positions, P&L and order fills update on the live timer above using Upstox prices. "
+               "State is saved in paper_trades.json.")
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -172,24 +221,26 @@ def _red_rows(df: pd.DataFrame, flag_col: str):
 
 
 def render_backtest(data: dict, token: str):
-    st.title("Backtest")
-    t_pick, t_fno, t_custom, t_trader = st.tabs([":material/star: Pick of the day",
-                                                 ":material/candlestick_chart: F&O backtest",
-                                                 ":material/tune: Custom backtest",
-                                                 ":material/school: Trader strategies"],
+    st.title("Backtest: pick-of-the-day stocks")
+    st.caption("Test today's picks (and their sector peers) on history with the strategies discussed: the pick's "
+               "own bias, the famous-trader strategies, your own custom rules, and F&O versions of them.")
+    t_pick, t_trader, t_custom, t_fno = st.tabs([":material/star: Pick of the day bias",
+                                                 ":material/school: Trader strategies",
+                                                 ":material/tune: Custom strategy",
+                                                 ":material/candlestick_chart: F&O backtest"],
                                                 key="bt_tabs", on_change="rerun")
     if t_pick.open:
         with t_pick:
             _render_pick_backtest(data, token)
-    if t_fno.open:
-        with t_fno:
-            _render_fno_backtest(data, token)
-    if t_custom.open:
-        with t_custom:
-            _render_custom_backtest(data, token)
     if t_trader.open:
         with t_trader:
             pages_traders.render_trader_backtest(data, token, _universe(data))
+    if t_custom.open:
+        with t_custom:
+            _render_custom_backtest(data, token)
+    if t_fno.open:
+        with t_fno:
+            _render_fno_backtest(data, token)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)

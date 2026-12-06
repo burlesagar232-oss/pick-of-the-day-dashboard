@@ -13,6 +13,7 @@ import pandas as pd
 import streamlit as st
 
 import fno
+import live_pnl
 from paper import PaperBook
 
 FNO_STATE = Path(__file__).with_name("fno_paper_trades.json")
@@ -258,11 +259,10 @@ def _settle_expired(book: PaperBook) -> list[str]:
     return msgs
 
 
-def render_fno_paper(data: dict, token: str):
-    st.title("F&O paper trading")
-    st.info("Simulation only. Nothing here is sent to Upstox or any broker. Futures and options are traded in "
-            "lots; fills use live Upstox prices when your token is set, otherwise estimated prices or prices "
-            "you enter.", icon=":material/science:")
+def render_fno_paper(data: dict, token: str, every: int = 0):
+    st.subheader("F&O paper trading")
+    st.caption("Futures and options are traded in lots; fills use live Upstox prices when your token is set, "
+               "otherwise estimated prices or prices you enter.")
     cons, src = _contracts()
     if cons.empty:
         st.error("No F&O contracts could be loaded.")
@@ -348,57 +348,84 @@ def render_fno_paper(data: dict, token: str):
         except ValueError as ex:
             st.error(str(ex))
 
-    for ev in book.process(prices):
-        st.toast(ev)
+    manual_syms = {k for k, v in srcs.items() if v == "manual"}
 
-    # ---- account ----
-    pos_rows = []
-    margin_used = 0.0
-    for r in book.positions(prices):
-        m = metas.get(r["symbol"], {})
-        if r["qty"]:
-            sp = spots.get(m.get("underlying"))
-            ltp = r["ltp"] if r["ltp"] is not None else r["avg_price"]
-            if sp:
-                margin_used += fno.margin_estimate(m.get("kind", "FUT"), "BUY" if r["qty"] > 0 else "SELL",
-                                                   abs(r["qty"]), sp, ltp)
-        if r["qty"] or r["realised"]:
-            lot = m.get("lot") or 1
-            pos_rows.append({"contract": r["symbol"], "lots": r["qty"] / lot, "qty": r["qty"],
-                             "avg": r["avg_price"], "ltp": r["ltp"], "source": srcs.get(r["symbol"], ""),
-                             "unrealised": r["unrealised"], "realised": r["realised"],
-                             "expiry": m.get("expiry")})
-    summ = book.summary(prices)
-    k = st.columns(5)
-    k[0].metric("Equity", f"₹{summ['equity']:,.0f}")
-    k[1].metric("Total P&L", f"₹{summ['pnl']:,.0f}")
-    k[2].metric("Realised", f"₹{summ['realised']:,.0f}")
-    k[3].metric("Unrealised", f"₹{summ['unrealised']:,.0f}")
-    k[4].metric("Est. margin in use", f"₹{margin_used:,.0f}",
-                help=f"Rough estimate: premium for long options, ~{fno.MARGIN_PCT:.0%} of contract value for "
-                     "futures and short options. Real SPAN margins differ.")
+    # ---- live account panel: re-runs on its own every `every` seconds ----
+    @st.fragment(run_every=every or None)
+    def live_panel():
+        bk = PaperBook(FNO_STATE)
+        mts = bk.s.setdefault("meta", {})
+        px_now, sp_now, src_now = dict(prices), dict(spots), dict(srcs)
+        syms = {o["symbol"] for o in bk.s["orders"] if o["status"] == "OPEN"}
+        syms |= {x for x, p in bk.s["positions"].items() if p["qty"]}
+        err = None
+        if token and syms:
+            keys = [mts.get(x, {}).get(f) for x in syms for f in ("key", "ukey")]
+            q, err = live_pnl.ltp_by_key(token, keys)
+            for x in syms:
+                m = mts.get(x, {})
+                if m.get("ukey") in q:
+                    sp_now[m["underlying"]] = q[m["ukey"]]
+                if m.get("key") in q and x not in manual_syms:
+                    px_now[x], src_now[x] = float(q[m["key"]]), "live"
+        for ev in bk.process(px_now):
+            st.toast(ev)
 
-    st.subheader("Open orders")
+        pos_rows = []
+        margin_used = 0.0
+        for r in bk.positions(px_now):
+            m = mts.get(r["symbol"], {})
+            if r["qty"]:
+                sp = sp_now.get(m.get("underlying"))
+                ltp = r["ltp"] if r["ltp"] is not None else r["avg_price"]
+                if sp:
+                    margin_used += fno.margin_estimate(m.get("kind", "FUT"), "BUY" if r["qty"] > 0 else "SELL",
+                                                       abs(r["qty"]), sp, ltp)
+            if r["qty"] or r["realised"]:
+                lot = m.get("lot") or 1
+                pos_rows.append({"contract": r["symbol"], "lots": r["qty"] / lot, "qty": r["qty"],
+                                 "avg": r["avg_price"], "ltp": r["ltp"], "source": src_now.get(r["symbol"], ""),
+                                 "unrealised": r["unrealised"], "realised": r["realised"],
+                                 "expiry": m.get("expiry")})
+        summ = bk.summary(px_now)
+        k = st.columns(5)
+        k[0].metric("Equity", f"₹{summ['equity']:,.0f}")
+        k[1].metric("Total P&L", f"₹{summ['pnl']:,.0f}")
+        k[2].metric("Realised", f"₹{summ['realised']:,.0f}")
+        k[3].metric("Unrealised", f"₹{summ['unrealised']:,.0f}")
+        k[4].metric("Est. margin in use", f"₹{margin_used:,.0f}",
+                    help=f"Rough estimate: premium for long options, ~{fno.MARGIN_PCT:.0%} of contract value for "
+                         "futures and short options. Real SPAN margins differ.")
+
+        st.subheader("Positions")
+        if pos_rows:
+            st.dataframe(pd.DataFrame(pos_rows), hide_index=True, width="stretch")
+            st.caption("Options settle at intrinsic value and futures at the underlying's close after expiry "
+                       "(checked when this page loads).")
+        else:
+            st.caption("No positions.")
+
+        st.subheader("Open orders")
+        open_o = [o for o in bk.s["orders"] if o["status"] == "OPEN"]
+        if open_o:
+            df = pd.DataFrame(open_o)[["id", "time", "symbol", "side", "qty", "type", "price", "trigger",
+                                       "target", "stop", "triggered", "note"]]
+            df["ltp"] = df["symbol"].map(px_now)
+            st.dataframe(df, hide_index=True, width="stretch")
+        else:
+            st.caption("No open orders.")
+        live_pnl.stamp(err, every)
+
+    live_panel()
+
+    book = PaperBook(FNO_STATE)
     open_o = [o for o in book.s["orders"] if o["status"] == "OPEN"]
     if open_o:
-        df = pd.DataFrame(open_o)[["id", "time", "symbol", "side", "qty", "type", "price", "trigger",
-                                   "target", "stop", "triggered", "note"]]
-        df["ltp"] = df["symbol"].map(prices)
-        st.dataframe(df, hide_index=True, width="stretch")
-        cx = st.selectbox("Cancel order", ["—"] + [o["id"] for o in open_o], key="fp_cx")
-        if st.button("Cancel selected", key="fp_cxb") and cx != "—":
+        a, b = st.columns([3, 1])
+        cx = a.selectbox("Cancel order", ["—"] + [o["id"] for o in open_o], key="fp_cx")
+        if b.button("Cancel selected", key="fp_cxb") and cx != "—":
             book.cancel(cx)
             st.rerun()
-    else:
-        st.caption("No open orders.")
-
-    st.subheader("Positions")
-    if pos_rows:
-        st.dataframe(pd.DataFrame(pos_rows), hide_index=True, width="stretch")
-        st.caption("Options settle at intrinsic value and futures at the underlying's close after expiry "
-                   "(checked when this page loads).")
-    else:
-        st.caption("No positions.")
 
     st.subheader("Trade log")
     if book.s["trades"]:
@@ -413,4 +440,4 @@ def render_fno_paper(data: dict, token: str):
             book.reset(cap)
             st.rerun()
     st.caption(f"Contracts from {src}. State is saved in {FNO_STATE.name}, separate from equity paper trading. "
-               "Prices refresh when the page reloads (press R).")
+               "Positions and P&L update on the live timer above.")
