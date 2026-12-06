@@ -39,7 +39,7 @@ jobs:
 
       - name: Build APK
         env:
-          APP_URL: ${{ vars.APP_URL }}
+          APP_URL: ${{ vars.APP_URL || 'https://pick-of-the-day-dashboard-ixjxy2ozs3k9ugctlqfkca.streamlit.app' }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: gradle -p android assembleRelease --no-daemon
 
@@ -58,4 +58,4 @@ jobs:
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest PickOfTheDay.apk \
             --title "Pick of the Day app (build ${{ github.run_number }})" \
-            --notes "Install PickOfTheDay.apk on your phone. Opens ${{ vars.APP_URL || 'https://pick-of-the-day.streamlit.app' }}"
+            --notes "Install PickOfTheDay.apk on your phone. Opens ${{ vars.APP_URL || 'https://pick-of-the-day-dashboard-ixjxy2ozs3k9ugctlqfkca.streamlit.app' }}"

@@ -1,7 +1,7 @@
 plugins { id "com.android.application" }
 
 // Dashboard address: set the APP_URL repository variable on GitHub (Settings > Secrets and variables > Actions > Variables).
-def appUrl = System.getenv("APP_URL") ?: "https://pick-of-the-day.streamlit.app"
+def appUrl = System.getenv("APP_URL") ?: "https://pick-of-the-day-dashboard-ixjxy2ozs3k9ugctlqfkca.streamlit.app"
 def ksFile = System.getenv("KEYSTORE_FILE")
 
 android {
