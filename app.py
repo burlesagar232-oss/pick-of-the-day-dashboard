@@ -185,8 +185,26 @@ pick_bias = st.sidebar.multiselect("Bias", biases, default=biases)
 sectors = sorted({p["sector"] for p in data["picks"]})
 pick_sector = st.sidebar.multiselect("Sector", sectors, default=sectors)
 st.sidebar.header("Live data")
-token = st.sidebar.text_input("Upstox access token", value=os.environ.get("UPSTOX_ACCESS_TOKEN", ""),
-                              type="password", help="Read-only use. Kept in memory for this session only.")
+def _saved_token() -> str:
+    """Long-lived token kept on the server: Streamlit Cloud secret or environment variable. Never sent to the page."""
+    try:
+        v = st.secrets.get("UPSTOX_ACCESS_TOKEN", "")
+    except Exception:
+        v = ""
+    return (v or os.environ.get("UPSTOX_ACCESS_TOKEN", "")).strip()
+
+
+_saved = _saved_token()
+_typed = st.sidebar.text_input(
+    "Upstox access token", value="", type="password",
+    placeholder="Using your saved token" if _saved else "Paste today's token",
+    help=("A saved token (Upstox Analytics Token, valid 1 year) is in use. Paste another here to override it "
+          "for this session." if _saved else
+          "Read-only use. Kept in memory for this session only. For a token that lasts a year, save an Upstox "
+          "Analytics Token as the UPSTOX_ACCESS_TOKEN secret (see README)."))
+token = _typed.strip() or _saved
+if _saved and not _typed:
+    st.sidebar.caption(":material/key: Saved Upstox token in use")
 use_news = st.sidebar.checkbox("Moneycontrol headlines", value=True)
 use_intl = st.sidebar.checkbox("Investing.com international news", value=True)
 use_global = st.sidebar.checkbox("Live global markets and ADRs (Yahoo Finance)", value=True)

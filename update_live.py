@@ -5,7 +5,7 @@ Reads picks.json, pulls the latest Moneycontrol (via Google News) and Investing.
 cues and today's prices from Yahoo Finance, scans the six trader strategies on daily candles, and writes
 live_rank.json. The dashboard shows that file, so the ranking stays current even with no one watching.
 
-No Upstox token is used here (it is never stored); the dashboard adds Upstox prices when you set one.
+Uses Upstox prices when the UPSTOX_ACCESS_TOKEN repository secret is set, otherwise Yahoo Finance.
 
     python update_live.py            # writes live_rank.json next to this file
 """
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -53,7 +54,19 @@ def _global() -> dict:
 
 def _prices(syms: list[str]) -> dict:
     df, _ = ld.fetch_global({s: f"{s}.NS" for s in syms})
-    return {r.ticker[:-3]: (r.last, r.chg_pct) for r in df.itertuples()} if not df.empty else {}
+    out = {r.ticker[:-3]: (r.last, r.chg_pct) for r in df.itertuples()} if not df.empty else {}
+    token = os.environ.get("UPSTOX_ACCESS_TOKEN", "").strip()
+    if token:   # exchange-direct prices when the UPSTOX_ACCESS_TOKEN repository secret is set
+        try:
+            up = ld.Upstox(token)
+            keys = {s: k for s in syms if (k := up.equity_key(s))}
+            q = up.ltp(list(keys.values()))
+            for s, k in keys.items():
+                if k in q and q[k]["last_price"] is not None:
+                    out[s] = (q[k]["last_price"], q[k]["chg_pct"])
+        except Exception as e:
+            print(f"Upstox prices unavailable, using Yahoo: {e}")
+    return out
 
 
 def _setups(syms: list[str], today: dt.date) -> list[dict]:

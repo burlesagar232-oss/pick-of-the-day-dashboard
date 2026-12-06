@@ -129,3 +129,17 @@ to the **latest** release of this repository.
   It is never stored in this repository, in Streamlit Cloud, or in the APK.
 - Paper trades on the hosted copy are saved to the server's disk, which Streamlit Cloud resets when
   the app restarts or sleeps. Use the PC version for paper-trade history you want to keep.
+
+## Upstox token that lasts a year
+
+Normal Upstox access tokens expire every morning. For read-only market data (live prices, quotes, option
+chains, historical candles, which is all this dashboard and paper trading use) Upstox offers an
+**Analytics Token** that is valid for one year. It cannot place orders.
+
+1. Upstox Developer portal (account.upstox.com/developer/apps): open the **Analytics** tab and generate the token.
+2. Streamlit Cloud: My apps > ⋮ > Settings > Secrets, add `UPSTOX_ACCESS_TOKEN = "your-token"` and save.
+3. GitHub (for the 15-minute re-score job): Settings > Secrets and variables > Actions > New repository secret,
+   name `UPSTOX_ACCESS_TOKEN`.
+4. On your PC: create `.streamlit/secrets.toml` with the same line (this file is git-ignored).
+
+The saved token stays on the server and is never sent to the browser. Never commit it to this repository.

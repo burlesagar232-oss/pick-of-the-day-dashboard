@@ -31,6 +31,8 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Re-score picks
+        env:
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
         run: python update_live.py
 
       - name: Commit live_rank.json
