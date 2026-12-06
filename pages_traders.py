@@ -230,7 +230,7 @@ def render_pick_setups(picks: list[dict], token: str, setups: dict, pick_symbol,
     st.caption("Each pick checked against six strategies modelled on well-known traders' published methods. "
                "These are interpretations, not the traders' exact systems. A screening aid, not advice.")
     if not st.toggle("Scan picks for trader setups", value=True, key="tr_scan"):
-        return
+        return []
     keys = list(ts.STRATEGIES)
     only = st.segmented_control("Show", ["Setups only", "Everything"], default="Setups only", key="tr_show")
     rows = []
@@ -257,7 +257,7 @@ def render_pick_setups(picks: list[dict], token: str, setups: dict, pick_symbol,
                 rows.append({"Pick": sym, "Last": round(float(daily["close"].iloc[-1]), 2), **r})
     if not rows:
         st.caption("No daily history loaded for the picks.")
-        return
+        return []
     df = pd.DataFrame(rows).drop(columns=["Timeframe", "_stretch"], errors="ignore")
     shown = df if only == "Everything" else df[df["Status"] != "No setup"]
     if shown.empty:
@@ -275,3 +275,69 @@ def render_pick_setups(picks: list[dict], token: str, setups: dict, pick_symbol,
         if kr and any(r.get("Trigger") for r in kr):
             with st.expander(f"Paper trade a {ts.STRATEGIES[k].label} setup", icon=":material/send:"):
                 paper_form(kr, k, ts.params(k), f"pick_paper_{k}")
+    return rows
+
+
+BT_YEARS = 2
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def _stock_strategy_stats(sym: str, token: str, today: date) -> pd.DataFrame:
+    """Each of the six strategies backtested on this one stock over the last BT_YEARS years."""
+    df = _load(sym, token, today - timedelta(days=365 * BT_YEARS + HISTORY_DAYS), today)
+    if df is None or len(df) < 60:
+        return pd.DataFrame()
+    cutoff = today - timedelta(days=365 * BT_YEARS)
+    out = []
+    for k in ts.STRATEGIES:
+        try:
+            t = pd.DataFrame(ts.simulate(df, k, sym))
+        except Exception:
+            t = pd.DataFrame()
+        t = t[t["entry_date"] >= cutoff] if not t.empty else t
+        if t.empty:
+            out.append({"key": k, "Trades": 0})
+            continue
+        r = t["r_multiple"]
+        out.append({"key": k, "Trades": len(t), "Win rate %": round((t["stock_ret_pct"] > 0).mean() * 100, 1),
+                    "Avg R": round(r.mean(), 2), "Total R": round(r.sum(), 1),
+                    "Return %": round(t["stock_ret_pct"].sum(), 1)})
+    return pd.DataFrame(out)
+
+
+def render_pick_strategies(sym: str, token: str, today: date, setup_rows: list[dict]):
+    """Inside a pick card: all six trader strategies for this stock, today's setup and how each did on it."""
+    with st.expander(f"Trader strategies for {sym}", icon=":material/school:"):
+        today_rows = {r["Strategy"]: r for r in setup_rows if r.get("Pick") == sym}
+        with st.spinner(f"Backtesting six strategies on {sym}..."):
+            stats = _stock_strategy_stats(sym, token, today)
+        rows = []
+        for k, strat in ts.STRATEGIES.items():
+            r = today_rows.get(strat.label, {})
+            m = stats[stats["key"] == k].iloc[0].to_dict() if not stats.empty and (stats["key"] == k).any() else {}
+            rows.append({"Strategy": strat.label, "Today": r.get("Status", "n/a"), "Side": r.get("Side"),
+                         "Trigger": r.get("Trigger"), "Stop": r.get("Stop"), "Target": r.get("Target"),
+                         f"Trades ({BT_YEARS}y)": m.get("Trades", 0), "Win rate %": m.get("Win rate %"),
+                         "Avg R": m.get("Avg R"), "Total R": m.get("Total R")})
+        df = pd.DataFrame(rows)
+        live = df[~df["Today"].isin(["No setup", "n/a"])]
+        if not live.empty:
+            st.success("Setup today: " + "; ".join(
+                f"**{r.Strategy}** {r.Side or ''} at {r.Trigger:,.2f}" if pd.notna(r.Trigger) else f"**{r.Strategy}** {r.Today}"
+                for r in live.itertuples()), icon=":material/bolt:")
+        else:
+            st.caption("No trader-strategy setup on this stock for the next session.")
+        tested = df[df[f"Trades ({BT_YEARS}y)"] > 0].sort_values("Total R", ascending=False)
+        if not tested.empty:
+            b = tested.iloc[0]
+            st.markdown(f"Best on {sym} over {BT_YEARS} years: **{b['Strategy']}** "
+                        f"({int(b[f'Trades ({BT_YEARS}y)'])} trades, {b['Win rate %']:.0f}% wins, {b['Total R']:+.1f}R).")
+        st.dataframe(df.style.format({c: "{:,.2f}" for c in ("Trigger", "Stop", "Target", "Avg R")}
+                                     | {"Win rate %": "{:.1f}", "Total R": "{:+.1f}"}, na_rep="-"),
+                     hide_index=True, width="stretch")
+        d = setup_rows and next((r for r in setup_rows if r.get("Pick") == sym and r.get("Detail")
+                                 and r.get("Status") != "No setup"), None)
+        if d:
+            st.caption(f"{d['Strategy']}: {d['Detail']}")
+        st.caption("R = result in units of the risk from entry to stop. Daily candles, default settings. "
+                   "Interpretations of each trader's published method, not advice.")

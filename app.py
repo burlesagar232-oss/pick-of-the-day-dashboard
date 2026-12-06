@@ -886,7 +886,7 @@ if SHOW_PICKS:
                        "price-trend check that flags shares trending down.")
         setups = intraday_setups(shown)
         render_plan_summary(shown, setups)
-        pages_traders.render_pick_setups(shown, token, setups, pick_symbol, now_ist.date())
+        tr_rows = pages_traders.render_pick_setups(shown, token, setups, pick_symbol, now_ist.date()) or []
         for i in range(0, len(shown), 2):
             cols = st.columns(2)
             for col, p in zip(cols, shown[i : i + 2]):
@@ -908,6 +908,7 @@ if SHOW_PICKS:
                     for w in p["why"]:
                         st.markdown(f"- {w}")
                     render_trade_plan(p, setups.get(pick_symbol(p)))
+                    pages_traders.render_pick_strategies(pick_symbol(p), token, now_ist.date(), tr_rows)
                     st.markdown(f"**Sector peers:** {p['peers']}")
                     va = p.get("value_alt")
                     if va:
