@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-08T16:09:23+05:30",
- "slot": "2026-12-08 16:00",
+ "as_of": "2026-12-08T16:28:21+05:30",
+ "slot": "2026-12-08 16:15",
  "sources": {
   "headlines": 98,
   "global_tickers": 14,
@@ -24,7 +24,7 @@
    "Drivers": "global cues +, price move +, trader setups +, research +",
    "Bias flipped": false,
    "Top headline": "",
-   "Global drivers": "US VIX -4.1%"
+   "Global drivers": "US VIX -3.2%"
   },
   {
    "Rank": 2,
@@ -42,7 +42,7 @@
    "Drivers": "global cues +, price move +",
    "Bias flipped": false,
    "Top headline": "",
-   "Global drivers": "US VIX -4.1%"
+   "Global drivers": "US VIX -3.2%"
   },
   {
    "Rank": 3,
@@ -78,7 +78,7 @@
    "Drivers": "global cues +, price move +, research -",
    "Bias flipped": true,
    "Top headline": "",
-   "Global drivers": "US VIX -4.1%, FTSE 100 +0.0%, Shanghai +1.1%"
+   "Global drivers": "US VIX -3.2%, FTSE 100 +0.0%, Shanghai +1.1%"
   },
   {
    "Rank": 5,
@@ -478,6 +478,24 @@
   },
   {
    "Rank": 27,
+   "Stock": "OIL",
+   "Pick": "peer",
+   "Sector": "Oil & Gas (upstream)",
+   "Research bias": "-",
+   "Live bias": "Neutral",
+   "Score": 1.04,
+   "News": 0.6,
+   "Headlines": 6,
+   "Global": 0.0,
+   "Price %": 0.44,
+   "Setups": 0.0,
+   "Drivers": "news +, price move +",
+   "Bias flipped": false,
+   "Top headline": "Oil grades rise as Middle East shipping attacks spread",
+   "Global drivers": ""
+  },
+  {
+   "Rank": 28,
    "Stock": "BAJAJ-AUTO",
    "Pick": "peer",
    "Sector": "Auto",
@@ -495,7 +513,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 28,
+   "Rank": 29,
    "Stock": "ULTRACEMCO",
    "Pick": "\u2605",
    "Sector": "Cement",
@@ -513,7 +531,25 @@
    "Global drivers": ""
   },
   {
-   "Rank": 29,
+   "Rank": 30,
+   "Stock": "HINDALCO",
+   "Pick": "peer",
+   "Sector": "Metals",
+   "Research bias": "-",
+   "Live bias": "Neutral",
+   "Score": 0.91,
+   "News": 0.3,
+   "Headlines": 1,
+   "Global": 0.74,
+   "Price %": -0.13,
+   "Setups": 0.0,
+   "Drivers": "global cues +, news +",
+   "Bias flipped": false,
+   "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
+   "Global drivers": "FTSE 100 +0.0%, Shanghai +1.1%"
+  },
+  {
+   "Rank": 31,
    "Stock": "DALBHARAT",
    "Pick": "peer",
    "Sector": "Cement",
@@ -531,7 +567,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 30,
+   "Rank": 32,
    "Stock": "TCS",
    "Pick": "peer",
    "Sector": "IT services",
@@ -549,25 +585,7 @@
    "Global drivers": "Nasdaq -1.5%"
   },
   {
-   "Rank": 31,
-   "Stock": "HINDALCO",
-   "Pick": "peer",
-   "Sector": "Metals",
-   "Research bias": "-",
-   "Live bias": "Neutral",
-   "Score": 0.89,
-   "News": 0.3,
-   "Headlines": 1,
-   "Global": 0.72,
-   "Price %": -0.13,
-   "Setups": 0.0,
-   "Drivers": "global cues +, news +",
-   "Bias flipped": false,
-   "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
-   "Global drivers": "FTSE 100 +0.0%, Shanghai +1.1%"
-  },
-  {
-   "Rank": 32,
+   "Rank": 33,
    "Stock": "HINDZINC",
    "Pick": "peer",
    "Sector": "Metals",
@@ -585,7 +603,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 33,
+   "Rank": 34,
    "Stock": "CANBK",
    "Pick": "peer",
    "Sector": "PSU Banks",
@@ -603,7 +621,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 34,
+   "Rank": 35,
    "Stock": "ICICIBANK",
    "Pick": "peer",
    "Sector": "Private Banks",
@@ -621,16 +639,16 @@
    "Global drivers": "S&P 500 -1.0%, Hang Seng +0.9%"
   },
   {
-   "Rank": 35,
+   "Rank": 36,
    "Stock": "VEDL",
    "Pick": "peer",
    "Sector": "Metals",
    "Research bias": "-",
    "Live bias": "Neutral",
-   "Score": -0.76,
+   "Score": -0.74,
    "News": 0.0,
    "Headlines": 0,
-   "Global": 0.72,
+   "Global": 0.74,
    "Price %": -1.48,
    "Setups": 0.0,
    "Drivers": "price move -, global cues +",
@@ -639,7 +657,7 @@
    "Global drivers": "FTSE 100 +0.0%, Shanghai +1.1%"
   },
   {
-   "Rank": 36,
+   "Rank": 37,
    "Stock": "COFORGE",
    "Pick": "peer",
    "Sector": "IT services",
@@ -657,7 +675,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 37,
+   "Rank": 38,
    "Stock": "CIPLA",
    "Pick": "peer",
    "Sector": "Pharma",
@@ -675,7 +693,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 38,
+   "Rank": 39,
    "Stock": "KOTAKBANK",
    "Pick": "peer",
    "Sector": "Private Banks",
@@ -693,7 +711,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 39,
+   "Rank": 40,
    "Stock": "CDSL",
    "Pick": "peer",
    "Sector": "Exchanges",
@@ -711,7 +729,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 40,
+   "Rank": 41,
    "Stock": "DRREDDY",
    "Pick": "peer",
    "Sector": "Pharma",
@@ -729,7 +747,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 41,
+   "Rank": 42,
    "Stock": "RELIANCE",
    "Pick": "peer",
    "Sector": "Oil & Gas (upstream)",
@@ -747,7 +765,7 @@
    "Global drivers": "S&P 500 -1.0%, Hang Seng +0.9%"
   },
   {
-   "Rank": 42,
+   "Rank": 43,
    "Stock": "SBIN",
    "Pick": "\u2605",
    "Sector": "PSU Banks",
@@ -765,7 +783,7 @@
    "Global drivers": "US 10Y yield -0.4%"
   },
   {
-   "Rank": 43,
+   "Rank": 44,
    "Stock": "HYUNDAI",
    "Pick": "peer",
    "Sector": "Auto",
@@ -783,7 +801,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 44,
+   "Rank": 45,
    "Stock": "TECHM",
    "Pick": "peer",
    "Sector": "IT services",
@@ -801,7 +819,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 45,
+   "Rank": 46,
    "Stock": "BSE",
    "Pick": "peer",
    "Sector": "Exchanges",
@@ -816,24 +834,6 @@
    "Drivers": "price move -, news +",
    "Bias flipped": false,
    "Top headline": "Mid-day Mood | Cooling volatility sparks market rally, India VIX sees steepest fall in 4 years",
-   "Global drivers": ""
-  },
-  {
-   "Rank": 46,
-   "Stock": "OIL",
-   "Pick": "peer",
-   "Sector": "Oil & Gas (upstream)",
-   "Research bias": "-",
-   "Live bias": "Neutral",
-   "Score": 0.44,
-   "News": 0.0,
-   "Headlines": 6,
-   "Global": 0.0,
-   "Price %": 0.44,
-   "Setups": 0.0,
-   "Drivers": "price move +",
-   "Bias flipped": false,
-   "Top headline": "Oil extends decline as surplus concern outweighs Hormuz shipping risk",
    "Global drivers": ""
   },
   {
@@ -987,10 +987,10 @@
    "Sector": "IT services",
    "Research bias": "-",
    "Live bias": "Neutral",
-   "Score": -0.11,
+   "Score": -0.12,
    "News": 0.0,
    "Headlines": 0,
-   "Global": -0.68,
+   "Global": -0.69,
    "Price %": 0.57,
    "Setups": 0.0,
    "Drivers": "global cues -, price move +",
