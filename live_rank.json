@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-09T16:04:27+05:30",
- "slot": "2026-12-09 16:00",
+ "as_of": "2026-12-09T17:11:34+05:30",
+ "slot": "2026-12-09 17:00",
  "sources": {
   "headlines": 98,
   "global_tickers": 14,
@@ -24,7 +24,7 @@
    "Drivers": "global cues -, price move -, trader setups -, research -",
    "Bias flipped": false,
    "Top headline": "",
-   "Global drivers": "US VIX +5.5%, FTSE 100 +0.4%, Shanghai -0.1%"
+   "Global drivers": "US VIX +3.7%, FTSE 100 +0.3%, Shanghai -0.1%"
   },
   {
    "Rank": 2,
@@ -105,10 +105,10 @@
    "Sector": "IT services",
    "Research bias": "-",
    "Live bias": "Upside",
-   "Score": 2.65,
+   "Score": 2.63,
    "News": 0.0,
    "Headlines": 0,
-   "Global": 0.71,
+   "Global": 0.68,
    "Price %": 1.94,
    "Setups": 0.0,
    "Drivers": "price move +, global cues +",
@@ -348,7 +348,7 @@
    "Drivers": "global cues -",
    "Bias flipped": false,
    "Top headline": "",
-   "Global drivers": "US VIX +5.5%"
+   "Global drivers": "US VIX +3.7%"
   },
   {
    "Rank": 20,
@@ -550,24 +550,6 @@
   },
   {
    "Rank": 31,
-   "Stock": "HINDALCO",
-   "Pick": "peer",
-   "Sector": "Metals",
-   "Research bias": "-",
-   "Live bias": "Neutral",
-   "Score": 0.88,
-   "News": 0.3,
-   "Headlines": 1,
-   "Global": 0.2,
-   "Price %": 0.38,
-   "Setups": 0.0,
-   "Drivers": "price move +, news +",
-   "Bias flipped": false,
-   "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
-   "Global drivers": "FTSE 100 +0.4%, Shanghai -0.1%"
-  },
-  {
-   "Rank": 32,
    "Stock": "LUPIN",
    "Pick": "peer",
    "Sector": "Pharma",
@@ -585,7 +567,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 33,
+   "Rank": 32,
    "Stock": "PRESTIGE",
    "Pick": "peer",
    "Sector": "Realty",
@@ -601,6 +583,24 @@
    "Bias flipped": false,
    "Top headline": "",
    "Global drivers": ""
+  },
+  {
+   "Rank": 33,
+   "Stock": "HINDALCO",
+   "Pick": "peer",
+   "Sector": "Metals",
+   "Research bias": "-",
+   "Live bias": "Neutral",
+   "Score": 0.81,
+   "News": 0.3,
+   "Headlines": 1,
+   "Global": 0.13,
+   "Price %": 0.38,
+   "Setups": 0.0,
+   "Drivers": "price move +, news +",
+   "Bias flipped": false,
+   "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
+   "Global drivers": "FTSE 100 +0.3%, Shanghai -0.1%"
   },
   {
    "Rank": 34,
@@ -636,7 +636,7 @@
    "Drivers": "global cues -, trader setups +, research +, price move +",
    "Bias flipped": false,
    "Top headline": "",
-   "Global drivers": "US VIX +5.5%"
+   "Global drivers": "US VIX +3.7%"
   },
   {
    "Rank": 36,
@@ -665,7 +665,7 @@
    "Live bias": "Neutral",
    "Score": 0.7,
    "News": 0.6,
-   "Headlines": 7,
+   "Headlines": 8,
    "Global": 0.0,
    "Price %": 0.1,
    "Setups": 0.0,
@@ -766,24 +766,6 @@
   },
   {
    "Rank": 43,
-   "Stock": "VEDL",
-   "Pick": "peer",
-   "Sector": "Metals",
-   "Research bias": "-",
-   "Live bias": "Neutral",
-   "Score": 0.46,
-   "News": 0.0,
-   "Headlines": 0,
-   "Global": 0.2,
-   "Price %": 0.27,
-   "Setups": 0.0,
-   "Drivers": "no strong signal",
-   "Bias flipped": false,
-   "Top headline": "",
-   "Global drivers": "FTSE 100 +0.4%, Shanghai -0.1%"
-  },
-  {
-   "Rank": 44,
    "Stock": "COFORGE",
    "Pick": "peer",
    "Sector": "IT services",
@@ -801,7 +783,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 45,
+   "Rank": 44,
    "Stock": "TECHM",
    "Pick": "peer",
    "Sector": "IT services",
@@ -817,6 +799,24 @@
    "Bias flipped": false,
    "Top headline": "",
    "Global drivers": ""
+  },
+  {
+   "Rank": 45,
+   "Stock": "VEDL",
+   "Pick": "peer",
+   "Sector": "Metals",
+   "Research bias": "-",
+   "Live bias": "Neutral",
+   "Score": 0.4,
+   "News": 0.0,
+   "Headlines": 0,
+   "Global": 0.13,
+   "Price %": 0.27,
+   "Setups": 0.0,
+   "Drivers": "no strong signal",
+   "Bias flipped": false,
+   "Top headline": "",
+   "Global drivers": "FTSE 100 +0.3%, Shanghai -0.1%"
   },
   {
    "Rank": 46,
