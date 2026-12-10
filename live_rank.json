@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-10T16:34:37+05:30",
- "slot": "2026-12-10 16:30",
+ "as_of": "2026-12-10T17:11:49+05:30",
+ "slot": "2026-12-10 17:00",
  "sources": {
   "headlines": 98,
   "global_tickers": 14,
@@ -15,16 +15,16 @@
    "Sector": "Metals",
    "Research bias": "Downside bias",
    "Live bias": "Downside",
-   "Score": -3.97,
+   "Score": -3.02,
    "News": 0.0,
    "Headlines": 0,
-   "Global": -2.0,
+   "Global": -1.05,
    "Price %": -0.97,
    "Setups": 0.0,
    "Drivers": "global cues -, research -, price move -",
    "Bias flipped": false,
    "Top headline": "",
-   "Global drivers": "US VIX +3.8%, FTSE 100 -0.4%, Shanghai +0.5%"
+   "Global drivers": "US VIX +1.9%, FTSE 100 -0.2%, Shanghai +0.5%"
   },
   {
    "Rank": 2,
@@ -46,24 +46,6 @@
   },
   {
    "Rank": 3,
-   "Stock": "ANGELONE",
-   "Pick": "peer",
-   "Sector": "Exchanges",
-   "Research bias": "-",
-   "Live bias": "Downside",
-   "Score": -2.64,
-   "News": 0.0,
-   "Headlines": 0,
-   "Global": -2.0,
-   "Price %": -0.64,
-   "Setups": 0.0,
-   "Drivers": "global cues -, price move -",
-   "Bias flipped": false,
-   "Top headline": "",
-   "Global drivers": "US VIX +3.8%"
-  },
-  {
-   "Rank": 4,
    "Stock": "HINDZINC",
    "Pick": "peer",
    "Sector": "Metals",
@@ -81,7 +63,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 5,
+   "Rank": 4,
    "Stock": "AXISBANK",
    "Pick": "\u2605",
    "Sector": "Private Banks",
@@ -99,43 +81,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 6,
-   "Stock": "INFY",
-   "Pick": "peer",
-   "Sector": "IT services",
-   "Research bias": "-",
-   "Live bias": "Downside",
-   "Score": -2.31,
-   "News": 0.0,
-   "Headlines": 0,
-   "Global": -0.33,
-   "Price %": -1.98,
-   "Setups": 0.0,
-   "Drivers": "price move -, global cues -",
-   "Bias flipped": false,
-   "Top headline": "",
-   "Global drivers": "Nasdaq +0.2%, Euro Stoxx 50 -0.7%"
-  },
-  {
-   "Rank": 7,
-   "Stock": "VEDL",
-   "Pick": "peer",
-   "Sector": "Metals",
-   "Research bias": "-",
-   "Live bias": "Downside",
-   "Score": -2.3,
-   "News": 0.0,
-   "Headlines": 0,
-   "Global": 0.05,
-   "Price %": -2.36,
-   "Setups": 0.0,
-   "Drivers": "price move -",
-   "Bias flipped": false,
-   "Top headline": "",
-   "Global drivers": "FTSE 100 -0.4%, Shanghai +0.5%"
-  },
-  {
-   "Rank": 8,
+   "Rank": 5,
    "Stock": "RELIANCE",
    "Pick": "peer",
    "Sector": "Oil & Gas (upstream)",
@@ -153,7 +99,7 @@
    "Global drivers": "S&P 500 +0.0%, Hang Seng -0.1%"
   },
   {
-   "Rank": 9,
+   "Rank": 6,
    "Stock": "JSWSTEEL",
    "Pick": "peer",
    "Sector": "Metals",
@@ -171,7 +117,43 @@
    "Global drivers": "Shanghai +0.5%"
   },
   {
-   "Rank": 10,
+   "Rank": 7,
+   "Stock": "VEDL",
+   "Pick": "peer",
+   "Sector": "Metals",
+   "Research bias": "-",
+   "Live bias": "Downside",
+   "Score": -2.15,
+   "News": 0.0,
+   "Headlines": 0,
+   "Global": 0.2,
+   "Price %": -2.36,
+   "Setups": 0.0,
+   "Drivers": "price move -",
+   "Bias flipped": false,
+   "Top headline": "",
+   "Global drivers": "FTSE 100 -0.2%, Shanghai +0.5%"
+  },
+  {
+   "Rank": 8,
+   "Stock": "INFY",
+   "Pick": "peer",
+   "Sector": "IT services",
+   "Research bias": "-",
+   "Live bias": "Downside",
+   "Score": -2.14,
+   "News": 0.0,
+   "Headlines": 0,
+   "Global": -0.16,
+   "Price %": -1.98,
+   "Setups": 0.0,
+   "Drivers": "price move -",
+   "Bias flipped": false,
+   "Top headline": "",
+   "Global drivers": "Nasdaq +0.2%, Euro Stoxx 50 -0.4%"
+  },
+  {
+   "Rank": 9,
    "Stock": "HCLTECH",
    "Pick": "\u2605",
    "Sector": "IT services",
@@ -189,7 +171,7 @@
    "Global drivers": "Nasdaq +0.2%"
   },
   {
-   "Rank": 11,
+   "Rank": 10,
    "Stock": "BRIGADE",
    "Pick": "peer",
    "Sector": "Realty",
@@ -207,7 +189,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 12,
+   "Rank": 11,
    "Stock": "MUTHOOTFIN",
    "Pick": "peer",
    "Sector": "NBFC",
@@ -225,7 +207,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 13,
+   "Rank": 12,
    "Stock": "MARUTI",
    "Pick": "\u2605",
    "Sector": "Auto",
@@ -241,6 +223,24 @@
    "Bias flipped": true,
    "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
    "Global drivers": "Nikkei 225 +0.8%"
+  },
+  {
+   "Rank": 13,
+   "Stock": "ANGELONE",
+   "Pick": "peer",
+   "Sector": "Exchanges",
+   "Research bias": "-",
+   "Live bias": "Downside",
+   "Score": -1.9,
+   "News": 0.0,
+   "Headlines": 0,
+   "Global": -1.25,
+   "Price %": -0.64,
+   "Setups": 0.0,
+   "Drivers": "global cues -, price move -",
+   "Bias flipped": false,
+   "Top headline": "",
+   "Global drivers": "US VIX +1.9%"
   },
   {
    "Rank": 14,
@@ -388,24 +388,6 @@
   },
   {
    "Rank": 22,
-   "Stock": "HINDALCO",
-   "Pick": "peer",
-   "Sector": "Metals",
-   "Research bias": "-",
-   "Live bias": "Downside",
-   "Score": -1.57,
-   "News": 0.3,
-   "Headlines": 1,
-   "Global": 0.05,
-   "Price %": -1.92,
-   "Setups": 0.0,
-   "Drivers": "price move -, news +",
-   "Bias flipped": false,
-   "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
-   "Global drivers": "FTSE 100 -0.4%, Shanghai +0.5%"
-  },
-  {
-   "Rank": 23,
    "Stock": "BSE",
    "Pick": "peer",
    "Sector": "Exchanges",
@@ -423,7 +405,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 24,
+   "Rank": 23,
    "Stock": "PNB",
    "Pick": "peer",
    "Sector": "PSU Banks",
@@ -441,7 +423,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 25,
+   "Rank": 24,
    "Stock": "TECHM",
    "Pick": "peer",
    "Sector": "IT services",
@@ -459,7 +441,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 26,
+   "Rank": 25,
    "Stock": "HDFCBANK",
    "Pick": "peer",
    "Sector": "Private Banks",
@@ -477,7 +459,7 @@
    "Global drivers": "S&P 500 +0.0%, Hang Seng -0.1%"
   },
   {
-   "Rank": 27,
+   "Rank": 26,
    "Stock": "GAIL",
    "Pick": "peer",
    "Sector": "Oil & Gas (upstream)",
@@ -493,6 +475,24 @@
    "Bias flipped": false,
    "Top headline": "",
    "Global drivers": ""
+  },
+  {
+   "Rank": 27,
+   "Stock": "HINDALCO",
+   "Pick": "peer",
+   "Sector": "Metals",
+   "Research bias": "-",
+   "Live bias": "Neutral",
+   "Score": -1.42,
+   "News": 0.3,
+   "Headlines": 1,
+   "Global": 0.2,
+   "Price %": -1.92,
+   "Setups": 0.0,
+   "Drivers": "price move -, news +",
+   "Bias flipped": false,
+   "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
+   "Global drivers": "FTSE 100 -0.2%, Shanghai +0.5%"
   },
   {
    "Rank": 28,
@@ -586,24 +586,6 @@
   },
   {
    "Rank": 33,
-   "Stock": "MCX",
-   "Pick": "\u2605",
-   "Sector": "Exchanges",
-   "Research bias": "Upside bias",
-   "Live bias": "Neutral",
-   "Score": -1.13,
-   "News": 0.0,
-   "Headlines": 0,
-   "Global": -2.0,
-   "Price %": -1.13,
-   "Setups": 1.0,
-   "Drivers": "global cues -, price move -, trader setups +, research +",
-   "Bias flipped": false,
-   "Top headline": "",
-   "Global drivers": "US VIX +3.8%"
-  },
-  {
-   "Rank": 34,
    "Stock": "ONGC",
    "Pick": "\u2605",
    "Sector": "Oil & Gas (upstream)",
@@ -621,7 +603,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 35,
+   "Rank": 34,
    "Stock": "SUNPHARMA",
    "Pick": "peer",
    "Sector": "Pharma",
@@ -639,7 +621,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 36,
+   "Rank": 35,
    "Stock": "DLF",
    "Pick": "\u2605",
    "Sector": "Realty",
@@ -657,7 +639,7 @@
    "Global drivers": "US 10Y yield -1.3%"
   },
   {
-   "Rank": 37,
+   "Rank": 36,
    "Stock": "HYUNDAI",
    "Pick": "peer",
    "Sector": "Auto",
@@ -675,7 +657,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 38,
+   "Rank": 37,
    "Stock": "GODREJPROP",
    "Pick": "peer",
    "Sector": "Realty",
@@ -693,7 +675,7 @@
    "Global drivers": "US 10Y yield -1.3%"
   },
   {
-   "Rank": 39,
+   "Rank": 38,
    "Stock": "AMBUJACEM",
    "Pick": "peer",
    "Sector": "Cement",
@@ -711,7 +693,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 40,
+   "Rank": 39,
    "Stock": "PRESTIGE",
    "Pick": "peer",
    "Sector": "Realty",
@@ -729,7 +711,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 41,
+   "Rank": 40,
    "Stock": "BAJAJ-AUTO",
    "Pick": "peer",
    "Sector": "Auto",
@@ -747,7 +729,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 42,
+   "Rank": 41,
    "Stock": "TCS",
    "Pick": "peer",
    "Sector": "IT services",
@@ -765,7 +747,7 @@
    "Global drivers": "Nasdaq +0.2%"
   },
   {
-   "Rank": 43,
+   "Rank": 42,
    "Stock": "HAL",
    "Pick": "peer",
    "Sector": "Defence",
@@ -783,7 +765,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 44,
+   "Rank": 43,
    "Stock": "BDL",
    "Pick": "peer",
    "Sector": "Defence",
@@ -801,7 +783,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 45,
+   "Rank": 44,
    "Stock": "DATAPATTNS",
    "Pick": "peer",
    "Sector": "Defence",
@@ -819,7 +801,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 46,
+   "Rank": 45,
    "Stock": "FEDERALBNK",
    "Pick": "peer",
    "Sector": "Private Banks",
@@ -835,6 +817,24 @@
    "Bias flipped": false,
    "Top headline": "",
    "Global drivers": ""
+  },
+  {
+   "Rank": 46,
+   "Stock": "MCX",
+   "Pick": "\u2605",
+   "Sector": "Exchanges",
+   "Research bias": "Upside bias",
+   "Live bias": "Neutral",
+   "Score": -0.39,
+   "News": 0.0,
+   "Headlines": 0,
+   "Global": -1.25,
+   "Price %": -1.13,
+   "Setups": 1.0,
+   "Drivers": "global cues -, price move -, trader setups +, research +",
+   "Bias flipped": false,
+   "Top headline": "",
+   "Global drivers": "US VIX +1.9%"
   },
   {
    "Rank": 47,
