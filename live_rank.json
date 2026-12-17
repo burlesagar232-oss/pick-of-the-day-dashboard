@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-17T15:53:31+05:30",
- "slot": "2026-12-17 15:45",
+ "as_of": "2026-12-17T16:11:56+05:30",
+ "slot": "2026-12-17 16:00",
  "sources": {
   "headlines": 97,
   "global_tickers": 14,
@@ -24,7 +24,7 @@
    "Drivers": "global cues +, research +",
    "Bias flipped": false,
    "Top headline": "",
-   "Global drivers": "US VIX -7.9%, FTSE 100 +0.3%, Shanghai -0.2%"
+   "Global drivers": "US VIX -8.0%, FTSE 100 +0.3%, Shanghai -0.2%"
   },
   {
    "Rank": 2,
@@ -388,6 +388,24 @@
   },
   {
    "Rank": 22,
+   "Stock": "HINDALCO",
+   "Pick": "peer",
+   "Sector": "Metals",
+   "Research bias": "-",
+   "Live bias": "Neutral",
+   "Score": -0.82,
+   "News": 0.3,
+   "Headlines": 1,
+   "Global": 0.06,
+   "Price %": -1.17,
+   "Setups": 0.0,
+   "Drivers": "price move -, news +",
+   "Bias flipped": false,
+   "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
+   "Global drivers": "FTSE 100 +0.3%, Shanghai -0.2%"
+  },
+  {
+   "Rank": 23,
    "Stock": "CIPLA",
    "Pick": "peer",
    "Sector": "Pharma",
@@ -405,7 +423,7 @@
    "Global drivers": ""
   },
   {
-   "Rank": 23,
+   "Rank": 24,
    "Stock": "MARICO",
    "Pick": "peer",
    "Sector": "FMCG / edible oil",
@@ -421,24 +439,6 @@
    "Bias flipped": false,
    "Top headline": "",
    "Global drivers": ""
-  },
-  {
-   "Rank": 24,
-   "Stock": "HINDALCO",
-   "Pick": "peer",
-   "Sector": "Metals",
-   "Research bias": "-",
-   "Live bias": "Neutral",
-   "Score": -0.75,
-   "News": 0.3,
-   "Headlines": 1,
-   "Global": 0.12,
-   "Price %": -1.17,
-   "Setups": 0.0,
-   "Drivers": "price move -, news +",
-   "Bias flipped": false,
-   "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
-   "Global drivers": "FTSE 100 +0.3%, Shanghai -0.2%"
   },
   {
    "Rank": 25,
@@ -550,6 +550,24 @@
   },
   {
    "Rank": 31,
+   "Stock": "INFY",
+   "Pick": "\u2605",
+   "Sector": "IT services",
+   "Research bias": "Either side",
+   "Live bias": "Neutral",
+   "Score": -0.42,
+   "News": 0.3,
+   "Headlines": 1,
+   "Global": 1.78,
+   "Price %": -2.89,
+   "Setups": 0.0,
+   "Drivers": "price move -, global cues +, news +",
+   "Bias flipped": false,
+   "Top headline": "Accumulate Infosys; target of Rs 1531: KR Choksey",
+   "Global drivers": "Nasdaq +1.5%, Euro Stoxx 50 +1.2%"
+  },
+  {
+   "Rank": 32,
    "Stock": "HINDUNILVR",
    "Pick": "peer",
    "Sector": "FMCG",
@@ -565,24 +583,6 @@
    "Bias flipped": false,
    "Top headline": "",
    "Global drivers": ""
-  },
-  {
-   "Rank": 32,
-   "Stock": "INFY",
-   "Pick": "\u2605",
-   "Sector": "IT services",
-   "Research bias": "Either side",
-   "Live bias": "Neutral",
-   "Score": -0.36,
-   "News": 0.3,
-   "Headlines": 1,
-   "Global": 1.84,
-   "Price %": -2.89,
-   "Setups": 0.0,
-   "Drivers": "price move -, global cues +, news +",
-   "Bias flipped": false,
-   "Top headline": "Accumulate Infosys; target of Rs 1531: KR Choksey",
-   "Global drivers": "Nasdaq +1.5%, Euro Stoxx 50 +1.3%"
   },
   {
    "Rank": 33,
