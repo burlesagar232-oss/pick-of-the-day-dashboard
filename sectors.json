@@ -1,0 +1,1431 @@
+{
+ "fetched": 1797435488.453838,
+ "sectors": {
+  "Bank": {
+   "stocks": [
+    {
+     "symbol": "AUBANK",
+     "name": "AU Small Finance Bank"
+    },
+    {
+     "symbol": "AXISBANK",
+     "name": "Axis Bank"
+    },
+    {
+     "symbol": "BANKBARODA",
+     "name": "Bank of Baroda"
+    },
+    {
+     "symbol": "CANBK",
+     "name": "Canara Bank"
+    },
+    {
+     "symbol": "FEDERALBNK",
+     "name": "Federal Bank"
+    },
+    {
+     "symbol": "HDFCBANK",
+     "name": "HDFC Bank"
+    },
+    {
+     "symbol": "ICICIBANK",
+     "name": "ICICI Bank"
+    },
+    {
+     "symbol": "IDFCFIRSTB",
+     "name": "IDFC First Bank"
+    },
+    {
+     "symbol": "INDUSINDBK",
+     "name": "IndusInd Bank"
+    },
+    {
+     "symbol": "KOTAKBANK",
+     "name": "Kotak Mahindra Bank"
+    },
+    {
+     "symbol": "PNB",
+     "name": "Punjab National Bank"
+    },
+    {
+     "symbol": "SBIN",
+     "name": "State Bank of India"
+    },
+    {
+     "symbol": "UNIONBANK",
+     "name": "Union Bank of India"
+    },
+    {
+     "symbol": "YESBANK",
+     "name": "Yes Bank"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "PSU Bank": {
+   "stocks": [
+    {
+     "symbol": "BANKBARODA",
+     "name": "Bank of Baroda"
+    },
+    {
+     "symbol": "BANKINDIA",
+     "name": "Bank of India"
+    },
+    {
+     "symbol": "MAHABANK",
+     "name": "Bank of Maharashtra"
+    },
+    {
+     "symbol": "CANBK",
+     "name": "Canara Bank"
+    },
+    {
+     "symbol": "CENTRALBK",
+     "name": "Central Bank of India"
+    },
+    {
+     "symbol": "INDIANB",
+     "name": "Indian Bank"
+    },
+    {
+     "symbol": "IOB",
+     "name": "Indian Overseas Bank"
+    },
+    {
+     "symbol": "PSB",
+     "name": "Punjab & Sind Bank"
+    },
+    {
+     "symbol": "PNB",
+     "name": "Punjab National Bank"
+    },
+    {
+     "symbol": "SBIN",
+     "name": "State Bank of India"
+    },
+    {
+     "symbol": "UCOBANK",
+     "name": "UCO Bank"
+    },
+    {
+     "symbol": "UNIONBANK",
+     "name": "Union Bank of India"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Private Bank": {
+   "stocks": [
+    {
+     "symbol": "HDFCBANK",
+     "name": ""
+    },
+    {
+     "symbol": "ICICIBANK",
+     "name": ""
+    },
+    {
+     "symbol": "KOTAKBANK",
+     "name": ""
+    },
+    {
+     "symbol": "AXISBANK",
+     "name": ""
+    },
+    {
+     "symbol": "INDUSINDBK",
+     "name": ""
+    },
+    {
+     "symbol": "IDFCFIRSTB",
+     "name": ""
+    },
+    {
+     "symbol": "FEDERALBNK",
+     "name": ""
+    },
+    {
+     "symbol": "BANDHANBNK",
+     "name": ""
+    },
+    {
+     "symbol": "RBLBANK",
+     "name": ""
+    },
+    {
+     "symbol": "YESBANK",
+     "name": ""
+    },
+    {
+     "symbol": "AUBANK",
+     "name": ""
+    }
+   ],
+   "source": "built-in list of main stocks"
+  },
+  "Financial Services": {
+   "stocks": [
+    {
+     "symbol": "AXISBANK",
+     "name": "Axis Bank"
+    },
+    {
+     "symbol": "BSE",
+     "name": "BSE"
+    },
+    {
+     "symbol": "BAJFINANCE",
+     "name": "Bajaj Finance"
+    },
+    {
+     "symbol": "BAJAJFINSV",
+     "name": "Bajaj Finserv"
+    },
+    {
+     "symbol": "CHOLAFIN",
+     "name": "Cholamandalam Investment and Finance Company"
+    },
+    {
+     "symbol": "HDFCBANK",
+     "name": "HDFC Bank"
+    },
+    {
+     "symbol": "HDFCLIFE",
+     "name": "HDFC Life Insurance Company"
+    },
+    {
+     "symbol": "ICICIBANK",
+     "name": "ICICI Bank"
+    },
+    {
+     "symbol": "ICICIGI",
+     "name": "ICICI Lombard General Insurance Company"
+    },
+    {
+     "symbol": "JIOFIN",
+     "name": "Jio Financial Services"
+    },
+    {
+     "symbol": "KOTAKBANK",
+     "name": "Kotak Mahindra Bank"
+    },
+    {
+     "symbol": "LICHSGFIN",
+     "name": "LIC Housing Finance"
+    },
+    {
+     "symbol": "MFSL",
+     "name": "Max Financial Services"
+    },
+    {
+     "symbol": "MUTHOOTFIN",
+     "name": "Muthoot Finance"
+    },
+    {
+     "symbol": "PFC",
+     "name": "Power Finance Corporation"
+    },
+    {
+     "symbol": "RECLTD",
+     "name": "REC"
+    },
+    {
+     "symbol": "SBICARD",
+     "name": "SBI Cards and Payment Services"
+    },
+    {
+     "symbol": "SBILIFE",
+     "name": "SBI Life Insurance Company"
+    },
+    {
+     "symbol": "SHRIRAMFIN",
+     "name": "Shriram Finance"
+    },
+    {
+     "symbol": "SBIN",
+     "name": "State Bank of India"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "NBFC": {
+   "stocks": [
+    {
+     "symbol": "BAJFINANCE",
+     "name": ""
+    },
+    {
+     "symbol": "BAJAJFINSV",
+     "name": ""
+    },
+    {
+     "symbol": "CHOLAFIN",
+     "name": ""
+    },
+    {
+     "symbol": "SHRIRAMFIN",
+     "name": ""
+    },
+    {
+     "symbol": "MUTHOOTFIN",
+     "name": ""
+    },
+    {
+     "symbol": "MANAPPURAM",
+     "name": ""
+    },
+    {
+     "symbol": "LICHSGFIN",
+     "name": ""
+    },
+    {
+     "symbol": "PFC",
+     "name": ""
+    },
+    {
+     "symbol": "RECLTD",
+     "name": ""
+    },
+    {
+     "symbol": "M&MFIN",
+     "name": ""
+    },
+    {
+     "symbol": "LTF",
+     "name": ""
+    },
+    {
+     "symbol": "POONAWALLA",
+     "name": ""
+    },
+    {
+     "symbol": "SBICARD",
+     "name": ""
+    },
+    {
+     "symbol": "ABCAPITAL",
+     "name": ""
+    },
+    {
+     "symbol": "IRFC",
+     "name": ""
+    }
+   ],
+   "source": "built-in list of main stocks"
+  },
+  "Capital Markets": {
+   "stocks": [
+    {
+     "symbol": "360ONE",
+     "name": "360 ONE WAM"
+    },
+    {
+     "symbol": "ABSLAMC",
+     "name": "Aditya Birla Sun Life AMC"
+    },
+    {
+     "symbol": "ANANDRATHI",
+     "name": "Anand Rathi Wealth"
+    },
+    {
+     "symbol": "ANGELONE",
+     "name": "Angel One"
+    },
+    {
+     "symbol": "BSE",
+     "name": "BSE"
+    },
+    {
+     "symbol": "GROWW",
+     "name": "Billionbrains Garage Ventures"
+    },
+    {
+     "symbol": "CDSL",
+     "name": "Central Depository Services"
+    },
+    {
+     "symbol": "CAMS",
+     "name": "Computer Age Management Services"
+    },
+    {
+     "symbol": "HDFCAMC",
+     "name": "HDFC Asset Management Company"
+    },
+    {
+     "symbol": "ICICIAMC",
+     "name": "ICICI Prudential Asset Management Company"
+    },
+    {
+     "symbol": "IEX",
+     "name": "Indian Energy Exchange"
+    },
+    {
+     "symbol": "KFINTECH",
+     "name": "Kfin Technologies"
+    },
+    {
+     "symbol": "MOTILALOFS",
+     "name": "Motilal Oswal Financial Services"
+    },
+    {
+     "symbol": "MCX",
+     "name": "Multi Commodity Exchange of India"
+    },
+    {
+     "symbol": "NAM-INDIA",
+     "name": "Nippon Life India Asset Management"
+    },
+    {
+     "symbol": "NUVAMA",
+     "name": "Nuvama Wealth Management"
+    },
+    {
+     "symbol": "UTIAMC",
+     "name": "UTI Asset Management Company"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "IT": {
+   "stocks": [
+    {
+     "symbol": "COFORGE",
+     "name": "Coforge"
+    },
+    {
+     "symbol": "HCLTECH",
+     "name": "HCL Technologies"
+    },
+    {
+     "symbol": "INFY",
+     "name": "Infosys"
+    },
+    {
+     "symbol": "LTM",
+     "name": "LTM"
+    },
+    {
+     "symbol": "MPHASIS",
+     "name": "MphasiS"
+    },
+    {
+     "symbol": "OFSS",
+     "name": "Oracle Financial Services Software"
+    },
+    {
+     "symbol": "PERSISTENT",
+     "name": "Persistent Systems"
+    },
+    {
+     "symbol": "TCS",
+     "name": "Tata Consultancy Services"
+    },
+    {
+     "symbol": "TECHM",
+     "name": "Tech Mahindra"
+    },
+    {
+     "symbol": "WIPRO",
+     "name": "Wipro"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Auto": {
+   "stocks": [
+    {
+     "symbol": "ASHOKLEY",
+     "name": "Ashok Leyland"
+    },
+    {
+     "symbol": "BAJAJ-AUTO",
+     "name": "Bajaj Auto"
+    },
+    {
+     "symbol": "BHARATFORG",
+     "name": "Bharat Forge"
+    },
+    {
+     "symbol": "BOSCHLTD",
+     "name": "Bosch"
+    },
+    {
+     "symbol": "EICHERMOT",
+     "name": "Eicher Motors"
+    },
+    {
+     "symbol": "HEROMOTOCO",
+     "name": "Hero MotoCorp"
+    },
+    {
+     "symbol": "HYUNDAI",
+     "name": "Hyundai Motor India"
+    },
+    {
+     "symbol": "M&M",
+     "name": "Mahindra & Mahindra"
+    },
+    {
+     "symbol": "MARUTI",
+     "name": "Maruti Suzuki India"
+    },
+    {
+     "symbol": "MOTHERSON",
+     "name": "Samvardhana Motherson International"
+    },
+    {
+     "symbol": "SONACOMS",
+     "name": "Sona BLW Precision Forgings"
+    },
+    {
+     "symbol": "TVSMOTOR",
+     "name": "TVS Motor Company"
+    },
+    {
+     "symbol": "TMPV",
+     "name": "Tata Motors Passenger Vehicles"
+    },
+    {
+     "symbol": "TIINDIA",
+     "name": "Tube Investments of India"
+    },
+    {
+     "symbol": "UNOMINDA",
+     "name": "UNO Minda"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Pharma": {
+   "stocks": [
+    {
+     "symbol": "ABBOTINDIA",
+     "name": "Abbott India"
+    },
+    {
+     "symbol": "AJANTPHARM",
+     "name": "Ajanta Pharmaceuticals"
+    },
+    {
+     "symbol": "ALKEM",
+     "name": "Alkem Laboratories"
+    },
+    {
+     "symbol": "AUROPHARMA",
+     "name": "Aurobindo Pharma"
+    },
+    {
+     "symbol": "BIOCON",
+     "name": "Biocon"
+    },
+    {
+     "symbol": "CIPLA",
+     "name": "Cipla"
+    },
+    {
+     "symbol": "DIVISLAB",
+     "name": "Divi's Laboratories"
+    },
+    {
+     "symbol": "DRREDDY",
+     "name": "Dr. Reddy's Laboratories"
+    },
+    {
+     "symbol": "GLAND",
+     "name": "Gland Pharma"
+    },
+    {
+     "symbol": "GLENMARK",
+     "name": "Glenmark Pharmaceuticals"
+    },
+    {
+     "symbol": "IPCALAB",
+     "name": "Ipca Laboratories"
+    },
+    {
+     "symbol": "LAURUSLABS",
+     "name": "Laurus Labs"
+    },
+    {
+     "symbol": "LUPIN",
+     "name": "Lupin"
+    },
+    {
+     "symbol": "MANKIND",
+     "name": "Mankind Pharma"
+    },
+    {
+     "symbol": "PPLPHARMA",
+     "name": "Piramal Pharma"
+    },
+    {
+     "symbol": "SAILIFE",
+     "name": "Sai Life Sciences"
+    },
+    {
+     "symbol": "SUNPHARMA",
+     "name": "Sun Pharmaceutical Industries"
+    },
+    {
+     "symbol": "TORNTPHARM",
+     "name": "Torrent Pharmaceuticals"
+    },
+    {
+     "symbol": "WOCKPHARMA",
+     "name": "Wockhardt"
+    },
+    {
+     "symbol": "ZYDUSLIFE",
+     "name": "Zydus Lifesciences"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Healthcare": {
+   "stocks": [
+    {
+     "symbol": "ABBOTINDIA",
+     "name": "Abbott India"
+    },
+    {
+     "symbol": "ALKEM",
+     "name": "Alkem Laboratories"
+    },
+    {
+     "symbol": "APOLLOHOSP",
+     "name": "Apollo Hospitals Enterprise"
+    },
+    {
+     "symbol": "AUROPHARMA",
+     "name": "Aurobindo Pharma"
+    },
+    {
+     "symbol": "BIOCON",
+     "name": "Biocon"
+    },
+    {
+     "symbol": "CIPLA",
+     "name": "Cipla"
+    },
+    {
+     "symbol": "DIVISLAB",
+     "name": "Divi's Laboratories"
+    },
+    {
+     "symbol": "DRREDDY",
+     "name": "Dr. Reddy's Laboratories"
+    },
+    {
+     "symbol": "FORTIS",
+     "name": "Fortis Healthcare"
+    },
+    {
+     "symbol": "GLAND",
+     "name": "Gland Pharma"
+    },
+    {
+     "symbol": "GLENMARK",
+     "name": "Glenmark Pharmaceuticals"
+    },
+    {
+     "symbol": "IPCALAB",
+     "name": "Ipca Laboratories"
+    },
+    {
+     "symbol": "KIMS",
+     "name": "Krishna Institute of Medical Sciences"
+    },
+    {
+     "symbol": "LAURUSLABS",
+     "name": "Laurus Labs"
+    },
+    {
+     "symbol": "LUPIN",
+     "name": "Lupin"
+    },
+    {
+     "symbol": "MANKIND",
+     "name": "Mankind Pharma"
+    },
+    {
+     "symbol": "MAXHEALTH",
+     "name": "Max Healthcare Institute"
+    },
+    {
+     "symbol": "SUNPHARMA",
+     "name": "Sun Pharmaceutical Industries"
+    },
+    {
+     "symbol": "TORNTPHARM",
+     "name": "Torrent Pharmaceuticals"
+    },
+    {
+     "symbol": "ZYDUSLIFE",
+     "name": "Zydus Lifesciences"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "FMCG": {
+   "stocks": [
+    {
+     "symbol": "BRITANNIA",
+     "name": "Britannia Industries"
+    },
+    {
+     "symbol": "COLPAL",
+     "name": "Colgate Palmolive"
+    },
+    {
+     "symbol": "DABUR",
+     "name": "Dabur India"
+    },
+    {
+     "symbol": "GODFRYPHLP",
+     "name": "Godfrey Phillips India"
+    },
+    {
+     "symbol": "GODREJCP",
+     "name": "Godrej Consumer Products"
+    },
+    {
+     "symbol": "HINDUNILVR",
+     "name": "Hindustan Unilever"
+    },
+    {
+     "symbol": "ITC",
+     "name": "ITC"
+    },
+    {
+     "symbol": "MARICO",
+     "name": "Marico"
+    },
+    {
+     "symbol": "NESTLEIND",
+     "name": "Nestle India"
+    },
+    {
+     "symbol": "PATANJALI",
+     "name": "Patanjali Foods"
+    },
+    {
+     "symbol": "RADICO",
+     "name": "Radico Khaitan"
+    },
+    {
+     "symbol": "TATACONSUM",
+     "name": "Tata Consumer Products"
+    },
+    {
+     "symbol": "UBL",
+     "name": "United Breweries"
+    },
+    {
+     "symbol": "UNITDSPR",
+     "name": "United Spirits"
+    },
+    {
+     "symbol": "VBL",
+     "name": "Varun Beverages"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Metal": {
+   "stocks": [
+    {
+     "symbol": "APLAPOLLO",
+     "name": "APL Apollo Tubes"
+    },
+    {
+     "symbol": "ADANIENT",
+     "name": "Adani Enterprises"
+    },
+    {
+     "symbol": "HINDALCO",
+     "name": "Hindalco Industries"
+    },
+    {
+     "symbol": "HINDCOPPER",
+     "name": "Hindustan Copper"
+    },
+    {
+     "symbol": "HINDZINC",
+     "name": "Hindustan Zinc"
+    },
+    {
+     "symbol": "JSWSTEEL",
+     "name": "JSW Steel"
+    },
+    {
+     "symbol": "JSL",
+     "name": "Jindal Stainless"
+    },
+    {
+     "symbol": "JINDALSTEL",
+     "name": "Jindal Steel"
+    },
+    {
+     "symbol": "LLOYDSME",
+     "name": "Lloyds Metals And Energy"
+    },
+    {
+     "symbol": "NMDC",
+     "name": "NMDC"
+    },
+    {
+     "symbol": "NATIONALUM",
+     "name": "National Aluminium Co"
+    },
+    {
+     "symbol": "SAIL",
+     "name": "Steel Authority of India"
+    },
+    {
+     "symbol": "TATASTEEL",
+     "name": "Tata Steel"
+    },
+    {
+     "symbol": "VAML",
+     "name": "Vedanta Aluminium Metal"
+    },
+    {
+     "symbol": "VEDL",
+     "name": "Vedanta"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Realty": {
+   "stocks": [
+    {
+     "symbol": "ABREL",
+     "name": "Aditya Birla Real Estate"
+    },
+    {
+     "symbol": "ANANTRAJ",
+     "name": "Anant Raj"
+    },
+    {
+     "symbol": "BRIGADE",
+     "name": "Brigade Enterprises"
+    },
+    {
+     "symbol": "DLF",
+     "name": "DLF"
+    },
+    {
+     "symbol": "GODREJPROP",
+     "name": "Godrej Properties"
+    },
+    {
+     "symbol": "LODHA",
+     "name": "Lodha Developers"
+    },
+    {
+     "symbol": "OBEROIRLTY",
+     "name": "Oberoi Realty"
+    },
+    {
+     "symbol": "PHOENIXLTD",
+     "name": "Phoenix Mills"
+    },
+    {
+     "symbol": "PRESTIGE",
+     "name": "Prestige Estates Projects"
+    },
+    {
+     "symbol": "SOBHA",
+     "name": "Sobha"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Oil & Gas": {
+   "stocks": [
+    {
+     "symbol": "ATGL",
+     "name": "Adani Total Gas"
+    },
+    {
+     "symbol": "AEGISLOG",
+     "name": "Aegis Logistics"
+    },
+    {
+     "symbol": "AEGISVOPAK",
+     "name": "Aegis Vopak Terminals"
+    },
+    {
+     "symbol": "BPCL",
+     "name": "Bharat Petroleum Corporation"
+    },
+    {
+     "symbol": "CASTROLIND",
+     "name": "Castrol India"
+    },
+    {
+     "symbol": "CHENNPETRO",
+     "name": "Chennai Petroleum Corporation"
+    },
+    {
+     "symbol": "GAIL",
+     "name": "GAIL"
+    },
+    {
+     "symbol": "HINDPETRO",
+     "name": "Hindustan Petroleum Corporation"
+    },
+    {
+     "symbol": "IOC",
+     "name": "Indian Oil Corporation"
+    },
+    {
+     "symbol": "IGL",
+     "name": "Indraprastha Gas"
+    },
+    {
+     "symbol": "MGL",
+     "name": "Mahanagar Gas"
+    },
+    {
+     "symbol": "ONGC",
+     "name": "Oil & Natural Gas Corporation"
+    },
+    {
+     "symbol": "OIL",
+     "name": "Oil India"
+    },
+    {
+     "symbol": "PETRONET",
+     "name": "Petronet LNG"
+    },
+    {
+     "symbol": "RELIANCE",
+     "name": "Reliance Industries"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Energy": {
+   "stocks": [
+    {
+     "symbol": "ABB",
+     "name": "ABB India"
+    },
+    {
+     "symbol": "ADANIENSOL",
+     "name": "Adani Energy Solutions"
+    },
+    {
+     "symbol": "ADANIGREEN",
+     "name": "Adani Green Energy"
+    },
+    {
+     "symbol": "ADANIPOWER",
+     "name": "Adani Power"
+    },
+    {
+     "symbol": "ATGL",
+     "name": "Adani Total Gas"
+    },
+    {
+     "symbol": "AEGISLOG",
+     "name": "Aegis Logistics"
+    },
+    {
+     "symbol": "BHEL",
+     "name": "Bharat Heavy Electricals"
+    },
+    {
+     "symbol": "BPCL",
+     "name": "Bharat Petroleum Corporation"
+    },
+    {
+     "symbol": "CESC",
+     "name": "CESC"
+    },
+    {
+     "symbol": "CGPOWER",
+     "name": "CG Power and Industrial Solutions"
+    },
+    {
+     "symbol": "CASTROLIND",
+     "name": "Castrol India"
+    },
+    {
+     "symbol": "COALINDIA",
+     "name": "Coal India"
+    },
+    {
+     "symbol": "GAIL",
+     "name": "GAIL"
+    },
+    {
+     "symbol": "GVT&D",
+     "name": "GE Vernova T&D India"
+    },
+    {
+     "symbol": "HINDPETRO",
+     "name": "Hindustan Petroleum Corporation"
+    },
+    {
+     "symbol": "POWERINDIA",
+     "name": "Hitachi Energy India"
+    },
+    {
+     "symbol": "IOC",
+     "name": "Indian Oil Corporation"
+    },
+    {
+     "symbol": "IGL",
+     "name": "Indraprastha Gas"
+    },
+    {
+     "symbol": "INOXWIND",
+     "name": "Inox Wind"
+    },
+    {
+     "symbol": "JSWENERGY",
+     "name": "JSW Energy"
+    },
+    {
+     "symbol": "JPPOWER",
+     "name": "Jaiprakash Power Ventures"
+    },
+    {
+     "symbol": "MGL",
+     "name": "Mahanagar Gas"
+    },
+    {
+     "symbol": "NHPC",
+     "name": "NHPC"
+    },
+    {
+     "symbol": "NLCINDIA",
+     "name": "NLC India"
+    },
+    {
+     "symbol": "NTPCGREEN",
+     "name": "NTPC Green Energy"
+    },
+    {
+     "symbol": "NTPC",
+     "name": "NTPC"
+    },
+    {
+     "symbol": "NAVA",
+     "name": "Nava"
+    },
+    {
+     "symbol": "ONGC",
+     "name": "Oil & Natural Gas Corporation"
+    },
+    {
+     "symbol": "OIL",
+     "name": "Oil India"
+    },
+    {
+     "symbol": "PETRONET",
+     "name": "Petronet LNG"
+    },
+    {
+     "symbol": "POWERGRID",
+     "name": "Power Grid Corporation of India"
+    },
+    {
+     "symbol": "RELIANCE",
+     "name": "Reliance Industries"
+    },
+    {
+     "symbol": "RPOWER",
+     "name": "Reliance Power"
+    },
+    {
+     "symbol": "ENRIN",
+     "name": "Siemens Energy India"
+    },
+    {
+     "symbol": "SIEMENS",
+     "name": "Siemens"
+    },
+    {
+     "symbol": "SUZLON",
+     "name": "Suzlon Energy"
+    },
+    {
+     "symbol": "TDPOWERSYS",
+     "name": "TD Power Systems"
+    },
+    {
+     "symbol": "TATAPOWER",
+     "name": "Tata Power Co"
+    },
+    {
+     "symbol": "THERMAX",
+     "name": "Thermax"
+    },
+    {
+     "symbol": "TORNTPOWER",
+     "name": "Torrent Power"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Media": {
+   "stocks": [
+    {
+     "symbol": "DBCORP",
+     "name": "D.B.Corp"
+    },
+    {
+     "symbol": "MPSLTD",
+     "name": "MPS"
+    },
+    {
+     "symbol": "NAZARA",
+     "name": "Nazara Technologies"
+    },
+    {
+     "symbol": "NETWORK18",
+     "name": "Network18 Media & Investments"
+    },
+    {
+     "symbol": "PVRINOX",
+     "name": "PVR INOX"
+    },
+    {
+     "symbol": "PFOCUS",
+     "name": "Prime Focus"
+    },
+    {
+     "symbol": "SAREGAMA",
+     "name": "Saregama India"
+    },
+    {
+     "symbol": "SUNTV",
+     "name": "Sun TV Network"
+    },
+    {
+     "symbol": "TIPSMUSIC",
+     "name": "Tips Music"
+    },
+    {
+     "symbol": "ZEEL",
+     "name": "Zee Entertainment Enterprises"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Consumer Durables": {
+   "stocks": [
+    {
+     "symbol": "AMBER",
+     "name": "Amber Enterprises India"
+    },
+    {
+     "symbol": "BATAINDIA",
+     "name": "Bata India"
+    },
+    {
+     "symbol": "BLUESTARCO",
+     "name": "Blue Star"
+    },
+    {
+     "symbol": "CROMPTON",
+     "name": "Crompton Greaves Consumer Electricals"
+    },
+    {
+     "symbol": "DIXON",
+     "name": "Dixon Technologies"
+    },
+    {
+     "symbol": "HAVELLS",
+     "name": "Havells India"
+    },
+    {
+     "symbol": "KAJARIACER",
+     "name": "Kajaria Ceramics"
+    },
+    {
+     "symbol": "KALYANKJIL",
+     "name": "Kalyan Jewellers India"
+    },
+    {
+     "symbol": "LGEINDIA",
+     "name": "LG Electronics India"
+    },
+    {
+     "symbol": "PGEL",
+     "name": "PG Electroplast"
+    },
+    {
+     "symbol": "THANGAMAYL",
+     "name": "Thangamayil Jewellery"
+    },
+    {
+     "symbol": "TITAN",
+     "name": "Titan Company"
+    },
+    {
+     "symbol": "VOLTAS",
+     "name": "Voltas"
+    },
+    {
+     "symbol": "WHIRLPOOL",
+     "name": "Whirlpool of India"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Defence": {
+   "stocks": [
+    {
+     "symbol": "AXISCADES",
+     "name": "AXISCADES Technologies"
+    },
+    {
+     "symbol": "AEQUS",
+     "name": "Aequs"
+    },
+    {
+     "symbol": "APOLLO",
+     "name": "Apollo Micro Systems"
+    },
+    {
+     "symbol": "ASTRAMICRO",
+     "name": "Astra Microwave Products"
+    },
+    {
+     "symbol": "BEML",
+     "name": "BEML"
+    },
+    {
+     "symbol": "BDL",
+     "name": "Bharat Dynamics"
+    },
+    {
+     "symbol": "BEL",
+     "name": "Bharat Electronics"
+    },
+    {
+     "symbol": "BHARATFORG",
+     "name": "Bharat Forge"
+    },
+    {
+     "symbol": "CENTUM",
+     "name": "Centum Electronics"
+    },
+    {
+     "symbol": "COCHINSHIP",
+     "name": "Cochin Shipyard"
+    },
+    {
+     "symbol": "DATAPATTNS",
+     "name": "Data Patterns"
+    },
+    {
+     "symbol": "DYNAMATECH",
+     "name": "Dynamatic Technologies"
+    },
+    {
+     "symbol": "GRSE",
+     "name": "Garden Reach Shipbuilders & Engineers"
+    },
+    {
+     "symbol": "HAL",
+     "name": "Hindustan Aeronautics"
+    },
+    {
+     "symbol": "MTARTECH",
+     "name": "MTAR Technologies"
+    },
+    {
+     "symbol": "MAZDOCK",
+     "name": "Mazagoan Dock Shipbuilders"
+    },
+    {
+     "symbol": "MIDHANI",
+     "name": "Mishra Dhatu Nigam"
+    },
+    {
+     "symbol": "PARAS",
+     "name": "Paras Defence and Space Technologies"
+    },
+    {
+     "symbol": "SOLARINDS",
+     "name": "Solar Industries India"
+    },
+    {
+     "symbol": "UNIMECH",
+     "name": "Unimech Aerospace and Manufacturing"
+    },
+    {
+     "symbol": "ZENTEC",
+     "name": "Zen Technologies"
+    }
+   ],
+   "source": "NSE index constituents (niftyindices.com)"
+  },
+  "Capital Goods": {
+   "stocks": [
+    {
+     "symbol": "LT",
+     "name": ""
+    },
+    {
+     "symbol": "SIEMENS",
+     "name": ""
+    },
+    {
+     "symbol": "ABB",
+     "name": ""
+    },
+    {
+     "symbol": "BHEL",
+     "name": ""
+    },
+    {
+     "symbol": "CGPOWER",
+     "name": ""
+    },
+    {
+     "symbol": "CUMMINSIND",
+     "name": ""
+    },
+    {
+     "symbol": "THERMAX",
+     "name": ""
+    },
+    {
+     "symbol": "POLYCAB",
+     "name": ""
+    },
+    {
+     "symbol": "KEI",
+     "name": ""
+    },
+    {
+     "symbol": "SUZLON",
+     "name": ""
+    },
+    {
+     "symbol": "HAVELLS",
+     "name": ""
+    }
+   ],
+   "source": "built-in list of main stocks"
+  },
+  "Cement": {
+   "stocks": [
+    {
+     "symbol": "ULTRACEMCO",
+     "name": ""
+    },
+    {
+     "symbol": "SHREECEM",
+     "name": ""
+    },
+    {
+     "symbol": "AMBUJACEM",
+     "name": ""
+    },
+    {
+     "symbol": "ACC",
+     "name": ""
+    },
+    {
+     "symbol": "DALBHARAT",
+     "name": ""
+    },
+    {
+     "symbol": "JKCEMENT",
+     "name": ""
+    },
+    {
+     "symbol": "RAMCOCEM",
+     "name": ""
+    },
+    {
+     "symbol": "NUVOCO",
+     "name": ""
+    }
+   ],
+   "source": "built-in list of main stocks"
+  },
+  "Chemicals": {
+   "stocks": [
+    {
+     "symbol": "PIDILITIND",
+     "name": ""
+    },
+    {
+     "symbol": "SRF",
+     "name": ""
+    },
+    {
+     "symbol": "DEEPAKNTR",
+     "name": ""
+    },
+    {
+     "symbol": "AARTIIND",
+     "name": ""
+    },
+    {
+     "symbol": "NAVINFLUOR",
+     "name": ""
+    },
+    {
+     "symbol": "ATUL",
+     "name": ""
+    },
+    {
+     "symbol": "PIIND",
+     "name": ""
+    },
+    {
+     "symbol": "UPL",
+     "name": ""
+    },
+    {
+     "symbol": "TATACHEM",
+     "name": ""
+    },
+    {
+     "symbol": "GUJFLUORO",
+     "name": ""
+    }
+   ],
+   "source": "built-in list of main stocks"
+  },
+  "Telecom": {
+   "stocks": [
+    {
+     "symbol": "BHARTIARTL",
+     "name": ""
+    },
+    {
+     "symbol": "IDEA",
+     "name": ""
+    },
+    {
+     "symbol": "INDUSTOWER",
+     "name": ""
+    },
+    {
+     "symbol": "TATACOMM",
+     "name": ""
+    },
+    {
+     "symbol": "HFCL",
+     "name": ""
+    },
+    {
+     "symbol": "TEJASNET",
+     "name": ""
+    }
+   ],
+   "source": "built-in list of main stocks"
+  }
+ }
+}

@@ -32,6 +32,14 @@ import pages_extra
 import pages_fno
 import pages_traders
 import live_rank
+import sector_movers
+import pairs
+import pages_edge
+import best_picks
+import big_movers
+import pick_changes
+import prob
+import rupees
 
 DATA_FILE = Path(__file__).with_name("picks.json")
 
@@ -176,7 +184,8 @@ macro = {m["key"]: m for m in data["macro"]}
 # ---------- Sidebar ----------
 # The four tabs of the app, at the top of the main area so they are one tap away on phones.
 VIEWS = {"Market & news": ":material/public:", "Pick of the day": ":material/star:",
-         "Paper trading": ":material/account_balance_wallet:", "Backtest": ":material/history:"}
+         "Big movers": ":material/bolt:", "Pick changes": ":material/swap_horiz:", "Paper trading": ":material/account_balance_wallet:",
+         "Backtest": ":material/history:"}
 view = st.segmented_control("View", list(VIEWS), default="Market & news", key="view_tab",
                             format_func=lambda v: f"{VIEWS[v]} {v}", label_visibility="collapsed") or "Market & news"
 st.sidebar.header("Filters")
@@ -229,7 +238,8 @@ ar_label = st.sidebar.selectbox("Refresh every", list(AR_OPTIONS), index=2, key=
                                      "Backtest pages are not refreshed.")
 ar_secs = AR_OPTIONS[ar_label]
 if st.sidebar.button("Refresh now", icon=":material/refresh:"):
-    for fn in (get_live, get_global, get_indices, get_news, get_brief, get_intraday):
+    for fn in (get_live, get_global, get_indices, get_news, get_brief, get_intraday, sector_movers.upstox_ltp,
+               pages_edge._mood_quotes, pages_edge._fno_signals, pages_edge._nse):
         fn.clear()
     for fn in getattr(pages_fno, "LIVE_CACHES", []):
         fn.clear()
@@ -237,10 +247,11 @@ st.session_state["_ar_last_run"] = dt.datetime.now(IST)
 _last = st.session_state["_ar_last_run"]
 _ar_note = (" · auto refresh off" if not ar_secs else
             " · paused on Backtest" if view == "Backtest" else
+            " · this view refreshes itself every minute in market hours" if view in ("Big movers", "Pick changes") else
             " · Paper trading uses its own live P&L timer" if view == "Paper trading" else f" · next in about {ar_label}")
 st.sidebar.caption(f"Updated {_last:%H:%M:%S} IST{_ar_note}")
 
-if ar_secs and view not in ("Backtest", "Paper trading"):
+if ar_secs and view not in ("Backtest", "Paper trading", "Big movers", "Pick changes"):
     @st.fragment(run_every=ar_secs)
     def _auto_refresh():
         # The fragment ticks every ar_secs; rerun the whole app only when the last full run is
@@ -251,6 +262,13 @@ if ar_secs and view not in ("Backtest", "Paper trading"):
 
     with st.sidebar:
         _auto_refresh()
+
+if view == "Big movers":
+    big_movers.render(token)
+    st.stop()
+if view == "Pick changes":
+    pick_changes.render(token, data)
+    st.stop()
 
 live_cfg = data.get("live", {})
 live, live_err = None, None
@@ -355,8 +373,38 @@ SHOW_MKT = view == "Market & news"
 SHOW_PICKS = view == "Pick of the day"
 
 # ---------- Header ----------
-st.caption(f"NSE / BSE / MCX · Prepared {data['as_of']} · For the session of {data['session']}")
-st.title(f"Pick of the day for {data['session']}" if SHOW_PICKS else f"Market position and news for {data['session']}")
+def _next_session(now: dt.datetime) -> dt.date:
+    """The NSE session the dashboard should be preparing for: today until the 15:30 close, else the next weekday."""
+    d = now.date()
+    if now.weekday() < 5 and now.time() <= dt.time(15, 30):
+        return d
+    d += dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    return d
+
+
+try:
+    _sess_date = dt.datetime.strptime(" ".join(str(data["session"]).split()[-3:]), "%d %b %Y").date()
+except ValueError:
+    _sess_date = None
+_want = _next_session(now_ist)
+_stale = bool(_sess_date and _sess_date < _want)
+_live_day = f"{_want:%A %d %b %Y}".replace(" 0", " ")
+_live_note = (f"Live data for {_live_day} (as of {now_ist:%H:%M} IST)" if mkt_open else
+              f"Next session {_live_day} · live prices are the last close (checked {now_ist:%a %H:%M} IST)")
+st.caption(f"NSE / BSE / MCX · {_live_note} · Research picks prepared {data['as_of']} for {data['session']}")
+if _stale:
+    st.warning(f"Research picks are from {data['as_of']} (for {data['session']}). Live prices, news and sector "
+               "movers are current; the written reasons may be out of date.",
+               icon=":material/update:", title="Research snapshot is out of date")
+if SHOW_PICKS:
+    st.title(f"Pick of the day for {data['session']}")
+    if _stale:
+        st.caption(f":material/history: Research date: {data['as_of']}. These picks were written for "
+                   f"{data['session']}, not {_live_day}.")
+else:
+    st.title(f"Market position and news for {_live_day if _stale else data['session']}")
 st.write(data["headline"])
 st.warning(
     "**Not financial advice.** Research and education only, compiled from public news reports. "
@@ -366,8 +414,18 @@ st.warning(
 
 # ---------- Market & news view: overview + F&O market; Pick of the day view: the picks ----------
 if SHOW_MKT:
-    t_ov, t_fo = st.tabs([":material/insights: Market position and news", ":material/candlestick_chart: F&O market"],
-                         key="mkt_tabs", on_change="rerun")
+    t_ov, t_fo, t_sec, t_pair = st.tabs([":material/insights: Market position and news",
+                                         ":material/candlestick_chart: F&O market",
+                                         ":material/leaderboard: Sector movers", ":material/compare_arrows: Pairs"],
+                                        key="mkt_tabs", on_change="rerun")
+    if t_sec.open:
+        with t_sec:
+            sector_movers.render(token, all_news, macro, mkt_open)
+        st.stop()
+    if t_pair.open:
+        with t_pair:
+            pairs.render(token, data["picks"], mkt_open, all_news, ip)
+        st.stop()
     if t_fo.open:
         with t_fo:
             pages_fno.render_fno_market(data, token)
@@ -725,9 +783,12 @@ def render_plan_summary(picks: list[dict], setups: dict[str, intraday.Setup]):
         if s is None or s.error:
             continue
         for pl in s.plans:
+            q = rupees.qty(pick_symbol(p), s.session, pl.entry, abs(pl.entry - pl.stop) if pl.entry else None) \
+                if pl.entry else None
+            pnl = round(pl.r_multiple * abs(pl.entry - pl.stop) * q) if (q and pl.r_multiple is not None) else None
             rows.append({"Pick": pick_symbol(p), "Bias": p["bias"], "Side": pl.side, "Last": s.last,
                          "Entry": pl.entry, "Stop": pl.stop, "Target 1": pl.t1, "Target 2": pl.t2,
-                         "Status": pl.status, "R": pl.r_multiple})
+                         "Status": pl.status, "Qty": q, "P&L ₹": pnl, "R": pl.r_multiple})
     if not rows:
         st.caption("Intraday trade plans need minute candles from Upstox (token) or Yahoo Finance; none loaded.")
         return
@@ -749,12 +810,13 @@ def render_plan_summary(picks: list[dict], setups: dict[str, intraday.Setup]):
         return [f"background-color: {tone}" if tone else ""] * len(row)
 
     st.dataframe(df.style.apply(paint, axis=1).format(
-        {c: "{:,.2f}" for c in ("Last", "Entry", "Stop", "Target 1", "Target 2")} | {"R": "{:+.2f}"},
-        na_rep="-"), hide_index=True, width="stretch")
+        {c: "{:,.2f}" for c in ("Last", "Entry", "Stop", "Target 1", "Target 2")}
+        | {"R": "{:+.2f}", "Qty": "{:,.0f}", "P&L ₹": rupees.fmt},
+        na_rep="-"), hide_index=True, width="stretch", alt="Intraday trade plans with rupee P&L")
     st.caption(f"Opening-range breakout on {ic_minutes}-minute candles: enter on a break of the first "
                f"{intraday.OR_MINUTES} minutes' high (long) or low (short); stop at the other side of the range "
                f"or {intraday.ATR_STOP} x daily ATR, whichever is tighter; half booked at 1R, stop on the "
-               f"rest moved to entry, rest targets 2R; everything is closed at 15:15. R is the result in units of risk. "
+               f"rest moved to entry, rest targets 2R; everything is closed at 15:15. P&L ₹ = R x risk per share x quantity; " + rupees.CAPTION + " "
                f"A screening aid, not a signal to trade.")
 
 
@@ -767,7 +829,9 @@ def render_trade_plan(p: dict, s: intraday.Setup | None):
         if pl.entry is None:
             st.markdown(f":{pl.tone}[**{pl.side}: {pl.status}**]")
         else:
-            r = f" · {pl.r_multiple:+.2f}R" if pl.r_multiple is not None else ""
+            q = rupees.qty(pick_symbol(p), s.session, pl.entry, abs(pl.entry - pl.stop))
+            r = (f" · {rupees.fmt(round(pl.r_multiple * abs(pl.entry - pl.stop) * q))} ({pl.r_multiple:+.2f}R, qty {q})"
+                 if pl.r_multiple is not None and q else "")
             st.markdown(f":{pl.tone}[**{pl.side}: {pl.status}**{r}]  \n"
                         f"Entry ₹{_px(pl.entry)} · Stop ₹{_px(pl.stop)} · T1 ₹{_px(pl.t1)} · T2 ₹{_px(pl.t2)}")
         for n in pl.notes:
@@ -890,6 +954,8 @@ def render_live_ranking(picks: list[dict], tr_rows: list[dict]):
 
 if SHOW_PICKS:
     with sec_picks:
+        best_box = st.container()   # best picks: combines the win-rate plan, pairs and intraday plan (best_picks.py)
+        edge_box = st.container()   # win-rate plan: top picks, mood, scorecard (needs setups + live ranking)
         rank_box = st.container()   # live ranking, filled once the trader setups are scanned
         # ---------- Chart ----------
         st.subheader("How the rate-sensitive watchlist closed")
@@ -931,6 +997,19 @@ if SHOW_PICKS:
         # ---------- Live re-ranking every 15 minutes ----------
         with rank_box:
             render_live_ranking(shown, tr_rows)
+        with edge_box:
+            try:
+                pages_edge.render(data, shown, token, setups, live, live_px, all_news, now_ist,
+                                  bool(_sess_date and _sess_date == now_ist.date()), pick_symbol)
+            except Exception as e:  # never let the new panel take the rest of the page down
+                st.error(f"Win-rate plan could not be built: {e}")
+            st.divider()
+        with best_box:
+            try:
+                best_picks.render(token, setups, now_ist.replace(tzinfo=None))
+            except Exception as e:
+                st.error(f"Best picks could not be built: {e}")
+            st.divider()
         _order = {s: i for i, s in enumerate(st.session_state.get("_live_rank_order", []))}
         shown.sort(key=lambda p: _order.get(pick_symbol(p), 999))
         for i in range(0, len(shown), 2):
@@ -953,6 +1032,12 @@ if SHOW_PICKS:
                         st.caption("No verified close in the sources used.")
                     for w in p["why"]:
                         st.markdown(f"- {w}")
+                    _plan = st.session_state.get("_edge_plan") or {}
+                    _dd = (_plan.get("details") or {}).get(pick_symbol(p)) if _plan.get("date") == now_ist.date() else None
+                    if _dd and _dd.get("prob"):
+                        _row = next((x for x in _plan["df"].to_dict("records") if x["Stock"] == pick_symbol(p)), {})
+                        with st.popover(prob.badge(_dd["prob"], _plan.get("prov", False)), icon=":material/percent:"):
+                            prob.explain(st, pick_symbol(p), _row, _dd, _dd["prob"], _plan.get("prov", False))
                     render_trade_plan(p, setups.get(pick_symbol(p)))
                     pages_traders.render_pick_strategies(pick_symbol(p), token, now_ist.date(), tr_rows)
                     st.markdown(f"**Sector peers:** {p['peers']}")

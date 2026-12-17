@@ -14,6 +14,7 @@ import live_data as ld
 import pages_fno
 import pages_traders
 import live_pnl
+import rupees
 from paper import PaperBook
 
 ORDER_HELP = {
@@ -479,20 +480,25 @@ def _render_pick_backtest(data: dict, token: str):
             continue
         p = dict(base, allow_short=r["group"] != "Upside", short_only=r["group"] == "Downside")
         tr = bt.run({s: frames[s]}, strat, p)
+        tr = _rs(tr, stop)
         tested = {"Upside": "Long only", "Downside": "Short only"}.get(r["group"], "Long and short")
         m = bt.metrics(tr) if not tr.empty else {}
         summary.append({"symbol": s, "name": r["name"], "research bias": r["bias"], "tested": tested,
                         "trades": m.get("Trades", 0), "win rate %": m.get("Win rate %"),
+                        "net P&L ₹": round(tr["P&L ₹"].sum()) if not tr.empty else None,
                         "avg return %": m.get("Avg return %"), "sum of returns %": m.get("Sum of returns %"),
                         "avg option %": round(tr["atm_option_ret_pct"].mean(), 1) if not tr.empty else None,
                         "downside": r["group"] == "Downside"})
         if not tr.empty:
             all_trades.append(tr.assign(bias=r["bias"]))
     sm = pd.DataFrame(summary)
-    st.dataframe(_red_rows(sm, "downside"), hide_index=True, width="stretch",
+    st.dataframe(_red_rows(sm, "downside").format({c: rupees.fmt for c in ["net P&L ₹"] if c in sm}, na_rep="-"), hide_index=True,
+                 width="stretch", alt="Pick-of-the-day backtest by stock with net P&L in rupees",
                  column_config={"downside": st.column_config.CheckboxColumn("Downside")})
+    st.caption(rupees.CAPTION)
     if all_trades:
         trades = pd.concat(all_trades).sort_values("entry_date")
+        st.metric("Net P&L, all picks", rupees.fmt(trades["P&L ₹"].sum()), border=True, width="content")
         st.dataframe(pd.DataFrame({"Stock (per trade)": bt.metrics(trades, "stock_ret_pct"),
                                    "ATM option estimate": bt.metrics(trades, "atm_option_ret_pct")}),
                      width="stretch")
@@ -500,6 +506,14 @@ def _render_pick_backtest(data: dict, token: str):
             st.dataframe(trades, hide_index=True, width="stretch")
     else:
         st.info("No trades with these settings.")
+
+
+def _rs(trades: pd.DataFrame, stop_pct: float) -> pd.DataFrame:
+    """Adds Qty and P&L ₹ (rupees.py sizing; the stop is stop_pct below/above entry)."""
+    if trades is None or trades.empty:
+        return trades
+    t = trades.assign(_stop=trades["entry"] * (1 - stop_pct / 100))
+    return rupees.add(t, stop_col="_stop").drop(columns="_stop")
 
 
 def _render_custom_backtest(data: dict, token: str):
@@ -558,27 +572,30 @@ def _render_custom_backtest(data: dict, token: str):
     if trades.empty:
         st.info("No trades with these settings.")
         return
-    trades = trades.sort_values("entry_date")
+    trades = _rs(trades.sort_values("entry_date"), p["stop_pct"])
     ms, mo = bt.metrics(trades, "stock_ret_pct"), bt.metrics(trades, "atm_option_ret_pct")
     st.subheader("Results")
+    k1, k2, k3 = st.columns(3)
+    k1.metric("Trades", len(trades))
+    k2.metric("Net P&L", rupees.fmt(trades["P&L ₹"].sum()))
+    k3.metric("Avg P&L per trade", rupees.fmt(trades["P&L ₹"].mean()))
     st.dataframe(pd.DataFrame({"Stock (per trade)": ms, "ATM option estimate": mo}), width="stretch")
 
-    eq = trades.assign(cum_stock=trades["stock_ret_pct"].cumsum(),
-                       cum_opt=trades["atm_option_ret_pct"].fillna(0).cumsum() / 10)
-    fig = go.Figure()
-    fig.add_trace(go.Scatter(x=eq["exit_date"], y=eq["cum_stock"], name="Stock, cumulative % (sum)"))
-    fig.add_trace(go.Scatter(x=eq["exit_date"], y=eq["cum_opt"], name="Option estimate, cumulative % ÷ 10"))
-    fig.update_layout(height=380, margin=dict(l=10, r=10, t=30, b=10), legend=dict(orientation="h"))
+    eq = trades.sort_values("exit_date").assign(cum_rs=lambda t: t["P&L ₹"].cumsum())
+    fig = go.Figure(go.Scatter(x=eq["exit_date"], y=eq["cum_rs"], name="Cumulative P&L (₹)"))
+    fig.update_layout(height=380, margin=dict(l=10, r=10, t=30, b=10), yaxis_title="Cumulative P&L (₹)")
     st.plotly_chart(fig, width="stretch")
-    st.caption("Cumulative curves add per-trade returns with equal size per trade. The option line is divided "
-               "by 10 to fit on the same scale.")
+    st.caption(rupees.CAPTION + " The % tables above are the same trades as a share of the entry price.")
 
     st.subheader("Which stocks the rule picks best")
     by = trades.groupby("symbol").agg(trades=("stock_ret_pct", "size"),
                                       win_rate=("stock_ret_pct", lambda r: round((r > 0).mean() * 100, 1)),
+                                      net_pnl=("P&L ₹", "sum"),
                                       avg_stock_ret=("stock_ret_pct", "mean"),
                                       avg_option_ret=("atm_option_ret_pct", "mean")).round(2)
-    st.dataframe(by.sort_values("avg_stock_ret", ascending=False), width="stretch")
+    by = by.rename(columns={"net_pnl": "Net P&L ₹"})
+    st.dataframe(by.sort_values("Net P&L ₹", ascending=False).style.format({"Net P&L ₹": rupees.fmt}, na_rep="-"),
+                 width="stretch", alt="Backtest by stock with net P&L in rupees")
 
     st.subheader("Latest signals (would trigger on the next open)")
     latest = []

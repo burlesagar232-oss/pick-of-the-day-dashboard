@@ -41,8 +41,10 @@ headline. It is a screening aid, not a trading signal.
 - `fno.py`, `pages_fno.py` – F&O contracts, pricing estimates, F&O market and F&O paper trading.
 - `backtest.py`, `pages_extra.py`, `paper.py` – backtests and paper-trading engine.
 - `intraday.py` – minute candles, VWAP, opening range, previous-day levels, trade plan and its live status.
+- `edge.py`, `pages_edge.py`, `nse_data.py` – win-rate plan, pick scorecard (`scorecard.json`, seeded from `pick_history.json`).
 - `news_brief.py` – rule-based news brief (themes, impact on Indian sectors/stocks, takeaway). No AI or API key.
 - `fo_mktlots.csv` – NSE F&O lot sizes (fallback when the Upstox contract file can't be downloaded).
+- `us_pairs.py` - NSE to US-listed ADRs and peers for the Pairs tab (Market & news > Pairs > US-listed pairs).
 
 ## Notes
 - Upstox access tokens expire daily (around 3:30 AM IST). A 401 error means you need a new one.
@@ -84,6 +86,38 @@ set in the sidebar under **Intraday**). A table above the cards lists every plan
 - **Chart:** candles, VWAP, opening range, previous day's high/low/close, stop and targets, entry and exit marks.
 - **Data:** Upstox minute candles with a token, otherwise Yahoo Finance (may be delayed). When the market is
   closed it replays the last session. Rule-based screening aid, not a signal to trade.
+
+## Win-rate plan and pick scorecard (Dashboard → Pick of the day, top of the page)
+Ranks the picks by a 0-100 confidence score and keeps a record of how every pick actually did.
+Code: `edge.py` (rules), `pages_edge.py` (panel), `nse_data.py` (NSE filings, deals, results dates).
+
+- **Scorecard:** every pick is logged (`scorecard.json`) and replayed on its own session after 15:35 with
+  the same stop/target rules, net of 0.1% costs. It compares four rules: every research pick entered at the
+  open, only confirmed picks, top-ranked picks, and top-ranked + confirmed. Sectors and biases with 5+
+  trades and under 40% wins are marked down 8 points; over 60% are marked up 4. It starts with the research
+  picks of 7-16 Dec (`pick_history.json`). Today's plan keeps updating until 10:00 IST, then it is frozen,
+  so the top-ranked record is what the dashboard said in the morning.
+- **Exits:** stop = entry -/+ 1.0 x 14-day ATR, target = entry +/- 1.5 x ATR, anything open closed at 15:15.
+  Quantity = risk per trade / stop distance, scaled by the market mood. Change all of these in *Plan settings*.
+- **Confirmation:** after the first 30 (or 15) minutes: price on the right side of VWAP, the opening gap holds
+  (gap up not filled, or a flat/gap-down open moving away from the open), and volume at least a normal share of
+  the 20-day average. Failing VWAP = not confirmed. "Either side" picks get the side that confirms, else no trade.
+- **Market mood:** India VIX (level and change), GIFT Nifty gap, FII and FII+DII cash, S&P 500 and the Nifty's
+  move today. Neutral or risk-on: up to 3 picks at full size; cautious: 2 at half size, longs -6;
+  risk-off: 1 at quarter size, longs -12.
+- **News:** recency-weighted headline tone, NSE announcements (orders, approvals, buybacks + ; resignations,
+  penalties, pledges, plant shutdowns -), block and bulk deals (net buying +), and a *priced in* check:
+  2+ ATRs already moved in the pick's direction over two sessions, or a 1+ ATR opening gap, costs 10 points.
+- **F&O (needs an Upstox token):** futures OI buildup (long buildup, short covering, short buildup, long
+  unwinding), option-chain PCR, today's put vs call writing, and distance from max pain in expiry week.
+- **Seasonality:** the stock's record in this calendar month over ~10 years, expiry-week swings, results season,
+  and results or board meetings in the next two days (-8: binary event).
+- **Points:** start at 50; trend +/-6, global cues and trader setups (from the live ranking), headlines, filings,
+  deals, confirmation (+15 confirmed, +3 partly, -20 not), mood, F&O, seasonality, track record. Only picks with a
+  side, not failing confirmation and at or above the minimum confidence (55) can be traded; the top 1-3 are.
+- **Limits:** NSE's site has no official API and often refuses automated or cloud requests; the panel then works
+  without filings, deals and results dates. Replays use 5-minute candles for the last month and daily candles
+  before that (a daily candle that touches both stop and target counts as a stop). A screening aid, not advice.
 
 ## Trader strategies (Dashboard → Pick of the day, and Backtest → Trader strategies)
 Six setups modelled on the published methods of well-known traders. **Each one is a published

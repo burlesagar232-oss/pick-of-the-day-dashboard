@@ -1,0 +1,674 @@
+[
+ {
+  "date": "2026-12-07",
+  "symbol": "SBIN",
+  "name": "State Bank of India",
+  "sector": "PSU Banks",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "AXISBANK",
+  "name": "Axis Bank",
+  "sector": "Private Banks",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "BAJFINANCE",
+  "name": "Bajaj Finance",
+  "sector": "NBFC",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "DLF",
+  "name": "DLF",
+  "sector": "Realty",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "MARUTI",
+  "name": "Maruti Suzuki",
+  "sector": "Auto",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "ONGC",
+  "name": "ONGC",
+  "sector": "Oil & Gas (upstream)",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "HCLTECH",
+  "name": "HCL Technologies",
+  "sector": "IT services",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "BEL",
+  "name": "Bharat Electronics",
+  "sector": "Defence",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "GLENMARK",
+  "name": "Glenmark Pharmaceuticals",
+  "sector": "Pharma",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "MCX",
+  "name": "Multi Commodity Exchange",
+  "sector": "Exchanges",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "TATASTEEL",
+  "name": "Tata Steel",
+  "sector": "Metals",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-07",
+  "symbol": "ULTRACEMCO",
+  "name": "UltraTech Cement",
+  "sector": "Cement",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "TITAN",
+  "name": "Titan Company",
+  "sector": "Consumer durables / jewellery",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "DATAPATTNS",
+  "name": "Data Patterns",
+  "sector": "Defence",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "HCLTECH",
+  "name": "HCL Technologies",
+  "sector": "IT services",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "FORTIS",
+  "name": "Fortis Healthcare",
+  "sector": "Hospitals",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "MCX",
+  "name": "Multi Commodity Exchange",
+  "sector": "Exchanges",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "GODREJPROP",
+  "name": "Godrej Properties",
+  "sector": "Realty",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "ADANIPOWER",
+  "name": "Adani Power",
+  "sector": "Power",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "SBIN",
+  "name": "State Bank of India",
+  "sector": "PSU Banks",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "BEL",
+  "name": "Bharat Electronics",
+  "sector": "Defence",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "NTPC",
+  "name": "NTPC",
+  "sector": "Power",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "SUNTV",
+  "name": "Sun TV Network",
+  "sector": "Media",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-09",
+  "symbol": "BAJFINANCE",
+  "name": "Bajaj Finance",
+  "sector": "NBFC",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "ETERNAL",
+  "name": "Eternal",
+  "sector": "Internet / quick commerce",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "NAUKRI",
+  "name": "Info Edge (Naukri)",
+  "sector": "Internet",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "HCLTECH",
+  "name": "HCL Technologies",
+  "sector": "IT services",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "POWERGRID",
+  "name": "Power Grid Corporation",
+  "sector": "Power transmission",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "SBIN",
+  "name": "State Bank of India",
+  "sector": "PSU Banks",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "MCX",
+  "name": "Multi Commodity Exchange",
+  "sector": "Exchanges",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "DIXON",
+  "name": "Dixon Technologies",
+  "sector": "Electronics manufacturing",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "ADANIENT",
+  "name": "Adani Enterprises",
+  "sector": "Conglomerate",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "HINDUNILVR",
+  "name": "Hindustan Unilever",
+  "sector": "FMCG",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "DLF",
+  "name": "DLF",
+  "sector": "Realty",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "TITAN",
+  "name": "Titan Company",
+  "sector": "Consumer durables / jewellery",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-10",
+  "symbol": "DATAPATTNS",
+  "name": "Data Patterns",
+  "sector": "Defence",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "BEL",
+  "name": "Bharat Electronics",
+  "sector": "Defence",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "MARUTI",
+  "name": "Maruti Suzuki",
+  "sector": "Autos",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "M&M",
+  "name": "Mahindra and Mahindra",
+  "sector": "Autos",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "SWIGGY",
+  "name": "Swiggy",
+  "sector": "Internet / quick commerce",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "RELIANCE",
+  "name": "Reliance Industries",
+  "sector": "Oil, retail, telecom",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "HCLTECH",
+  "name": "HCL Technologies",
+  "sector": "IT services",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "JSWSTEEL",
+  "name": "JSW Steel",
+  "sector": "Metals",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "DIXON",
+  "name": "Dixon Technologies",
+  "sector": "Electronics manufacturing",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "SAIL",
+  "name": "Steel Authority of India",
+  "sector": "Metals (PSU)",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "AUBANK",
+  "name": "AU Small Finance Bank",
+  "sector": "Banks",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "GLAND",
+  "name": "Gland Pharma",
+  "sector": "Pharma",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-11",
+  "symbol": "TITAN",
+  "name": "Titan Company",
+  "sector": "Consumer durables / jewellery",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "SWIGGY",
+  "name": "Swiggy",
+  "sector": "Internet / quick commerce",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "INDIGO",
+  "name": "InterGlobe Aviation (IndiGo)",
+  "sector": "Airlines",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "TMPV",
+  "name": "Tata Motors Passenger Vehicles",
+  "sector": "Autos",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "AXISBANK",
+  "name": "Axis Bank",
+  "sector": "Private banks",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "BAJAJ-AUTO",
+  "name": "Bajaj Auto",
+  "sector": "Autos (2-wheelers)",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "PIIND",
+  "name": "PI Industries",
+  "sector": "Agrochemicals",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "ONGC",
+  "name": "ONGC",
+  "sector": "Oil and gas (upstream)",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "DRREDDY",
+  "name": "Dr Reddy's Laboratories",
+  "sector": "Pharma",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "ADANIENT",
+  "name": "Adani Enterprises",
+  "sector": "Conglomerate",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "INFY",
+  "name": "Infosys",
+  "sector": "IT services",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "BALRAMCHIN",
+  "name": "Balrampur Chini Mills",
+  "sector": "Sugar",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-14",
+  "symbol": "PATANJALI",
+  "name": "Patanjali Foods",
+  "sector": "FMCG / edible oil",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "TITAN",
+  "name": "Titan Company",
+  "sector": "Jewellery",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "SUNPHARMA",
+  "name": "Sun Pharmaceutical",
+  "sector": "Pharma",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "M&M",
+  "name": "Mahindra and Mahindra",
+  "sector": "Autos",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "HDFCLIFE",
+  "name": "HDFC Life Insurance",
+  "sector": "Insurance",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "AVANTIFEED",
+  "name": "Avanti Feeds",
+  "sector": "Seafood exports",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "HEROMOTOCO",
+  "name": "Hero MotoCorp",
+  "sector": "Two-wheelers",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "PNB",
+  "name": "Punjab National Bank",
+  "sector": "PSU banks",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "PETRONET",
+  "name": "Petronet LNG",
+  "sector": "Gas",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "OLAELEC",
+  "name": "Ola Electric",
+  "sector": "Electric two-wheelers",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "SWIGGY",
+  "name": "Swiggy",
+  "sector": "Internet / quick commerce",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "PATANJALI",
+  "name": "Patanjali Foods",
+  "sector": "FMCG / edible oil",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-15",
+  "symbol": "ULTRACEMCO",
+  "name": "UltraTech Cement",
+  "sector": "Cement",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "SUNPHARMA",
+  "name": "Sun Pharmaceutical",
+  "sector": "Pharma",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "LT",
+  "name": "Larsen and Toubro",
+  "sector": "Capital goods",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "SBILIFE",
+  "name": "SBI Life Insurance",
+  "sector": "Insurance",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "EICHERMOT",
+  "name": "Eicher Motors",
+  "sector": "Two-wheelers (premium)",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "APOLLOHOSP",
+  "name": "Apollo Hospitals",
+  "sector": "Healthcare",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "INFY",
+  "name": "Infosys",
+  "sector": "IT services",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "KOTAKBANK",
+  "name": "Kotak Mahindra Bank",
+  "sector": "Private banks",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "ADANIPORTS",
+  "name": "Adani Ports",
+  "sector": "Ports / logistics",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "BSE",
+  "name": "BSE Ltd",
+  "sector": "Exchanges",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "MARUTI",
+  "name": "Maruti Suzuki",
+  "sector": "Autos",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "POWERGRID",
+  "name": "Power Grid Corporation",
+  "sector": "Power transmission",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-16",
+  "symbol": "PATANJALI",
+  "name": "Patanjali Foods",
+  "sector": "FMCG / edible oil",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "SUNPHARMA",
+  "name": "Sun Pharmaceutical",
+  "sector": "Pharma",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "NESTLEIND",
+  "name": "Nestle India",
+  "sector": "FMCG",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "MAXHEALTH",
+  "name": "Max Healthcare",
+  "sector": "Healthcare",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "TATASTEEL",
+  "name": "Tata Steel",
+  "sector": "Metals",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "ONGC",
+  "name": "ONGC",
+  "sector": "Oil and gas (upstream)",
+  "bias": "Upside bias"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "HCLTECH",
+  "name": "HCL Technologies",
+  "sector": "IT services",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "SBIN",
+  "name": "State Bank of India",
+  "sector": "PSU banks",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "BAJAJ-AUTO",
+  "name": "Bajaj Auto",
+  "sector": "Two-wheelers",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "INDIGO",
+  "name": "InterGlobe Aviation (IndiGo)",
+  "sector": "Airlines",
+  "bias": "Downside bias"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "INFY",
+  "name": "Infosys",
+  "sector": "IT services",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "PATANJALI",
+  "name": "Patanjali Foods",
+  "sector": "FMCG / edible oil",
+  "bias": "Either side"
+ },
+ {
+  "date": "2026-12-17",
+  "symbol": "MARUTI",
+  "name": "Maruti Suzuki",
+  "sector": "Autos",
+  "bias": "Either side"
+ }
+]

@@ -14,6 +14,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import backtest as bt
+import rupees
 import trader_strategies as ts
 from paper import PaperBook
 
@@ -108,15 +109,19 @@ def render_trader_backtest(data: dict, token: str, universe: list[str]):
         for k in keys:
             t = ts.run(frames, k)
             t = t[t["entry_date"] >= cutoff] if not t.empty else t
-            m = bt.metrics(t) if not t.empty else {"Trades": 0}
+            t = rupees.add(t, stop_col="initial_stop")
+            m = {"Trades": 0}
             if not t.empty:
+                m = {"Net P&L ₹": round(t["P&L ₹"].sum()), "Avg P&L ₹": round(t["P&L ₹"].mean()), **bt.metrics(t)}
                 m["Avg R"] = round(t["r_multiple"].mean(), 2)
                 m["Total R"] = round(t["r_multiple"].sum(), 1)
                 all_t.append(t)
             rows.append({"Strategy": ts.STRATEGIES[k].label, "Timeframe": ts.STRATEGIES[k].timeframe, **m})
         st.subheader("Comparison (default settings)")
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-        st.caption("Avg R and Total R are results in units of the risk taken on each trade (entry to stop). "
+        st.dataframe(pd.DataFrame(rows).style.format({"Net P&L ₹": rupees.fmt, "Avg P&L ₹": rupees.fmt}, na_rep="-"),
+                     hide_index=True, width="stretch", alt="Strategy comparison with net P&L in rupees")
+        st.caption(rupees.CAPTION + " Avg R and Total R are the same results in units of the risk taken on each "
+                   "trade (entry to stop). "
                    "The intraday strategies are tested on daily candles here, which only approximates them: "
                    "Crabel and 80-20 trades exit at the day's close, and the 80-20 stop (the day's low or high) "
                    "is not re-checked on the entry day.")
@@ -124,8 +129,8 @@ def render_trader_backtest(data: dict, token: str, universe: list[str]):
             t = pd.concat(all_t).sort_values("exit_date")
             fig = go.Figure()
             for name, g in t.groupby("strategy"):
-                fig.add_trace(go.Scatter(x=g["exit_date"], y=g["r_multiple"].cumsum(), name=name))
-            fig.update_layout(height=400, margin=dict(l=10, r=10, t=30, b=10), yaxis_title="Cumulative R",
+                fig.add_trace(go.Scatter(x=g["exit_date"], y=g["P&L ₹"].cumsum(), name=name))
+            fig.update_layout(height=400, margin=dict(l=10, r=10, t=30, b=10), yaxis_title="Cumulative P&L (₹)",
                               legend=dict(orientation="h"))
             st.plotly_chart(fig, width="stretch")
         return
@@ -149,6 +154,7 @@ def render_trader_backtest(data: dict, token: str, universe: list[str]):
     cutoff = date.today() - timedelta(days=365 * years)
     if not trades.empty:
         trades = trades[trades["entry_date"] >= cutoff].sort_values("entry_date")
+        trades = rupees.add(trades, stop_col="initial_stop")
     if trades.empty:
         st.info("No trades with these settings.")
     else:
@@ -157,20 +163,26 @@ def render_trader_backtest(data: dict, token: str, universe: list[str]):
         k1, k2, k3, k4 = st.columns(4)
         k1.metric("Trades", len(trades))
         k2.metric("Win rate", f"{(trades['r_multiple'] > 0).mean() * 100:.1f}%")
-        k3.metric("Avg R per trade", f"{trades['r_multiple'].mean():+.2f}")
-        k4.metric("Total R", f"{trades['r_multiple'].sum():+.1f}")
+        k3.metric("Avg P&L per trade", rupees.fmt(trades["P&L ₹"].mean()),
+                  help=f"{trades['r_multiple'].mean():+.2f}R per trade")
+        k4.metric("Net P&L", rupees.fmt(trades["P&L ₹"].sum()), help=f"{trades['r_multiple'].sum():+.1f}R in total")
+        st.caption(rupees.CAPTION)
         st.dataframe(pd.DataFrame({"Stock (per trade)": ms, "ATM option estimate": mo}), width="stretch")
         fig = go.Figure(go.Scatter(x=trades.sort_values("exit_date")["exit_date"],
-                                   y=trades.sort_values("exit_date")["r_multiple"].cumsum(), name="Cumulative R"))
-        fig.update_layout(height=340, margin=dict(l=10, r=10, t=30, b=10), yaxis_title="Cumulative R")
+                                   y=trades.sort_values("exit_date")["P&L ₹"].cumsum(), name="Cumulative P&L (₹)"))
+        fig.update_layout(height=340, margin=dict(l=10, r=10, t=30, b=10), yaxis_title="Cumulative P&L (₹)")
         st.plotly_chart(fig, width="stretch")
         st.caption("Exits: " + ", ".join(f"{k} {v}" for k, v in trades["exit_reason"].value_counts().items()) +
                    ". When a daily candle touches both the stop and the entry or target, the stop is counted.")
         by = trades.groupby("symbol").agg(trades=("r_multiple", "size"),
                                           win_rate=("r_multiple", lambda r: round((r > 0).mean() * 100, 1)),
+                                          net_pnl_rs=("P&L ₹", "sum"), avg_pnl_rs=("P&L ₹", "mean"),
                                           avg_R=("r_multiple", "mean"), total_R=("r_multiple", "sum"),
                                           avg_stock_ret=("stock_ret_pct", "mean")).round(2)
-        st.dataframe(by.sort_values("total_R", ascending=False), width="stretch")
+        by = by.rename(columns={"net_pnl_rs": "Net P&L ₹", "avg_pnl_rs": "Avg P&L ₹"})
+        st.dataframe(by.sort_values("Net P&L ₹", ascending=False).style.format(
+            {"Net P&L ₹": rupees.fmt, "Avg P&L ₹": rupees.fmt}, na_rep="-"), width="stretch",
+            alt="Backtest results by stock with rupee P&L")
         with st.expander(f"All trades ({len(trades)})"):
             st.dataframe(trades, hide_index=True, width="stretch")
             st.download_button("Download trades CSV", trades.to_csv(index=False), f"{key}_trades.csv")
@@ -299,8 +311,9 @@ def _stock_strategy_stats(sym: str, token: str, today: date) -> pd.DataFrame:
             out.append({"key": k, "Trades": 0})
             continue
         r = t["r_multiple"]
+        t = rupees.add(t, stop_col="initial_stop")
         out.append({"key": k, "Trades": len(t), "Win rate %": round((t["stock_ret_pct"] > 0).mean() * 100, 1),
-                    "Avg R": round(r.mean(), 2), "Total R": round(r.sum(), 1),
+                    "Net P&L ₹": round(t["P&L ₹"].sum()), "Avg R": round(r.mean(), 2), "Total R": round(r.sum(), 1),
                     "Return %": round(t["stock_ret_pct"].sum(), 1)})
     return pd.DataFrame(out)
 
@@ -318,7 +331,7 @@ def render_pick_strategies(sym: str, token: str, today: date, setup_rows: list[d
             rows.append({"Strategy": strat.label, "Today": r.get("Status", "n/a"), "Side": r.get("Side"),
                          "Trigger": r.get("Trigger"), "Stop": r.get("Stop"), "Target": r.get("Target"),
                          f"Trades ({BT_YEARS}y)": m.get("Trades", 0), "Win rate %": m.get("Win rate %"),
-                         "Avg R": m.get("Avg R"), "Total R": m.get("Total R")})
+                         "Net P&L ₹": m.get("Net P&L ₹"), "Avg R": m.get("Avg R"), "Total R": m.get("Total R")})
         df = pd.DataFrame(rows)
         live = df[~df["Today"].isin(["No setup", "n/a"])]
         if not live.empty:
@@ -327,14 +340,18 @@ def render_pick_strategies(sym: str, token: str, today: date, setup_rows: list[d
                 for r in live.itertuples()), icon=":material/bolt:")
         else:
             st.caption("No trader-strategy setup on this stock for the next session.")
-        tested = df[df[f"Trades ({BT_YEARS}y)"] > 0].sort_values("Total R", ascending=False)
+        sort_col = "Net P&L ₹" if df["Net P&L ₹"].notna().any() else "Total R"
+        tested = df[df[f"Trades ({BT_YEARS}y)"] > 0].sort_values(sort_col, ascending=False)
         if not tested.empty:
             b = tested.iloc[0]
             st.markdown(f"Best on {sym} over {BT_YEARS} years: **{b['Strategy']}** "
-                        f"({int(b[f'Trades ({BT_YEARS}y)'])} trades, {b['Win rate %']:.0f}% wins, {b['Total R']:+.1f}R).")
+                        f"({int(b[f'Trades ({BT_YEARS}y)'])} trades, {b['Win rate %']:.0f}% wins, net "
+                        f"{rupees.fmt(b['Net P&L ₹'])}, {b['Total R']:+.1f}R).")
         st.dataframe(df.style.format({c: "{:,.2f}" for c in ("Trigger", "Stop", "Target", "Avg R")}
-                                     | {"Win rate %": "{:.1f}", "Total R": "{:+.1f}"}, na_rep="-"),
-                     hide_index=True, width="stretch")
+                                     | {"Win rate %": "{:.1f}", "Total R": "{:+.1f}", "Net P&L ₹": rupees.fmt},
+                                     na_rep="-"),
+                     hide_index=True, width="stretch", alt=f"Six trader strategies on {sym} with rupee P&L")
+        st.caption(rupees.CAPTION)
         d = setup_rows and next((r for r in setup_rows if r.get("Pick") == sym and r.get("Detail")
                                  and r.get("Status") != "No setup"), None)
         if d:
