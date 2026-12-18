@@ -25,6 +25,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import live_data as ld
+import picks_sync
 import fno
 import intraday
 import news_brief
@@ -46,10 +47,22 @@ DATA_FILE = Path(__file__).with_name("picks.json")
 st.set_page_config(page_title="Spotlight Picks", page_icon="📈", layout="wide")
 
 
+@st.cache_data(ttl=300, show_spinner=False)
+def sync_picks(path: str) -> str:
+    """Every 5 minutes: fetch the newest picks.json from GitHub if it is newer (picks_sync.py)."""
+    return picks_sync.refresh(path)
+
+
 @st.cache_data
-def load_data(path: str) -> dict:
+def _read_picks(path: str, mtime: float) -> dict:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_data(path: str) -> dict:
+    # Keyed on the file's modified time, so a new picks.json shows without a restart.
+    st.session_state["picks_sync_status"] = sync_picks(path)
+    return _read_picks(path, os.path.getmtime(path))
 
 
 @st.cache_data(ttl=55, show_spinner=False)
@@ -225,6 +238,7 @@ ic_minutes = st.sidebar.selectbox("Candle size", [5, 15], index=0, format_func=l
 ic_open = st.sidebar.toggle("Open intraday charts", value=False,
                             help="Expand the chart on every pick card. You can still open each one by hand.")
 st.sidebar.caption(f"Data file: {DATA_FILE.name}\nResearch snapshot as of {data['as_of']}")
+st.sidebar.caption(st.session_state.get("picks_sync_status", ""))
 
 # ---------- Auto refresh ----------
 # Reruns the page on a timer so prices, global markets and headlines are re-fetched from their
