@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-18T15:52:08+05:30",
- "slot": "2026-12-18 15:45",
+ "as_of": "2026-12-18T16:11:54+05:30",
+ "slot": "2026-12-18 16:00",
  "sources": {
   "headlines": 98,
   "global_tickers": 14,
@@ -96,7 +96,7 @@
    "Drivers": "global cues +, price move +, news +",
    "Bias flipped": false,
    "Top headline": "Accumulate Infosys; target of Rs 1531: KR Choksey",
-   "Global drivers": "Nasdaq +4.1%, Euro Stoxx 50 +0.5%"
+   "Global drivers": "Nasdaq +4.1%, Euro Stoxx 50 +0.4%"
   },
   {
    "Rank": 6,
@@ -321,16 +321,16 @@
    "Sector": "Metals",
    "Research bias": "-",
    "Live bias": "Upside",
-   "Score": 1.88,
+   "Score": 1.83,
    "News": 0.3,
    "Headlines": 1,
-   "Global": 0.33,
+   "Global": 0.28,
    "Price %": 1.25,
    "Setups": 0.0,
-   "Drivers": "price move +, global cues +, news +",
+   "Drivers": "price move +, news +",
    "Bias flipped": false,
    "Top headline": "Taking Stock: Market fails to hold on to day#39;s gains, ends marginally higher",
-   "Global drivers": "FTSE 100 +0.4%, Shanghai +0.1%"
+   "Global drivers": "FTSE 100 +0.3%, Shanghai +0.1%"
   },
   {
    "Rank": 19,
@@ -658,24 +658,6 @@
   },
   {
    "Rank": 37,
-   "Stock": "TATASTEEL",
-   "Pick": "\u2605",
-   "Sector": "Metals",
-   "Research bias": "Upside bias",
-   "Live bias": "Neutral",
-   "Score": 0.4,
-   "News": 0.0,
-   "Headlines": 0,
-   "Global": -1.17,
-   "Price %": 0.57,
-   "Setups": 0.0,
-   "Drivers": "global cues -, research +, price move +",
-   "Bias flipped": false,
-   "Top headline": "",
-   "Global drivers": "US VIX +2.3%, FTSE 100 +0.4%, Shanghai +0.1%"
-  },
-  {
-   "Rank": 38,
    "Stock": "BRITANNIA",
    "Pick": "peer",
    "Sector": "FMCG",
@@ -691,6 +673,24 @@
    "Bias flipped": false,
    "Top headline": "",
    "Global drivers": ""
+  },
+  {
+   "Rank": 38,
+   "Stock": "TATASTEEL",
+   "Pick": "\u2605",
+   "Sector": "Metals",
+   "Research bias": "Upside bias",
+   "Live bias": "Neutral",
+   "Score": 0.31,
+   "News": 0.0,
+   "Headlines": 0,
+   "Global": -1.26,
+   "Price %": 0.57,
+   "Setups": 0.0,
+   "Drivers": "global cues -, research +, price move +",
+   "Bias flipped": false,
+   "Top headline": "",
+   "Global drivers": "US VIX +2.3%, FTSE 100 +0.3%, Shanghai +0.1%"
   },
   {
    "Rank": 39,
