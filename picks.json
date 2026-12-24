@@ -1,23 +1,23 @@
 {
- "as_of": "2026-12-23 07:55 IST",
- "session": "Wednesday 23 Dec 2026",
- "headline": "Cautious start likely: GIFT Nifty points to a soft open after the Nasdaq fell 1.1% and the S and P 500 0.4% overnight, and oil jumped about 3%. Kospi is up about 2%, Nikkei slightly lower. Nifty fell 0.38% to 25,465 Tuesday (third straight fall; intraday low 25,248) on high crude, a strong dollar, US yields above 5% and FII selling (Rs 2,534 cr; DIIs bought Rs 3,331 cr). Paints, NBFCs and media lagged; Titan, JSW Steel and pharma held up. US PCE inflation is due today.",
+ "as_of": "2026-12-24 07:55 IST",
+ "session": "Thursday 24 Dec 2026",
+ "headline": "Pre-holiday session (NSE shut Friday for Christmas). Wall Street rallied overnight: the Dow topped 50,000 (+0.65%), S and P 500 +0.8%, Nasdaq +1.2%, as oil fell and tech rebounded, shrugging off a hot core PCE (3.4%, a three-year high). GIFT Nifty was about 25,487 Wednesday evening, slightly below Wednesday's close. Nifty rose 0.24% to 25,526, snapping a three-day fall, led by realty, autos and PSU banks; IT fell 1.3%. Brent dropped about 3.5% to $90.6 after Trump ruled out immediate military action against Iran.",
  "macro": [
   {
    "key": "nifty",
    "label": "Nifty 50",
-   "value": 25465.2,
-   "chg_pct": -0.38,
+   "value": 25526.0,
+   "chg_pct": 0.24,
    "unit": "pts",
-   "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
+   "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
   },
   {
    "key": "sensex",
    "label": "Sensex",
-   "value": 82831.56,
-   "chg_pct": -0.54,
+   "value": 82965.33,
+   "chg_pct": 0.16,
    "unit": "pts",
-   "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
+   "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/"
   },
   {
    "key": "banknifty",
@@ -29,11 +29,11 @@
   },
   {
    "key": "psubank",
-   "label": "Nifty PSU Bank (see live tile)",
-   "value": null,
-   "chg_pct": null,
+   "label": "Nifty PSU Bank (Wed)",
+   "value": 9247.9,
+   "chg_pct": 0.92,
    "unit": "pts",
-   "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
+   "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
   },
   {
    "key": "vix",
@@ -45,16 +45,16 @@
   },
   {
    "key": "fii",
-   "label": "FII net cash 22 Dec (provisional, ₹ cr)",
-   "value": -2534.31,
+   "label": "FII net cash 23 Dec (provisional, ₹ cr)",
+   "value": 14.33,
    "chg_pct": null,
    "unit": "₹ cr",
    "source": "https://tapetide.com/insight/reports/fii-dii-flows/2026-12"
   },
   {
    "key": "dii",
-   "label": "DII net cash 22 Dec (provisional, ₹ cr)",
-   "value": 3331.44,
+   "label": "DII net cash 23 Dec (provisional, ₹ cr)",
+   "value": 160.5,
    "chg_pct": null,
    "unit": "₹ cr",
    "source": "https://tapetide.com/insight/reports/fii-dii-flows/2026-12"
@@ -85,19 +85,19 @@
   },
   {
    "key": "usdinr",
-   "label": "USD/INR (see live tile)",
-   "value": null,
+   "label": "USD/INR (Wed close)",
+   "value": 92.845,
    "chg_pct": null,
    "unit": "₹",
-   "source": "https://hdfcsky.com/news/market-close-report-today-december-14-2026-sensex-nifty-end-flat-after-volatile-session-as-inflation-data-looms"
+   "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/"
   },
   {
    "key": "brent",
-   "label": "Brent crude (up about 3% overnight; see live tile)",
-   "value": null,
-   "chg_pct": null,
+   "label": "Brent crude ($/bbl, Feb futures)",
+   "value": 90.64,
+   "chg_pct": -3.47,
    "unit": "$",
-   "source": "https://thereader.ai/news/market/live-gift-nifty-signals-cautious-start-as-oil-rallies-3-kospi-jumps-2-6b2b255807b7024231ea2dcb"
+   "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/"
   },
   {
    "key": "dxy",
@@ -117,15 +117,15 @@
   },
   {
    "key": "nifty_s1",
-   "label": "Nifty support 1 (Tuesday's intraday low)",
-   "value": 25250,
+   "label": "Nifty support 1 (near Wednesday's open)",
+   "value": 25400,
    "chg_pct": null,
    "unit": "pts",
-   "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
+   "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
   },
   {
    "key": "nifty_r1",
-   "label": "Nifty resistance 1 (Tuesday's high)",
+   "label": "Nifty resistance 1",
    "value": 25610,
    "chg_pct": null,
    "unit": "pts",
@@ -141,19 +141,19 @@
   },
   {
    "key": "giftnifty",
-   "label": "GIFT Nifty (cautious start; see live tile)",
-   "value": null,
+   "label": "GIFT Nifty (Wednesday evening, about)",
+   "value": 25487,
    "chg_pct": null,
    "unit": "pts",
-   "source": "https://thereader.ai/news/market/live-gift-nifty-signals-cautious-start-as-oil-rallies-3-kospi-jumps-2-6b2b255807b7024231ea2dcb"
+   "source": "https://hdfcsky.com/news/gift-nifty-points-to-mildly-lower-start-for-sensex-and-nifty-on-thursday"
   },
   {
    "key": "uscpi",
-   "label": "US CPI Nov (YoY; core 2.9%)",
-   "value": 3.7,
+   "label": "US core PCE Nov (YoY; three-year high)",
+   "value": 3.4,
    "chg_pct": null,
    "unit": "%",
-   "source": "https://www.stocktitan.net/articles/stock-market-today-live-december-10-2026"
+   "source": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-dow-tops-50-000-nasdaq-surges-as-falling-oil-prices-fuel-a-holiday-market-rebound/"
   },
   {
    "key": "us10y",
@@ -166,7 +166,7 @@
   {
    "key": "nifty_s2",
    "label": "Nifty support 2",
-   "value": 25100,
+   "value": 25250,
    "chg_pct": null,
    "unit": "",
    "source": "https://univest.in/blogs/stock-market-prediction-for-tomorrow-live"
@@ -174,169 +174,110 @@
  ],
  "picks": [
   {
-   "name": "Titan Company",
-   "symbol": "TITAN",
-   "sector": "Jewellery",
+   "name": "Eternal",
+   "symbol": "ETERNAL",
+   "sector": "Internet / quick commerce",
    "bias": "Upside bias",
-   "close": 4800.0,
-   "chg_pct": 1.22,
+   "close": 410.5,
+   "chg_pct": 3.15,
    "why": [
-    "Top Nifty gainer for a second day (+1.2% Tuesday); Kalyan Jewellers also rose 2.4%.",
-    "Wedding season plus better US access for jewellery under the trade deal."
+    "Rose 3.2% Wednesday, among the top Nifty gainers.",
+    "The US tech rally overnight supports growth names; no company trigger found."
    ],
-   "peers": "Kalyan Jewellers, Senco Gold",
+   "peers": "Swiggy, Info Edge",
    "peer_symbols": [
-    "KALYANKJIL",
-    "SENCO"
+    "SWIGGY",
+    "NAUKRI"
    ],
    "nse_symbols": [
-    "TITAN"
+    "ETERNAL"
    ],
    "keywords": [
-    "Titan",
-    "TITAN"
+    "Eternal",
+    "Zomato",
+    "Blinkit",
+    "ETERNAL"
    ],
    "value_alt": {
-    "alts": "Kalyan Jewellers",
-    "reason": "Cheaper jewellery play; not re-verified.",
-    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
+    "alts": "Info Edge",
+    "reason": "Holds a stake in Eternal.",
+    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
    }
   },
   {
-   "name": "JSW Steel",
-   "symbol": "JSWSTEEL",
-   "sector": "Metals",
+   "name": "Cipla",
+   "symbol": "CIPLA",
+   "sector": "Pharma",
    "bias": "Upside bias",
-   "close": 1315.2,
-   "chg_pct": 1.13,
+   "close": 1564.5,
+   "chg_pct": 3.38,
    "why": [
-    "Rose 1.1% Tuesday against a weak market.",
-    "Relative strength in metals; a stronger dollar is the risk."
+    "Top Nifty gainer Wednesday (+3.4%), recovering Monday's fall; Dr Reddy's also rose 1.8%.",
+    "Pharma remains the market's steadiest group this month."
    ],
-   "peers": "Tata Steel, Hindalco, SAIL",
+   "peers": "Sun Pharma, Dr Reddy's, Lupin",
    "peer_symbols": [
-    "TATASTEEL",
-    "HINDALCO",
-    "SAIL"
+    "SUNPHARMA",
+    "DRREDDY",
+    "LUPIN"
    ],
    "nse_symbols": [
-    "JSWSTEEL"
+    "CIPLA"
    ],
    "keywords": [
-    "JSW Steel",
-    "JSWSTEEL"
+    "Cipla",
+    "CIPLA"
    ],
    "value_alt": {
-    "alts": "Tata Steel",
-    "reason": "Cheaper large-cap steel; not re-verified.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-22-2026-titan-company-and-jsw-steel-gain-while-asian-paints-drops-over-2"
+    "alts": "Lupin",
+    "reason": "Similar exposure; not re-verified.",
+    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
    }
   },
   {
-   "name": "Laurus Labs",
-   "symbol": "LAURUSLABS",
-   "sector": "Pharma (CDMO)",
-   "bias": "Upside bias",
-   "close": null,
-   "chg_pct": 6.3,
-   "why": [
-    "Top midcap gainer Tuesday (+6.3%); pharma was among the few sectors up (+0.75%).",
-    "No company trigger confirmed; check exchange filings. Defensive momentum."
-   ],
-   "peers": "Divi's Labs, Syngene, Sun Pharma",
-   "peer_symbols": [
-    "DIVISLAB",
-    "SYNGENE",
-    "SUNPHARMA"
-   ],
-   "nse_symbols": [
-    "LAURUSLABS"
-   ],
-   "keywords": [
-    "Laurus",
-    "LAURUSLABS"
-   ],
-   "value_alt": {
-    "alts": "Sun Pharma",
-    "reason": "Large-cap pharma leader.",
-    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
-   }
-  },
-  {
-   "name": "ONGC",
-   "symbol": "ONGC",
-   "sector": "Oil and gas (upstream)",
+   "name": "InterGlobe Aviation (IndiGo)",
+   "symbol": "INDIGO",
+   "sector": "Airlines",
    "bias": "Upside bias",
    "close": null,
    "chg_pct": null,
    "why": [
-    "Oil rose about 3% overnight, keeping crude elevated amid Middle East tension.",
-    "Higher crude lifts upstream realisations."
+    "Brent fell about 3.5% Wednesday to $90.6 after Trump ruled out immediate military action against Iran.",
+    "Cheaper fuel helps airlines; holiday travel demand is strong."
    ],
-   "peers": "Oil India, Reliance",
+   "peers": "SpiceJet (suspended)",
    "peer_symbols": [
-    "OIL",
-    "RELIANCE"
+    "SPICEJET"
    ],
    "nse_symbols": [
-    "ONGC"
+    "INDIGO"
    ],
    "keywords": [
-    "ONGC",
-    "Oil and Natural Gas"
+    "IndiGo",
+    "InterGlobe",
+    "INDIGO"
    ],
    "value_alt": {
-    "alts": "Oil India",
-    "reason": "Smaller upstream peer.",
-    "source": "https://thereader.ai/news/market/live-gift-nifty-signals-cautious-start-as-oil-rallies-3-kospi-jumps-2-6b2b255807b7024231ea2dcb"
-   }
-  },
-  {
-   "name": "Power Grid Corporation",
-   "symbol": "POWERGRID",
-   "sector": "Power transmission",
-   "bias": "Upside bias",
-   "close": 268.45,
-   "chg_pct": 0.66,
-   "why": [
-    "Rose 0.7% Tuesday, among the few Nifty gainers; recent Pune substation acquisition adds projects.",
-    "Defensive, regulated returns while rates are high."
-   ],
-   "peers": "NTPC, NHPC (+1.9%), Tata Power",
-   "peer_symbols": [
-    "NTPC",
-    "NHPC",
-    "TATAPOWER"
-   ],
-   "nse_symbols": [
-    "POWERGRID"
-   ],
-   "keywords": [
-    "Power Grid",
-    "POWERGRID"
-   ],
-   "value_alt": {
-    "alts": "NHPC",
-    "reason": "Also rose Tuesday; not re-verified.",
-    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
+    "alts": "None",
+    "reason": "Only listed large airline.",
+    "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/"
    }
   },
   {
    "name": "Asian Paints",
    "symbol": "ASIANPAINT",
    "sector": "Paints",
-   "bias": "Downside bias",
-   "close": 2485.0,
-   "chg_pct": -2.55,
+   "bias": "Upside bias",
+   "close": null,
+   "chg_pct": null,
    "why": [
-    "Top Nifty loser Tuesday (-2.6%) as high crude raises raw-material costs.",
-    "Oil rose another 3% overnight, adding pressure."
+    "Fell 2.6% Tuesday on high crude; oil has now dropped about 3.5%, easing input costs.",
+    "A relief bounce is possible; it is a reversal of Wednesday's downside call."
    ],
-   "peers": "Berger Paints, Kansai Nerolac, Indigo Paints",
+   "peers": "Berger Paints, Kansai Nerolac",
    "peer_symbols": [
     "BERGEPAINT",
-    "KANSAINER",
-    "INDIGOPNTS"
+    "KANSAINER"
    ],
    "nse_symbols": [
     "ASIANPAINT"
@@ -346,27 +287,173 @@
     "ASIANPAINT"
    ],
    "value_alt": {
-    "alts": "None",
-    "reason": "Avoid paints while crude is rising.",
-    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
+    "alts": "Berger Paints",
+    "reason": "Same theme; not re-verified.",
+    "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/"
+   }
+  },
+  {
+   "name": "Tata Consumer Products",
+   "symbol": "TATACONSUM",
+   "sector": "FMCG",
+   "bias": "Upside bias",
+   "close": 1159.7,
+   "chg_pct": 2.26,
+   "why": [
+    "Rose 2.3% Wednesday, recovering Tuesday's fall; FMCG helped lift the market.",
+    "Defensive into a holiday weekend."
+   ],
+   "peers": "HUL, Nestle India, ITC",
+   "peer_symbols": [
+    "HINDUNILVR",
+    "NESTLEIND",
+    "ITC"
+   ],
+   "nse_symbols": [
+    "TATACONSUM"
+   ],
+   "keywords": [
+    "Tata Consumer",
+    "TATACONSUM"
+   ],
+   "value_alt": {
+    "alts": "ITC",
+    "reason": "Lower valuation, high dividend.",
+    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
+   }
+  },
+  {
+   "name": "Tech Mahindra",
+   "symbol": "TECHM",
+   "sector": "IT services",
+   "bias": "Downside bias",
+   "close": 924.1,
+   "chg_pct": -2.8,
+   "why": [
+    "Top Nifty loser Wednesday (-2.8%) as IT fell 1.3% after a three-day bounce.",
+    "Hot US core PCE (3.4%) keeps yields high, a headwind for IT spending."
+   ],
+   "peers": "Infosys, TCS, HCLTech",
+   "peer_symbols": [
+    "INFY",
+    "TCS",
+    "HCLTECH"
+   ],
+   "nse_symbols": [
+    "TECHM"
+   ],
+   "keywords": [
+    "Tech Mahindra",
+    "TECHM"
+   ],
+   "value_alt": {
+    "alts": "None for now",
+    "reason": "Wait for IT to stabilise.",
+    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
+   }
+  },
+  {
+   "name": "ONGC",
+   "symbol": "ONGC",
+   "sector": "Oil and gas (upstream)",
+   "bias": "Downside bias",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "Brent fell about 3.5% Wednesday as Iran supply fears eased.",
+    "Lower crude cuts upstream realisations."
+   ],
+   "peers": "Oil India, Coal India (-1.5%)",
+   "peer_symbols": [
+    "OIL",
+    "COALINDIA"
+   ],
+   "nse_symbols": [
+    "ONGC"
+   ],
+   "keywords": [
+    "ONGC",
+    "Oil and Natural Gas"
+   ],
+   "value_alt": {
+    "alts": "BPCL",
+    "reason": "Oil marketers gain from cheaper crude.",
+    "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/"
+   }
+  },
+  {
+   "name": "Max Healthcare",
+   "symbol": "MAXHEALTH",
+   "sector": "Healthcare",
+   "bias": "Downside bias",
+   "close": 1109.0,
+   "chg_pct": -1.86,
+   "why": [
+    "Fell 1.9% Wednesday; Apollo Hospitals also fell 1.3%.",
+    "Hospitals are giving back recent gains as money rotates to autos and banks."
+   ],
+   "peers": "Apollo Hospitals, Fortis",
+   "peer_symbols": [
+    "APOLLOHOSP",
+    "FORTIS"
+   ],
+   "nse_symbols": [
+    "MAXHEALTH"
+   ],
+   "keywords": [
+    "Max Healthcare",
+    "MAXHEALTH"
+   ],
+   "value_alt": {
+    "alts": "Narayana Health",
+    "reason": "Lower-valuation hospital chain; not re-verified.",
+    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
+   }
+  },
+  {
+   "name": "Coal India",
+   "symbol": "COALINDIA",
+   "sector": "Mining",
+   "bias": "Downside bias",
+   "close": 382.4,
+   "chg_pct": -1.53,
+   "why": [
+    "Fell 1.5% Wednesday as energy prices eased.",
+    "Lower oil reduces the pull toward coal and energy names."
+   ],
+   "peers": "NMDC, Oil India",
+   "peer_symbols": [
+    "NMDC",
+    "OIL"
+   ],
+   "nse_symbols": [
+    "COALINDIA"
+   ],
+   "keywords": [
+    "Coal India",
+    "COALINDIA"
+   ],
+   "value_alt": {
+    "alts": "NMDC",
+    "reason": "Steadier PSU miner.",
+    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
    }
   },
   {
    "name": "Bajaj Finance",
    "symbol": "BAJFINANCE",
    "sector": "NBFC",
-   "bias": "Downside bias",
-   "close": 1067.7,
-   "chg_pct": -1.59,
+   "bias": "Either side",
+   "close": 1087.0,
+   "chg_pct": 1.81,
    "why": [
-    "Fell 1.6% Tuesday; NBFCs (financial services ex-bank -1.3%) are hurt by higher rates and US yields above 5%.",
-    "Shriram Finance (-1.9%) fell for a second day."
+    "Rose 1.8% Wednesday, recovering Tuesday's fall.",
+    "Hot US core PCE means rates stay high; the bounce may not last."
    ],
-   "peers": "Shriram Finance, Cholamandalam, Bajaj Finserv",
+   "peers": "Shriram Finance, Cholamandalam",
    "peer_symbols": [
     "SHRIRAMFIN",
-    "CHOLAFIN",
-    "BAJAJFINSV"
+    "CHOLAFIN"
    ],
    "nse_symbols": [
     "BAJFINANCE"
@@ -378,97 +465,7 @@
    "value_alt": {
     "alts": "None",
     "reason": "Wait for rates to peak.",
-    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
-   }
-  },
-  {
-   "name": "SBI Life Insurance",
-   "symbol": "SBILIFE",
-   "sector": "Insurance",
-   "bias": "Downside bias",
-   "close": 1747.9,
-   "chg_pct": -2.42,
-   "why": [
-    "Fell 2.4% Tuesday, among the top Nifty losers.",
-    "No company trigger found; insurers are giving back last week's gains."
-   ],
-   "peers": "HDFC Life, ICICI Prudential Life",
-   "peer_symbols": [
-    "HDFCLIFE",
-    "ICICIPRULI"
-   ],
-   "nse_symbols": [
-    "SBILIFE"
-   ],
-   "keywords": [
-    "SBI Life",
-    "SBILIFE"
-   ],
-   "value_alt": {
-    "alts": "HDFC Life",
-    "reason": "Similar business; not re-verified.",
-    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
-   }
-  },
-  {
-   "name": "Waaree Energies",
-   "symbol": "WAAREEENER",
-   "sector": "Solar",
-   "bias": "Downside bias",
-   "close": null,
-   "chg_pct": -3.83,
-   "why": [
-    "Fell 3.8% Tuesday after the PM Surya Ghar rooftop scheme stopped taking new applications on hitting its one-crore target.",
-    "Rooftop solar demand may slow until a new phase is announced."
-   ],
-   "peers": "Premier Energies, Inox Wind, Suzlon",
-   "peer_symbols": [
-    "PREMIERENE",
-    "INOXWIND",
-    "SUZLON"
-   ],
-   "nse_symbols": [
-    "WAAREEENER"
-   ],
-   "keywords": [
-    "Waaree",
-    "WAAREEENER",
-    "Surya Ghar"
-   ],
-   "value_alt": {
-    "alts": "Inox Wind",
-    "reason": "Wind is not tied to the rooftop scheme.",
-    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
-   }
-  },
-  {
-   "name": "Tata Consultancy Services",
-   "symbol": "TCS",
-   "sector": "IT services",
-   "bias": "Either side",
-   "close": 2533.0,
-   "chg_pct": 0.77,
-   "why": [
-    "Rose 0.8% Tuesday, extending the IT bounce.",
-    "The Nasdaq fell 1.1% overnight, which may cap IT today."
-   ],
-   "peers": "Infosys, HCLTech, Wipro",
-   "peer_symbols": [
-    "INFY",
-    "HCLTECH",
-    "WIPRO"
-   ],
-   "nse_symbols": [
-    "TCS"
-   ],
-   "keywords": [
-    "TCS",
-    "Tata Consultancy"
-   ],
-   "value_alt": {
-    "alts": "Wipro",
-    "reason": "In focus today; not re-verified.",
-    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
+    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
    }
   },
   {
@@ -479,14 +476,13 @@
    "close": null,
    "chg_pct": null,
    "why": [
-    "In focus today; price hikes of up to Rs 30,000 take effect from January.",
-    "High crude and rates weigh on demand; December sales may get a pull-forward boost."
+    "Lagged Wednesday even as autos rose about 1%.",
+    "January price hikes may pull demand into December; cheaper oil helps."
    ],
-   "peers": "Tata Motors PV, M and M, Hyundai Motor India",
+   "peers": "Tata Motors PV, M and M",
    "peer_symbols": [
     "TMPV",
-    "M&M",
-    "HYUNDAI"
+    "M&M"
    ],
    "nse_symbols": [
     "MARUTI"
@@ -498,36 +494,36 @@
    "value_alt": {
     "alts": "Hyundai Motor India",
     "reason": "Similar domestic exposure.",
-    "source": "https://thereader.ai/news/market/live-gift-nifty-signals-cautious-start-as-oil-rallies-3-kospi-jumps-2-6b2b255807b7024231ea2dcb"
+    "source": "https://hdfcsky.com/news/gift-nifty-points-to-mildly-lower-start-for-sensex-and-nifty-on-thursday"
    }
   },
   {
-   "name": "Capri Global Capital",
-   "symbol": "CGCL",
-   "sector": "NBFC",
+   "name": "Indian Oil Corporation",
+   "symbol": "IOC",
+   "sector": "Oil marketing",
    "bias": "Either side",
    "close": null,
-   "chg_pct": -11.89,
+   "chg_pct": null,
    "why": [
-    "Top smallcap loser Tuesday (-11.9%); it launched a QIP at a floor price of about Rs 226 last week, and the share supply is weighing.",
-    "Could steady near the QIP price; very volatile."
+    "Declared a Rs 3 interim dividend (record date 30 Dec); cheaper crude helps marketing margins.",
+    "Oil can swing back on any Middle East headline."
    ],
-   "peers": "Aavas Financiers, Five-Star Business Finance",
+   "peers": "BPCL, HPCL",
    "peer_symbols": [
-    "AAVAS",
-    "FIVESTAR"
+    "BPCL",
+    "HINDPETRO"
    ],
    "nse_symbols": [
-    "CGCL"
+    "IOC"
    ],
    "keywords": [
-    "Capri Global",
-    "CGCL"
+    "Indian Oil",
+    "IOC"
    ],
    "value_alt": {
-    "alts": "None",
-    "reason": "Wait for the QIP to settle.",
-    "source": "https://upstox.com/news/market-news/stocks/top-gainers-and-losers-dec-22-asian-paints-sbi-life-shares-fall-over-2-titan-jsw-steel-gain-1/article-205463/"
+    "alts": "BPCL",
+    "reason": "Same theme; not re-verified.",
+    "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/"
    }
   }
  ],
@@ -553,35 +549,35 @@
    "unit": "₹/kg",
    "chg_pct": null,
    "bias": "Either side",
-   "source": "https://www.kotakneo.com/news/market-news/closing-bell-18-december-2026-bse-sensex-and-nifty-50-end-in-the-positive-territory-after-a-volatile-session/",
+   "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/",
    "why": [
-    "MCX silver fell 1.8% Friday to about Rs 1,49,965/kg.",
-    "Bigger swings than gold; trade small."
+    "MCX silver about Rs 1,48,200/kg (+0.3%) Wednesday.",
+    "Holiday-thin trade; keep size small."
    ],
    "related": "Hindustan Zinc, SILVERBEES"
   },
   {
    "key": "brent",
    "name": "Brent crude",
-   "price": null,
+   "price": 90.64,
    "unit": "$/bbl",
-   "chg_pct": null,
-   "bias": "Upside bias",
-   "source": "https://thereader.ai/news/market/live-gift-nifty-signals-cautious-start-as-oil-rallies-3-kospi-jumps-2-6b2b255807b7024231ea2dcb",
+   "chg_pct": -3.47,
+   "bias": "Downside bias",
+   "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/",
    "why": [
-    "Oil rose about 3% overnight amid continuing Middle East tension.",
-    "Spikes can fade quickly if shipping stays normal."
+    "Fell about 3.5% Wednesday after Trump ruled out immediate military action against Iran.",
+    "Any new tanker attack can reverse it."
    ],
    "related": "ONGC, Oil India (gain); BPCL, HPCL, IOC, IndiGo, paints, tyres (lose)"
   },
   {
    "key": "wti",
    "name": "WTI crude (MCX Crude tracks this)",
-   "price": 80.32,
+   "price": 81.46,
    "unit": "$/bbl",
-   "chg_pct": null,
+   "chg_pct": -3.41,
    "bias": "Downside bias",
-   "source": "https://www.kotakneo.com/news/market-news/closing-bell-18-december-2026-bse-sensex-and-nifty-50-end-in-the-positive-territory-after-a-volatile-session/",
+   "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/",
    "why": [
     "MCX crude tracks WTI.",
     "Same drivers as Brent."
@@ -606,50 +602,50 @@
  "events": [
   [
    "Before 9:15 AM",
-   "Cautious open: Nasdaq -1.1% and oil +3% overnight; Kospi +2%."
+   "Flat to slightly soft open per GIFT Nifty, but the US rally and cheaper oil are supportive."
   ],
   [
    "9:15 AM",
-   "Stocks in focus: Maruti, Wipro, L and T, Paytm, Dr Reddy's, Jubilant Foodworks. Watch oil-sensitive names (paints, airlines) after the crude jump."
+   "Sensex weekly expiry; holiday-thin volumes. Watch whether autos, PSU banks and realty extend Wednesday's gains."
   ],
   [
-   "Evening",
-   "US PCE inflation: a hot print would push yields higher and hurt FII flows."
+   "Friday 25 Dec",
+   "NSE and BSE closed for Christmas; US markets also closed. Avoid carrying big positions over the long weekend."
   ],
   [
-   "Thursday-Friday",
-   "Sensex expiry 24 Dec; NSE closed 25 Dec (Christmas)."
+   "30 Dec",
+   "Indian Oil interim dividend (Rs 3) record date."
   ]
  ],
  "rbi_map": [
   [
-   "CPI 6.17% in Nov (above the 2-6% band)",
+   "CPI 6.17% in Nov; US core PCE 3.4%",
    "Banks (margins)",
-   "NBFCs, realty, autos"
+   "NBFCs, realty, autos; rates stay high for longer"
   ],
   [
-   "US 10-year above 5%, strong dollar",
-   "Exporters if the rupee weakens",
-   "FII flows, NBFCs, richly valued stocks"
+   "Brent down 3.5% on easing Iran fears",
+   "Airlines, paints, oil marketers",
+   "ONGC, Oil India"
   ],
   [
-   "Oil up about 3% overnight",
-   "ONGC, Oil India",
-   "Paints, airlines, oil marketers, chemicals"
+   "Rupee near 92.85",
+   "IT and pharma exporters",
+   "Importers, firms with dollar debt"
   ]
  ],
  "strategies": {
   "Trending up (Nifty above 25,610)": [
-   "A bounce above Tuesday's high: ride jewellery, metals and pharma."
+   "Ride autos, PSU banks and oil users (airlines, paints) with trailing stops; book before the holiday."
   ],
-  "Trending down (Nifty below 25,250)": [
-   "Sell rallies in paints, NBFCs and insurers with stops above Tuesday's highs."
+  "Trending down (Nifty below 25,400)": [
+   "Sell rallies in IT and upstream energy with stops above Wednesday's highs."
   ],
-  "Sideways (25,250-25,610)": [
-   "Pair long ONGC / short Asian Paints fits the oil move."
+  "Sideways (25,400-25,610)": [
+   "Expiry-day range trades; pair long IndiGo / short ONGC fits the oil fall."
   ],
   "Volatile / whipsaw": [
-   "US PCE tonight and a holiday on Friday: keep size small."
+   "Thin pre-holiday trade: small size, no overnight risk into the long weekend."
   ]
  },
  "context": {
@@ -661,10 +657,10 @@
    "India-US trade deal signed 14 Dec at the G20 (takes effect after the final text and Indian legal steps). India-Canada CEPA talks concluded. Proposal to make ABS mandatory on two-wheelers. Supreme Court order on bank pensions."
   ],
   "Flows": [
-   "22 Dec: FIIs -Rs 2,534 cr, DIIs +Rs 3,331 cr. December to 22 Dec: FIIs -Rs 2,824 cr, DIIs +Rs 35,792 cr (provisional)."
+   "23 Dec: FIIs +Rs 14 cr, DIIs +Rs 161 cr. December to 23 Dec: FIIs -Rs 2,810 cr, DIIs +Rs 35,952 cr (provisional)."
   ],
   "Results and calendar": [
-   "23 Dec: US PCE inflation. 24 Dec: Sensex expiry. 25 Dec: NSE holiday."
+   "24 Dec: Sensex expiry. 25 Dec: NSE and US markets closed. 30 Dec: IOC dividend record date."
   ]
  },
  "live": {
@@ -693,12 +689,12 @@
   {
    "factor": "Crude oil (Brent)",
    "ticker": "BZ=F",
-   "snapshot": "Up about 3% overnight",
-   "reading": "Rising",
+   "snapshot": "About $90.6 (-3.5%) Wednesday on easing Iran fears",
+   "reading": "Falling",
    "impact": "India imports about 85% of its oil. Higher crude widens the trade deficit, weakens the rupee, lifts inflation (which makes RBI hikes likelier) and squeezes margins of fuel users. Analysts commonly estimate each $10/bbl rise adds roughly 0.3–0.4 percentage points to CPI.",
    "winners": "ONGC, Oil India, Reliance (export-duty cut)",
    "losers": "BPCL, HPCL, IOC, IndiGo, Asian Paints, Berger, tyre makers, chemicals",
-   "source": "https://thereader.ai/news/market/live-gift-nifty-signals-cautious-start-as-oil-rallies-3-kospi-jumps-2-6b2b255807b7024231ea2dcb"
+   "source": "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/"
   },
   {
    "factor": "Dollar index (DXY)",
@@ -743,12 +739,12 @@
   {
    "factor": "US market",
    "ticker": "^GSPC",
-   "snapshot": "Tuesday: S and P 500 -0.4%, Nasdaq -1.1%, Dow about flat; oil up about 3%. PCE inflation due Wednesday.",
-   "reading": "Soft",
-   "impact": "Weaker US tech and higher oil point to a cautious start in India.",
-   "winners": "Oil producers, defensives",
-   "losers": "Indian IT, oil users (paints, airlines)",
-   "source": "https://thereader.ai/news/market/live-gift-nifty-signals-cautious-start-as-oil-rallies-3-kospi-jumps-2-6b2b255807b7024231ea2dcb"
+   "snapshot": "Wednesday: Dow 50,106 (+0.65%, first close above 50,000), S and P 500 7,378 (+0.8%), Nasdaq 25,030 (+1.2%); core PCE 3.4%, a three-year high.",
+   "reading": "Rising",
+   "impact": "A US rally into Christmas supports sentiment, but hot inflation keeps yields high.",
+   "winners": "Indian tech-linked and growth names",
+   "losers": "None notable",
+   "source": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-dow-tops-50-000-nasdaq-surges-as-falling-oil-prices-fuel-a-holiday-market-rebound/"
   },
   {
    "factor": "European market",
