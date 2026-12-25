@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-25T11:02:23+05:30",
- "slot": "2026-12-25 11:00",
+ "as_of": "2026-12-25T12:01:04+05:30",
+ "slot": "2026-12-25 12:00",
  "sources": {
   "headlines": 98,
   "global_tickers": 14,
@@ -177,10 +177,10 @@
    "Sector": "Autos",
    "Research bias": "Either side",
    "Live bias": "Downside",
-   "Score": -1.7,
+   "Score": -1.71,
    "News": 0.3,
    "Headlines": 1,
-   "Global": -0.37,
+   "Global": -0.38,
    "Price %": -1.63,
    "Setups": 0.0,
    "Drivers": "price move -, global cues -, news +",
@@ -393,16 +393,16 @@
    "Sector": "Mining",
    "Research bias": "-",
    "Live bias": "Neutral",
-   "Score": -0.8,
+   "Score": -0.95,
    "News": 0.0,
    "Headlines": 0,
-   "Global": -0.28,
+   "Global": -0.43,
    "Price %": -0.52,
    "Setups": 0.0,
-   "Drivers": "price move -",
+   "Drivers": "price move -, global cues -",
    "Bias flipped": false,
    "Top headline": "",
-   "Global drivers": "Shanghai -0.4%"
+   "Global drivers": "Shanghai -0.6%"
   },
   {
    "Rank": 23,
