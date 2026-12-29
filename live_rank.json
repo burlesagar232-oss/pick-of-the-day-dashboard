@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-29T15:59:55+05:30",
- "slot": "2026-12-29 15:45",
+ "as_of": "2026-12-29T16:20:08+05:30",
+ "slot": "2026-12-29 16:15",
  "sources": {
   "headlines": 98,
   "global_tickers": 14,
@@ -303,16 +303,16 @@
    "Sector": "IT services",
    "Research bias": "-",
    "Live bias": "Neutral",
-   "Score": -0.67,
+   "Score": -0.7,
    "News": 0.0,
    "Headlines": 0,
-   "Global": -0.23,
+   "Global": -0.26,
    "Price %": -0.44,
    "Setups": 0.0,
    "Drivers": "price move -",
    "Bias flipped": false,
    "Top headline": "",
-   "Global drivers": "Nasdaq -0.4%, Euro Stoxx 50 +0.0%"
+   "Global drivers": "Nasdaq -0.4%, Euro Stoxx 50 -0.0%"
   },
   {
    "Rank": 18,
