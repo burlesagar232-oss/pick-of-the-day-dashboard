@@ -1,39 +1,39 @@
 {
- "as_of": "2026-12-28 07:55 IST",
- "session": "Monday 28 Dec 2026",
- "headline": "Last week of 2026. GIFT Nifty pointed to a flat start (about 25,276 on Thursday evening). Wall Street rose in its half-day Christmas Eve session (Dow +0.9% to 50,539, S and P 500 +0.7%) after the US and China extended their trade truce to July 2027. Nifty fell 0.96% to 25,280 on Thursday and 1.7% for the week; every sector fell, led by IT (-2.4%) and FMCG (-2.1%), on fears of another Fed hike in January, Brent near $90.5 and a weak rupee (92.93). FIIs sold Rs 13,804 cr last week; DIIs bought Rs 13,357 cr. India's November IIP is due today.",
+ "as_of": "2026-12-29 07:55 IST",
+ "session": "Tuesday 29 Dec 2026",
+ "headline": "Weekly expiry today. GIFT Nifty (25,418) points to a slightly higher open. Wall Street slipped Monday (Dow -0.1%, S and P 500 -0.2%) and Brent rose 1.1% to $91.2 after a US strike on a Cuban military site at Havana port. Nifty rose 0.44% to 25,390 Monday, recovering 227 points from the day's low on buying in IT, realty and banks, but the rupee fell 0.6% to a record low near 93.50. November IIP slowed to 2.8%.",
  "macro": [
   {
    "key": "nifty",
    "label": "Nifty 50",
-   "value": 25280.4,
-   "chg_pct": -0.96,
+   "value": 25390.65,
+   "chg_pct": 0.44,
    "unit": "pts",
-   "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
   },
   {
    "key": "sensex",
    "label": "Sensex",
-   "value": 82179.2,
-   "chg_pct": -0.95,
+   "value": 82519.08,
+   "chg_pct": 0.41,
    "unit": "pts",
-   "source": "https://hdfcsky.com/news/gift-nifty-points-to-flat-start-for-sensex-nifty-on-monday"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
   },
   {
    "key": "banknifty",
-   "label": "Bank Nifty (banks lower Tue; see live tile)",
-   "value": null,
-   "chg_pct": null,
+   "label": "Bank Nifty",
+   "value": 63391.75,
+   "chg_pct": 0.66,
    "unit": "pts",
-   "source": "https://hdfcsky.com/news/market-close-report-today-december-8-2026-benchmarks-end-flat-ahead-of-fed"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
   },
   {
    "key": "psubank",
-   "label": "Nifty PSU Bank (Thu)",
+   "label": "Nifty PSU Bank (Mon)",
    "value": null,
-   "chg_pct": -0.22,
+   "chg_pct": null,
    "unit": "pts",
-   "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+   "source": "https://hdfcsky.com/news/market-close-report-today-december-28-2026-sensex-nifty-recover-from-early-losses-rise-0-4percent-each"
   },
   {
    "key": "vix",
@@ -45,19 +45,19 @@
   },
   {
    "key": "fii",
-   "label": "FII net cash 24 Dec (provisional, ₹ cr)",
-   "value": -1855.15,
+   "label": "FII net cash 28 Dec (₹ cr, not yet found)",
+   "value": null,
    "chg_pct": null,
    "unit": "₹ cr",
-   "source": "https://www.marketcalls.in/futures-and-options/weekly-market-roundup-26-december-2026.html"
+   "source": "https://tapetide.com/insight/reports/fii-dii-flows/2026-12"
   },
   {
    "key": "dii",
-   "label": "DII net cash 24 Dec (provisional, ₹ cr)",
-   "value": 2211.2,
+   "label": "DII net cash 28 Dec (₹ cr, not yet found)",
+   "value": null,
    "chg_pct": null,
    "unit": "₹ cr",
-   "source": "https://www.marketcalls.in/futures-and-options/weekly-market-roundup-26-december-2026.html"
+   "source": "https://tapetide.com/insight/reports/fii-dii-flows/2026-12"
   },
   {
    "key": "repo",
@@ -85,19 +85,19 @@
   },
   {
    "key": "usdinr",
-   "label": "USD/INR (Thu close)",
-   "value": 92.93,
-   "chg_pct": null,
+   "label": "USD/INR (Mon close, record low for rupee)",
+   "value": 93.495,
+   "chg_pct": 0.6,
    "unit": "₹",
-   "source": "https://hdfcsky.com/news/gift-nifty-points-to-flat-start-for-sensex-nifty-on-monday"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
   },
   {
    "key": "brent",
    "label": "Brent crude ($/bbl)",
-   "value": 90.49,
-   "chg_pct": -0.18,
+   "value": 91.16,
+   "chg_pct": 1.12,
    "unit": "$",
-   "source": "https://hdfcsky.com/news/gift-nifty-points-to-flat-start-for-sensex-nifty-on-monday"
+   "source": "https://upstox.com/news/market-news/stocks/cautious-cues-for-indian-stocks-gift-nifty-futures-hint-positive-open-on-dec-29-us-cuba-strikes-crude-oil-in-focus/article-205716/"
   },
   {
    "key": "dxy",
@@ -117,35 +117,35 @@
   },
   {
    "key": "nifty_s1",
-   "label": "Nifty support 1",
-   "value": 25250,
+   "label": "Nifty support 1 (put writing 25,000-25,300)",
+   "value": 25300,
    "chg_pct": null,
    "unit": "pts",
-   "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-23-2026-cipla-and-eternal-gain-while-tech-mahindra-drops-over-2"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
   },
   {
    "key": "nifty_r1",
-   "label": "Nifty resistance 1 (Thursday's high 25,496)",
+   "label": "Nifty resistance 1 (heavy call writing)",
    "value": 25500,
    "chg_pct": null,
    "unit": "pts",
-   "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
   },
   {
    "key": "nifty_r2",
-   "label": "Nifty resistance 2",
-   "value": 25610,
+   "label": "Nifty resistance 2 (largest call OI)",
+   "value": 26000,
    "chg_pct": null,
    "unit": "pts",
-   "source": "https://univest.in/blogs/stock-market-prediction-for-tomorrow-live"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
   },
   {
    "key": "giftnifty",
-   "label": "GIFT Nifty (Thursday evening, about)",
-   "value": 25275.5,
-   "chg_pct": -0.11,
+   "label": "GIFT Nifty (7:15 AM)",
+   "value": 25418,
+   "chg_pct": -0.05,
    "unit": "pts",
-   "source": "https://hdfcsky.com/news/gift-nifty-points-to-flat-start-for-sensex-nifty-on-monday"
+   "source": "https://upstox.com/news/market-news/stocks/cautious-cues-for-indian-stocks-gift-nifty-futures-hint-positive-open-on-dec-29-us-cuba-strikes-crude-oil-in-focus/article-205716/"
   },
   {
    "key": "uscpi",
@@ -165,143 +165,210 @@
   },
   {
    "key": "nifty_s2",
-   "label": "Nifty support 2",
-   "value": 25100,
+   "label": "Nifty support 2 (Monday's low 25,164)",
+   "value": 25160,
    "chg_pct": null,
    "unit": "",
-   "source": "https://univest.in/blogs/stock-market-prediction-for-tomorrow-live"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
+  },
+  {
+   "key": "indiavix",
+   "label": "India VIX",
+   "value": 12.95,
+   "chg_pct": 2.29,
+   "unit": "",
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
   }
  ],
  "picks": [
   {
-   "name": "Titan Company",
-   "symbol": "TITAN",
-   "sector": "Jewellery",
+   "name": "Adani Ports and SEZ",
+   "symbol": "ADANIPORTS",
+   "sector": "Ports",
    "bias": "Upside bias",
-   "close": 4776.0,
-   "chg_pct": null,
+   "close": 1835.8,
+   "chg_pct": 2.14,
    "why": [
-    "Best Nifty stock last week (+2.4%) while every sector fell.",
-    "Wedding season and better US access for jewellery under the trade deal."
+    "Among top Nifty gainers Monday (+2.1%), while Adani Enterprises fell.",
+    "Port volumes gain from trade; weak rupee helps dollar-linked revenue."
    ],
-   "peers": "Kalyan Jewellers, Senco Gold",
+   "peers": "JSW Infrastructure, Gujarat Pipavav",
    "peer_symbols": [
-    "KALYANKJIL",
-    "SENCO"
+    "JSWINFRA",
+    "GPPL"
    ],
    "nse_symbols": [
-    "TITAN"
+    "ADANIPORTS"
    ],
    "keywords": [
-    "Titan",
-    "TITAN"
+    "Adani Ports",
+    "ADANIPORTS"
    ],
    "value_alt": {
-    "alts": "Kalyan Jewellers",
-    "reason": "Cheaper jewellery play; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/weekly-market-roundup-26-december-2026.html"
+    "alts": "Gujarat Pipavav",
+    "reason": "Cheaper, high-dividend port; not re-verified.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
    }
   },
   {
-   "name": "Bajaj Auto",
-   "symbol": "BAJAJ-AUTO",
-   "sector": "Two-wheelers",
+   "name": "Dr Reddy's Laboratories",
+   "symbol": "DRREDDY",
+   "sector": "Pharma",
    "bias": "Upside bias",
-   "close": 10385.0,
-   "chg_pct": 0.34,
+   "close": 1358.5,
+   "chg_pct": 2.18,
    "why": [
-    "One of only eight Nifty gainers Thursday and up for the week.",
-    "December auto sales on 1 Jan are the next trigger; exports gain from a weak rupee."
+    "Rose 2.2% Monday, recovering part of last week's 4% fall.",
+    "A record-low rupee lifts US generic earnings for exporters."
    ],
-   "peers": "TVS Motor, Eicher Motors, Hero MotoCorp",
+   "peers": "Sun Pharma, Cipla, Lupin",
    "peer_symbols": [
-    "TVSMOTOR",
-    "EICHERMOT",
-    "HEROMOTOCO"
+    "SUNPHARMA",
+    "CIPLA",
+    "LUPIN"
    ],
    "nse_symbols": [
-    "BAJAJ-AUTO"
+    "DRREDDY"
    ],
    "keywords": [
-    "Bajaj Auto",
-    "BAJAJ-AUTO"
+    "Dr Reddy's",
+    "DRREDDY"
    ],
    "value_alt": {
-    "alts": "Eicher Motors",
-    "reason": "Premium bikes; less hit by the ABS proposal.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+    "alts": "Cipla",
+    "reason": "Similar US exposure; not re-verified.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
    }
   },
   {
-   "name": "Trent",
-   "symbol": "TRENT",
-   "sector": "Retail",
+   "name": "Max Healthcare Institute",
+   "symbol": "MAXHEALTH",
+   "sector": "Hospitals",
    "bias": "Upside bias",
-   "close": 3211.0,
-   "chg_pct": 0.23,
+   "close": 1120.4,
+   "chg_pct": 2.3,
    "why": [
-    "Held up Thursday and for the week (+0.5%), among the few weekly gainers.",
-    "Year-end and holiday shopping supports retail."
+    "Top Nifty gainer Monday (+2.3%) after a 4% fall last week.",
+    "Defensive domestic demand story."
    ],
-   "peers": "Avenue Supermarts, V-Mart",
+   "peers": "Apollo Hospitals, Fortis Healthcare",
    "peer_symbols": [
-    "DMART",
-    "VMART"
+    "APOLLOHOSP",
+    "FORTIS"
    ],
    "nse_symbols": [
-    "TRENT"
+    "MAXHEALTH"
    ],
    "keywords": [
-    "Trent",
-    "Zudio",
-    "TRENT"
+    "Max Healthcare",
+    "MAXHEALTH"
    ],
    "value_alt": {
-    "alts": "Avenue Supermarts",
-    "reason": "Steadier retailer; not re-verified.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+    "alts": "Fortis Healthcare",
+    "reason": "Lower-valuation hospital chain; not re-verified.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
    }
   },
   {
-   "name": "Power Grid Corporation",
-   "symbol": "POWERGRID",
-   "sector": "Power transmission",
+   "name": "Yes Bank",
+   "symbol": "YESBANK",
+   "sector": "Private bank",
    "bias": "Upside bias",
    "close": null,
-   "chg_pct": null,
+   "chg_pct": 7.7,
    "why": [
-    "Up for the week (+0.5%) while every sector fell.",
-    "Defensive, regulated returns in a high-rate market."
+    "Jumped 7.7% Monday after SMBC confirmed it is considering buying more shares.",
+    "Fundraising board meeting on 30 Dec is the next trigger."
    ],
-   "peers": "NTPC, NHPC, Tata Power",
+   "peers": "IDFC First Bank, RBL Bank",
    "peer_symbols": [
-    "NTPC",
-    "NHPC",
-    "TATAPOWER"
+    "IDFCFIRSTB",
+    "RBLBANK"
    ],
    "nse_symbols": [
-    "POWERGRID"
+    "YESBANK"
    ],
    "keywords": [
-    "Power Grid",
-    "POWERGRID"
+    "Yes Bank",
+    "YESBANK",
+    "SMBC"
    ],
    "value_alt": {
-    "alts": "NHPC",
-    "reason": "Cheaper PSU utility; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/weekly-market-roundup-26-december-2026.html"
+    "alts": "IDFC First Bank",
+    "reason": "Similar turnaround story; not re-verified.",
+    "source": "https://hdfcsky.com/news/market-close-report-today-december-28-2026-sensex-nifty-recover-from-early-losses-rise-0-4percent-each"
+   }
+  },
+  {
+   "name": "Tata Consumer Products",
+   "symbol": "TATACONSUM",
+   "sector": "FMCG",
+   "bias": "Downside bias",
+   "close": 1124.8,
+   "chg_pct": -1.33,
+   "why": [
+    "Worst Nifty stock Monday (-1.3%); FMCG was last week's weakest sector.",
+    "A weak rupee raises imported input costs."
+   ],
+   "peers": "HUL, Nestle India, Britannia",
+   "peer_symbols": [
+    "HINDUNILVR",
+    "NESTLEIND",
+    "BRITANNIA"
+   ],
+   "nse_symbols": [
+    "TATACONSUM"
+   ],
+   "keywords": [
+    "Tata Consumer",
+    "TATACONSUM"
+   ],
+   "value_alt": {
+    "alts": "None",
+    "reason": "Wait for FMCG to stabilise.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
+   }
+  },
+  {
+   "name": "Shriram Finance",
+   "symbol": "SHRIRAMFIN",
+   "sector": "NBFC",
+   "bias": "Downside bias",
+   "close": 862.0,
+   "chg_pct": -1.18,
+   "why": [
+    "Fell 1.2% Monday and is on today's stocks-to-watch list.",
+    "High US yields and a possible January Fed hike weigh on lenders' funding costs."
+   ],
+   "peers": "Bajaj Finance, Cholamandalam, M and M Finance",
+   "peer_symbols": [
+    "BAJFINANCE",
+    "CHOLAFIN",
+    "M&MFIN"
+   ],
+   "nse_symbols": [
+    "SHRIRAMFIN"
+   ],
+   "keywords": [
+    "Shriram Finance",
+    "SHRIRAMFIN"
+   ],
+   "value_alt": {
+    "alts": "Cholamandalam",
+    "reason": "Stronger recent trend; not re-verified.",
+    "source": "https://upstox.com/news/market-news/stocks/cautious-cues-for-indian-stocks-gift-nifty-futures-hint-positive-open-on-dec-29-us-cuba-strikes-crude-oil-in-focus/article-205716/"
    }
   },
   {
    "name": "Adani Enterprises",
    "symbol": "ADANIENT",
    "sector": "Conglomerate",
-   "bias": "Either side",
-   "close": 2286.8,
-   "chg_pct": 1.19,
+   "bias": "Downside bias",
+   "close": 2263.5,
+   "chg_pct": -1.02,
    "why": [
-    "Top Nifty gainer Thursday (+1.2%), but still down 4% for the week after the big block deal.",
-    "The block-deal price near Rs 2,250 is now support; a break below it would be weak."
+    "Fell 1% Monday, giving back Thursday's gain; now near the block-deal price of about Rs 2,250.",
+    "A break below that level would confirm weakness."
    ],
    "peers": "Adani Ports, Adani Power",
    "peer_symbols": [
@@ -318,99 +385,8 @@
    ],
    "value_alt": {
     "alts": "Adani Ports",
-    "reason": "The group's most cash-generative business.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
-   }
-  },
-  {
-   "name": "Tech Mahindra",
-   "symbol": "TECHM",
-   "sector": "IT services",
-   "bias": "Downside bias",
-   "close": 890.7,
-   "chg_pct": -3.61,
-   "why": [
-    "Worst Nifty stock last week (-7.3%), including -3.6% Thursday, as IT fell 2.4%.",
-    "January Fed-hike fears and high US yields weigh on IT; the chip export bill adds uncertainty."
-   ],
-   "peers": "Infosys, TCS, HCLTech",
-   "peer_symbols": [
-    "INFY",
-    "TCS",
-    "HCLTECH"
-   ],
-   "nse_symbols": [
-    "TECHM"
-   ],
-   "keywords": [
-    "Tech Mahindra",
-    "TECHM"
-   ],
-   "value_alt": {
-    "alts": "None for now",
-    "reason": "Wait for IT to stabilise.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
-   }
-  },
-  {
-   "name": "Hindustan Unilever",
-   "symbol": "HINDUNILVR",
-   "sector": "FMCG",
-   "bias": "Downside bias",
-   "close": 2125.0,
-   "chg_pct": -2.92,
-   "why": [
-    "Fell 2.9% Thursday as FMCG dropped 2.1% (worst week for FMCG at -3.1%).",
-    "No company trigger found; money is leaving defensives with FIIs selling."
-   ],
-   "peers": "Nestle India, ITC (-2.4%), Britannia",
-   "peer_symbols": [
-    "NESTLEIND",
-    "ITC",
-    "BRITANNIA"
-   ],
-   "nse_symbols": [
-    "HINDUNILVR"
-   ],
-   "keywords": [
-    "Hindustan Unilever",
-    "HUL",
-    "HINDUNILVR"
-   ],
-   "value_alt": {
-    "alts": "None",
-    "reason": "Wait for FMCG to stabilise.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
-   }
-  },
-  {
-   "name": "Bharti Airtel",
-   "symbol": "BHARTIARTL",
-   "sector": "Telecom",
-   "bias": "Downside bias",
-   "close": 1940.0,
-   "chg_pct": -2.51,
-   "why": [
-    "Fell 2.5% Thursday, extending last week's weakness.",
-    "No company trigger found; heavyweight selling by FIIs."
-   ],
-   "peers": "Vodafone Idea, Indus Towers",
-   "peer_symbols": [
-    "IDEA",
-    "INDUSTOWER"
-   ],
-   "nse_symbols": [
-    "BHARTIARTL"
-   ],
-   "keywords": [
-    "Bharti Airtel",
-    "Airtel",
-    "BHARTIARTL"
-   ],
-   "value_alt": {
-    "alts": "Indus Towers",
-    "reason": "Lower-valuation tower business; not re-verified.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+    "reason": "Stronger group stock right now.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
    }
   },
   {
@@ -418,11 +394,11 @@
    "symbol": "INDIGO",
    "sector": "Airlines",
    "bias": "Downside bias",
-   "close": 5300.0,
+   "close": null,
    "chg_pct": null,
    "why": [
-    "Fell 5% last week as Brent stayed near $90 and the rupee weakened to 92.93.",
-    "Fuel and dollar costs both hurt airlines."
+    "Brent rose 1.1% to $91.2 after the US strike on Cuba, and the rupee hit a record low.",
+    "Both raise fuel and lease costs; the stock fell 5% last week."
    ],
    "peers": "SpiceJet (suspended)",
    "peer_symbols": [
@@ -439,95 +415,125 @@
    "value_alt": {
     "alts": "None",
     "reason": "Only listed large airline.",
-    "source": "https://www.marketcalls.in/futures-and-options/weekly-market-roundup-26-december-2026.html"
+    "source": "https://upstox.com/news/market-news/stocks/cautious-cues-for-indian-stocks-gift-nifty-futures-hint-positive-open-on-dec-29-us-cuba-strikes-crude-oil-in-focus/article-205716/"
    }
   },
   {
-   "name": "Bharat Electronics",
-   "symbol": "BEL",
-   "sector": "Defence",
+   "name": "Tech Mahindra",
+   "symbol": "TECHM",
+   "sector": "IT services",
    "bias": "Either side",
-   "close": 412.4,
-   "chg_pct": -2.72,
+   "close": null,
+   "chg_pct": 1.52,
    "why": [
-    "Fell 2.7% Thursday, giving back the Tejas-clearance rally.",
-    "Strong order book; buy only if it holds Monday's low."
+    "Bounced 1.5% Monday as IT led sectors (+0.9%) after a 7% fall last week.",
+    "A record-low rupee helps, but the US chip export bill and a January Fed hike remain risks."
    ],
-   "peers": "HAL, BEML",
+   "peers": "Infosys, TCS, HCLTech",
    "peer_symbols": [
-    "HAL",
-    "BEML"
+    "INFY",
+    "TCS",
+    "HCLTECH"
    ],
    "nse_symbols": [
-    "BEL"
+    "TECHM"
    ],
    "keywords": [
-    "Bharat Electronics",
-    "BEL"
+    "Tech Mahindra",
+    "TECHM"
    ],
    "value_alt": {
-    "alts": "HAL",
-    "reason": "Direct Tejas beneficiary.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+    "alts": "HCLTech",
+    "reason": "Steadier large-cap IT; not re-verified.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
    }
   },
   {
-   "name": "Hindalco Industries",
-   "symbol": "HINDALCO",
-   "sector": "Metals",
+   "name": "Bajaj Finance",
+   "symbol": "BAJFINANCE",
+   "sector": "NBFC",
    "bias": "Either side",
-   "close": 919.55,
-   "chg_pct": 0.2,
+   "close": null,
+   "chg_pct": 1.37,
    "why": [
-    "Held up Thursday (+0.2%) as metals were among the steadiest sectors.",
-    "The US-China truce extension supports metal prices; a strong dollar caps them."
+    "Rose 1.4% Monday, helping the Nifty recover.",
+    "High yields cap the upside; a test of strength on expiry day."
    ],
-   "peers": "Tata Steel, JSW Steel, Vedanta",
+   "peers": "Shriram Finance, Cholamandalam",
    "peer_symbols": [
-    "TATASTEEL",
-    "JSWSTEEL",
-    "VEDL"
+    "SHRIRAMFIN",
+    "CHOLAFIN"
    ],
    "nse_symbols": [
-    "HINDALCO"
+    "BAJFINANCE"
    ],
    "keywords": [
-    "Hindalco",
-    "HINDALCO"
+    "Bajaj Finance",
+    "BAJFINANCE"
    ],
    "value_alt": {
-    "alts": "Vedanta",
-    "reason": "Higher dividend; not re-verified.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+    "alts": "Bajaj Finserv",
+    "reason": "Holding company; not re-verified.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
    }
   },
   {
-   "name": "Grasim Industries",
-   "symbol": "GRASIM",
-   "sector": "Cement / diversified",
+   "name": "Tejas Networks",
+   "symbol": "TEJASNET",
+   "sector": "Telecom equipment",
    "bias": "Either side",
-   "close": 3123.4,
-   "chg_pct": 0.66,
+   "close": null,
+   "chg_pct": null,
    "why": [
-    "Among the few Nifty gainers Thursday (+0.7%); recently approved more GIP investment in its renewables arm.",
-    "Holding company with cement (UltraTech) and paints; moves with the market."
+    "Rose about 4 to 6% Monday after a BharatNet Phase III router supply partnership (sources differ on the exact gain).",
+    "Order-led moves can reverse; trade only with a stop."
    ],
-   "peers": "UltraTech, Ambuja Cements",
+   "peers": "HFCL, Sterlite Technologies",
    "peer_symbols": [
-    "ULTRACEMCO",
-    "AMBUJACEM"
+    "HFCL",
+    "STLTECH"
    ],
    "nse_symbols": [
-    "GRASIM"
+    "TEJASNET"
    ],
    "keywords": [
-    "Grasim",
-    "GRASIM"
+    "Tejas Networks",
+    "TEJASNET",
+    "BharatNet"
    ],
    "value_alt": {
-    "alts": "UltraTech",
-    "reason": "Direct cement exposure.",
-    "source": "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+    "alts": "HFCL",
+    "reason": "Also a BharatNet supplier; not re-verified.",
+    "source": "https://hdfcsky.com/news/market-close-report-today-december-28-2026-sensex-nifty-recover-from-early-losses-rise-0-4percent-each"
+   }
+  },
+  {
+   "name": "Oil and Natural Gas Corporation",
+   "symbol": "ONGC",
+   "sector": "Oil and gas",
+   "bias": "Either side",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "Brent rose 1.1% to $91.2 after the US strike on Cuba.",
+    "Oil and gas index was flat Monday; higher crude helps upstream producers."
+   ],
+   "peers": "Oil India, Reliance",
+   "peer_symbols": [
+    "OIL",
+    "RELIANCE"
+   ],
+   "nse_symbols": [
+    "ONGC"
+   ],
+   "keywords": [
+    "ONGC",
+    "Oil India"
+   ],
+   "value_alt": {
+    "alts": "Oil India",
+    "reason": "Smaller upstream peer; not re-verified.",
+    "source": "https://upstox.com/news/market-news/stocks/cautious-cues-for-indian-stocks-gift-nifty-futures-hint-positive-open-on-dec-29-us-cuba-strikes-crude-oil-in-focus/article-205716/"
    }
   }
  ],
@@ -563,14 +569,14 @@
   {
    "key": "brent",
    "name": "Brent crude",
-   "price": 90.49,
+   "price": 91.16,
    "unit": "$/bbl",
-   "chg_pct": -0.18,
-   "bias": "Either side",
-   "source": "https://hdfcsky.com/news/gift-nifty-points-to-flat-start-for-sensex-nifty-on-monday",
+   "chg_pct": 1.12,
+   "bias": "Upside bias",
+   "source": "https://upstox.com/news/market-news/stocks/cautious-cues-for-indian-stocks-gift-nifty-futures-hint-positive-open-on-dec-29-us-cuba-strikes-crude-oil-in-focus/article-205716/",
    "why": [
-    "About $90.5, steady after last week's fall on easing Iran fears.",
-    "Thin holiday trade; any Gulf headline can swing it."
+    "Rose 1.1% after a US strike on a Cuban military site at Havana port.",
+    "Trump warned of a bigger attack if Cuba acts; Cuba says it will only defend itself."
    ],
    "related": "ONGC, Oil India (gain); BPCL, HPCL, IOC, IndiGo, paints, tyres (lose)"
   },
@@ -606,50 +612,50 @@
  "events": [
   [
    "Before 9:15 AM",
-   "Flat start expected; US stocks rose into Christmas on the US-China truce extension."
+   "Slightly higher open signalled; watch crude and the rupee after the US strike on Cuba."
   ],
   [
-   "Monday",
-   "India November IIP data. Trump has until 1 Jan to sign or veto the US chip export bill."
+   "Tuesday",
+   "Nifty weekly expiry (ATM 25,400, PCR 0.93). Vedanta Aluminium ex-buyback."
   ],
   [
    "Wednesday 31 Dec",
-   "Last trading day of 2026; fiscal deficit and core sector data."
+   "Last session of 2026; Yes Bank fundraising board meeting (30 Dec); US Fed minutes; fiscal deficit and core sector data."
   ],
   [
    "Thursday 1 Jan",
-   "December auto sales; NSE open, US closed. Friday 2 Jan: India manufacturing PMI."
+   "December auto sales; US closed. Trump chip export bill deadline."
   ]
  ],
  "rbi_map": [
   [
-   "CPI 6.17% Nov; Fed hike expected in January",
-   "Banks (margins)",
-   "NBFCs, realty, autos"
-  ],
-  [
-   "Rupee near 92.93, FII selling",
+   "Rupee at record low near 93.50",
    "IT and pharma exporters",
-   "Importers, firms with dollar debt"
+   "Importers, oil marketers, airlines"
   ],
   [
-   "Brent about $90.5",
+   "Brent above $91 on US-Cuba tension",
    "ONGC, Oil India",
    "Airlines, paints, oil marketers"
+  ],
+  [
+   "IIP slowed to 2.8% in November",
+   "Defensives",
+   "Capital goods, industrials"
   ]
  ],
  "strategies": {
   "Trending up (Nifty above 25,500)": [
-   "Year-end bounce: ride Titan, autos and retail; book before 31 Dec."
+   "Short covering on expiry: ride pharma, hospitals and Adani Ports."
   ],
-  "Trending down (Nifty below 25,250)": [
-   "Sell rallies in IT, FMCG and telecom heavyweights with stops above Thursday's highs."
+  "Trending down (Nifty below 25,300)": [
+   "Sell rallies in FMCG, NBFCs and airlines with stops above Monday's highs."
   ],
-  "Sideways (25,250-25,500)": [
-   "Range trades; pair long Titan / short HUL fits last week."
+  "Sideways (25,300-25,500)": [
+   "Expiry pinning near 25,400 is likely; range trades only."
   ],
   "Volatile / whipsaw": [
-   "Holiday-thin year-end trade: small size, avoid gap risk into 1 Jan."
+   "Expiry plus geopolitics: small size, avoid carrying options into the close."
   ]
  },
  "context": {
@@ -661,10 +667,10 @@
    "India-US trade deal signed 14 Dec at the G20 (takes effect after the final text and Indian legal steps). India-Canada CEPA talks concluded. Proposal to make ABS mandatory on two-wheelers. Supreme Court order on bank pensions."
   ],
   "Flows": [
-   "Week to 24 Dec: FIIs -Rs 13,804 cr, DIIs +Rs 13,357 cr. 24 Dec: FIIs -Rs 1,855 cr, DIIs +Rs 2,211 cr (provisional)."
+   "28 Dec figures not yet found. Week to 24 Dec: FIIs -Rs 13,804 cr, DIIs +Rs 13,357 cr. December to 24 Dec: FIIs -Rs 4,665 cr, DIIs +Rs 38,164 cr."
   ],
   "Results and calendar": [
-   "28 Dec: India IIP. 31 Dec: last session of 2026, fiscal deficit and core sector data. 1 Jan: December auto sales. 2 Jan: manufacturing PMI."
+   "29 Dec: Nifty weekly expiry. 30 Dec: Yes Bank fundraising meeting. 31 Dec: last session of 2026, Fed minutes, fiscal deficit. 1 Jan: December auto sales. November IIP came in at 2.8%."
   ]
  },
  "live": {
@@ -693,22 +699,22 @@
   {
    "factor": "Crude oil (Brent)",
    "ticker": "BZ=F",
-   "snapshot": "About $90.5, steady",
-   "reading": "Elevated",
+   "snapshot": "$91.16 (+1.1%) on US-Cuba tension",
+   "reading": "Rising",
    "impact": "India imports about 85% of its oil. Higher crude widens the trade deficit, weakens the rupee, lifts inflation (which makes RBI hikes likelier) and squeezes margins of fuel users. Analysts commonly estimate each $10/bbl rise adds roughly 0.3–0.4 percentage points to CPI.",
    "winners": "ONGC, Oil India, Reliance (export-duty cut)",
    "losers": "BPCL, HPCL, IOC, IndiGo, Asian Paints, Berger, tyre makers, chemicals",
-   "source": "https://hdfcsky.com/news/gift-nifty-points-to-flat-start-for-sensex-nifty-on-monday"
+   "source": "https://upstox.com/news/market-news/stocks/cautious-cues-for-indian-stocks-gift-nifty-futures-hint-positive-open-on-dec-29-us-cuba-strikes-crude-oil-in-focus/article-205716/"
   },
   {
    "factor": "Dollar index (DXY)",
    "ticker": "DX-Y.NYB",
-   "snapshot": "About 105.8",
+   "snapshot": "Dollar firmer after the Cuba strike; rupee at a record low near 93.50",
    "reading": "Firm",
    "impact": "A strong dollar pulls foreign money out of emerging markets (FIIs sold ₹1,096 cr Thursday) and pushes the rupee down. That helps exporters' earnings but hurts importers and companies with dollar debt.",
    "winners": "IT services (Infosys, TCS, Cyient), pharma exporters (Dr. Reddy's, Sun Pharma), textiles",
    "losers": "Oil marketers, airlines, electronics importers (Dixon), firms with foreign-currency loans",
-   "source": "https://upstox.com/news/market-news/stocks/weakness-ahead-for-indian-stocks-gift-nifty-futures-hint-at-subdued-opening-on-dec-16-key-things-to-track/article-205097/"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-28-december-2026.html"
   },
   {
    "factor": "Gold",
@@ -743,12 +749,12 @@
   {
    "factor": "US market",
    "ticker": "^GSPC",
-   "snapshot": "24 Dec (half day): Dow 50,539 (+0.9%), S and P 500 7,431 (+0.7%), Nasdaq 25,187 (+0.6%); US-China trade truce extended to July 2027. Chip export bill decision due by 1 Jan.",
-   "reading": "Rising",
-   "impact": "A Santa rally in the US helps sentiment, but FII selling in India has been heavy.",
-   "winners": "Metals, global cyclicals",
-   "losers": "Chip-linked names if the export bill is signed",
-   "source": "https://financefeeds.com/dow-jones-today-market-closed-christmas/"
+   "snapshot": "28 Dec: Dow 50,481 (-0.1%), S and P 500 about 7,418 (-0.2%), Nasdaq 100 27,924 (-0.3%), after a US strike on Cuba and chip-export worries.",
+   "reading": "Slightly weaker",
+   "impact": "Mild drag; crude and the rupee matter more for India today.",
+   "winners": "Energy",
+   "losers": "Chip stocks",
+   "source": "https://upstox.com/news/market-news/stocks/cautious-cues-for-indian-stocks-gift-nifty-futures-hint-positive-open-on-dec-29-us-cuba-strikes-crude-oil-in-focus/article-205716/"
   },
   {
    "factor": "European market",
