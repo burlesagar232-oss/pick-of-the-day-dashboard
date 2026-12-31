@@ -1,39 +1,39 @@
 {
- "as_of": "2026-12-30 07:55 IST",
- "session": "Wednesday 30 Dec 2026",
- "headline": "GIFT Nifty (25,459) points to a higher open, about 185 points above Tuesday's close, even though Wall Street slipped (S and P 500 -0.3%, Nasdaq 100 -0.6%). Brent eased to about $88.7 as no new US-Cuba strikes were reported. Nifty fell 0.46% to 25,275 on expiry day as PSU banks (-1.5%) and defence (-2%) dragged; Tata Consumer fell 2.6% after saying December-quarter margins will not expand. Pharma was the only rising sector. The rupee weakened further to 93.57.",
+ "as_of": "2026-12-31 07:55 IST",
+ "session": "Thursday 31 Dec 2026",
+ "headline": "Last session of 2026. GIFT Nifty (25,200) points to a higher open of about 120 points, but Wall Street fell about 1% (Dow 49,962) after Fed minutes showed members weighing more aggressive hikes in 2027, and US yields are set to end the year above 5%. Nifty fell 0.78% to 25,079 Wednesday, giving up a morning rally to 25,496; metals, FMCG and financials led the fall while Power Grid and UltraTech rose. Brent fell 4.2% to about $85.5 on a US inventory build, then rose to $86.7 after more tanker attacks near Hormuz. Rupee 93.67.",
  "macro": [
   {
    "key": "nifty",
    "label": "Nifty 50",
-   "value": 25274.85,
-   "chg_pct": -0.46,
+   "value": 25078.65,
+   "chg_pct": -0.78,
    "unit": "pts",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   },
   {
    "key": "sensex",
    "label": "Sensex",
-   "value": 82181.98,
-   "chg_pct": -0.41,
+   "value": 81546.42,
+   "chg_pct": -0.77,
    "unit": "pts",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   },
   {
    "key": "banknifty",
    "label": "Bank Nifty",
-   "value": 62849.75,
-   "chg_pct": -0.86,
+   "value": 62653.45,
+   "chg_pct": -0.31,
    "unit": "pts",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   },
   {
    "key": "psubank",
-   "label": "Nifty PSU Bank (Tue)",
+   "label": "Nifty PSU Bank (Wed)",
    "value": null,
-   "chg_pct": -1.49,
+   "chg_pct": null,
    "unit": "pts",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   },
   {
    "key": "vix",
@@ -45,19 +45,19 @@
   },
   {
    "key": "fii",
-   "label": "FII net cash 29 Dec (₹ cr, not yet found)",
+   "label": "FII net cash 30 Dec (₹ cr, not yet found)",
    "value": null,
    "chg_pct": null,
    "unit": "₹ cr",
-   "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/"
+   "source": "https://upstox.com/news/market-news/stocks/gift-nifty-futures-signal-positive-open-for-final-day-of-2026-on-dec-31-amid-a-4-4-pullback-in-crude-oil-prices/article-205850/"
   },
   {
    "key": "dii",
-   "label": "DII net cash 29 Dec (₹ cr, not yet found)",
+   "label": "DII net cash 30 Dec (₹ cr, not yet found)",
    "value": null,
    "chg_pct": null,
    "unit": "₹ cr",
-   "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/"
+   "source": "https://upstox.com/news/market-news/stocks/gift-nifty-futures-signal-positive-open-for-final-day-of-2026-on-dec-31-amid-a-4-4-pullback-in-crude-oil-prices/article-205850/"
   },
   {
    "key": "repo",
@@ -85,27 +85,27 @@
   },
   {
    "key": "usdinr",
-   "label": "USD/INR (Tue close, record low for rupee)",
-   "value": 93.57,
-   "chg_pct": 0.08,
+   "label": "USD/INR (Wed close, record low for rupee)",
+   "value": 93.67,
+   "chg_pct": 0.19,
    "unit": "₹",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   },
   {
    "key": "brent",
-   "label": "Brent crude ($/bbl, 7:23 AM)",
-   "value": 88.68,
-   "chg_pct": -0.77,
+   "label": "Brent crude ($/bbl, 7:12 AM)",
+   "value": 86.74,
+   "chg_pct": 1.4,
    "unit": "$",
-   "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/"
+   "source": "https://upstox.com/news/market-news/stocks/gift-nifty-futures-signal-positive-open-for-final-day-of-2026-on-dec-31-amid-a-4-4-pullback-in-crude-oil-prices/article-205850/"
   },
   {
    "key": "dxy",
    "label": "Dollar index (DXY)",
-   "value": 106.81,
+   "value": null,
    "chg_pct": null,
    "unit": "",
-   "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/"
+   "source": "https://upstox.com/news/market-news/stocks/gift-nifty-futures-signal-positive-open-for-final-day-of-2026-on-dec-31-amid-a-4-4-pullback-in-crude-oil-prices/article-205850/"
   },
   {
    "key": "fedfunds_hi",
@@ -117,35 +117,35 @@
   },
   {
    "key": "nifty_s1",
-   "label": "Nifty support 1 (Tuesday's low 25,142)",
-   "value": 25140,
+   "label": "Nifty support 1 (Wednesday's low 25,027)",
+   "value": 25027,
    "chg_pct": null,
    "unit": "pts",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   },
   {
    "key": "nifty_r1",
-   "label": "Nifty resistance 1 (Tuesday's open 25,401)",
-   "value": 25400,
-   "chg_pct": null,
-   "unit": "pts",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
-  },
-  {
-   "key": "nifty_r2",
-   "label": "Nifty resistance 2 (largest January OI)",
+   "label": "Nifty resistance 1 (call wall; Wednesday's high 25,496)",
    "value": 25500,
    "chg_pct": null,
    "unit": "pts",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
+  },
+  {
+   "key": "nifty_r2",
+   "label": "Nifty resistance 2 (next call wall)",
+   "value": 26500,
+   "chg_pct": null,
+   "unit": "pts",
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   },
   {
    "key": "giftnifty",
-   "label": "GIFT Nifty (7:15 AM)",
-   "value": 25459,
-   "chg_pct": -0.05,
+   "label": "GIFT Nifty (7:17 AM)",
+   "value": 25199.5,
+   "chg_pct": -0.23,
    "unit": "pts",
-   "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/"
+   "source": "https://upstox.com/news/market-news/stocks/gift-nifty-futures-signal-positive-open-for-final-day-of-2026-on-dec-31-amid-a-4-4-pullback-in-crude-oil-prices/article-205850/"
   },
   {
    "key": "uscpi",
@@ -165,80 +165,109 @@
   },
   {
    "key": "nifty_s2",
-   "label": "Nifty support 2 (January put base)",
-   "value": 25000,
+   "label": "Nifty support 2 (largest weekly put base)",
+   "value": 24000,
    "chg_pct": null,
    "unit": "",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   },
   {
    "key": "indiavix",
    "label": "India VIX",
-   "value": 13.1,
-   "chg_pct": 1.14,
+   "value": 13.39,
+   "chg_pct": 2.19,
    "unit": "",
-   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   }
  ],
  "picks": [
   {
-   "name": "Trent",
-   "symbol": "TRENT",
-   "sector": "Retail",
+   "name": "Power Grid Corporation",
+   "symbol": "POWERGRID",
+   "sector": "Power transmission",
    "bias": "Upside bias",
-   "close": 3264.0,
-   "chg_pct": 1.65,
+   "close": 273.7,
+   "chg_pct": 2.62,
    "why": [
-    "Top Nifty gainer Tuesday (+1.7%) on a down day; it also rose last week.",
-    "Year-end and holiday shopping support retail."
+    "Top Nifty gainer Wednesday (+2.6%) while 14 of 16 sectors fell; no company trigger confirmed.",
+    "Defensive, regulated returns as US yields stay above 5%."
    ],
-   "peers": "Avenue Supermarts, V-Mart",
+   "peers": "NTPC, NHPC, Tata Power",
    "peer_symbols": [
-    "DMART",
-    "VMART"
+    "NTPC",
+    "NHPC",
+    "TATAPOWER"
    ],
    "nse_symbols": [
-    "TRENT"
+    "POWERGRID"
    ],
    "keywords": [
-    "Trent",
-    "Zudio",
-    "TRENT"
+    "Power Grid",
+    "POWERGRID"
    ],
    "value_alt": {
-    "alts": "Avenue Supermarts",
-    "reason": "Steadier retailer; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+    "alts": "NHPC",
+    "reason": "Cheaper PSU utility; not re-verified.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
    }
   },
   {
-   "name": "Bajaj Auto",
-   "symbol": "BAJAJ-AUTO",
-   "sector": "Two-wheelers",
+   "name": "UltraTech Cement",
+   "symbol": "ULTRACEMCO",
+   "sector": "Cement",
    "bias": "Upside bias",
-   "close": 10437.0,
-   "chg_pct": 0.94,
+   "close": 11995.0,
+   "chg_pct": 2.39,
    "why": [
-    "Rose 0.9% Tuesday; auto was the strongest sector early in the day.",
-    "December sales on 1 Jan are the next trigger; a weak rupee helps exports."
+    "Rose 2.4% Wednesday against a falling market.",
+    "Lower crude cuts fuel and freight costs for cement makers."
    ],
-   "peers": "TVS Motor, Eicher Motors, Hero MotoCorp",
+   "peers": "Ambuja Cements, Shree Cement, ACC",
    "peer_symbols": [
-    "TVSMOTOR",
-    "EICHERMOT",
-    "HEROMOTOCO"
+    "AMBUJACEM",
+    "SHREECEM",
+    "ACC"
    ],
    "nse_symbols": [
-    "BAJAJ-AUTO"
+    "ULTRACEMCO"
    ],
    "keywords": [
-    "Bajaj Auto",
-    "BAJAJ-AUTO"
+    "UltraTech",
+    "ULTRACEMCO"
    ],
    "value_alt": {
-    "alts": "Eicher Motors",
-    "reason": "Premium bikes; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+    "alts": "Ambuja Cements",
+    "reason": "Cheaper large cement maker; not re-verified.",
+    "source": "https://angelone.in/news/market-updates/top-gainers-and-losers-on-december-30-2026-power-grid-and-ultratech-gain-while-bse-drops-over-6"
+   }
+  },
+  {
+   "name": "Grasim Industries",
+   "symbol": "GRASIM",
+   "sector": "Cement / diversified",
+   "bias": "Upside bias",
+   "close": 3176.0,
+   "chg_pct": 2.14,
+   "why": [
+    "Rose 2.1% Wednesday alongside its cement arm UltraTech.",
+    "Holding-company play on cement, paints and renewables."
+   ],
+   "peers": "UltraTech, Aditya Birla Capital",
+   "peer_symbols": [
+    "ULTRACEMCO",
+    "ABCAPITAL"
+   ],
+   "nse_symbols": [
+    "GRASIM"
+   ],
+   "keywords": [
+    "Grasim",
+    "GRASIM"
+   ],
+   "value_alt": {
+    "alts": "UltraTech",
+    "reason": "Direct cement exposure.",
+    "source": "https://angelone.in/news/market-updates/top-gainers-and-losers-on-december-30-2026-power-grid-and-ultratech-gain-while-bse-drops-over-6"
    }
   },
   {
@@ -246,17 +275,17 @@
    "symbol": "SUNPHARMA",
    "sector": "Pharma",
    "bias": "Upside bias",
-   "close": 2167.5,
-   "chg_pct": 0.86,
+   "close": 2206.2,
+   "chg_pct": 1.79,
    "why": [
-    "Rose 0.9% Tuesday as pharma was the only sector to gain (+0.5%).",
+    "Rose 1.8% Wednesday after gaining Tuesday too.",
     "A record-low rupee lifts US earnings for exporters."
    ],
-   "peers": "Dr Reddy's, Lupin, Cipla",
+   "peers": "Lupin, Cipla, Zydus",
    "peer_symbols": [
-    "DRREDDY",
     "LUPIN",
-    "CIPLA"
+    "CIPLA",
+    "ZYDUSLIFE"
    ],
    "nse_symbols": [
     "SUNPHARMA"
@@ -268,36 +297,67 @@
    "value_alt": {
     "alts": "Lupin",
     "reason": "Similar US exposure; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+    "source": "https://angelone.in/news/market-updates/top-gainers-and-losers-on-december-30-2026-power-grid-and-ultratech-gain-while-bse-drops-over-6"
    }
   },
   {
-   "name": "InterGlobe Aviation (IndiGo)",
-   "symbol": "INDIGO",
-   "sector": "Airlines",
-   "bias": "Upside bias",
-   "close": null,
-   "chg_pct": null,
+   "name": "BSE Ltd",
+   "symbol": "BSE",
+   "sector": "Capital markets",
+   "bias": "Downside bias",
+   "close": 3966.0,
+   "chg_pct": -6.3,
    "why": [
-    "Brent fell 1.5% Tuesday to about $88.8 and eased again this morning as no new US-Cuba strikes were reported.",
-    "Was the top early Sensex gainer Tuesday and is on today's watch list; the weak rupee is still a cost risk."
+    "Worst Nifty stock Wednesday (-6.3%) on profit-booking in capital-market stocks.",
+    "Now just under Rs 4,000; weak retail sentiment can extend the fall."
    ],
-   "peers": "SpiceJet (suspended)",
+   "peers": "CDSL, Angel One, MCX",
    "peer_symbols": [
-    "SPICEJET"
+    "CDSL",
+    "ANGELONE",
+    "MCX"
    ],
    "nse_symbols": [
-    "INDIGO"
+    "BSE"
    ],
    "keywords": [
-    "IndiGo",
-    "InterGlobe",
-    "INDIGO"
+    "BSE",
+    "BSE Ltd"
    ],
    "value_alt": {
-    "alts": "None",
-    "reason": "Only listed large airline.",
-    "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/"
+    "alts": "CDSL",
+    "reason": "Steadier depository business; not re-verified.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
+   }
+  },
+  {
+   "name": "Shriram Finance",
+   "symbol": "SHRIRAMFIN",
+   "sector": "NBFC",
+   "bias": "Downside bias",
+   "close": 818.0,
+   "chg_pct": -4.06,
+   "why": [
+    "Fell 4.1% Wednesday after a report of rising gold and commercial-vehicle loan delinquencies.",
+    "Hawkish Fed minutes and high yields add funding-cost worries."
+   ],
+   "peers": "Cholamandalam, M and M Finance, Muthoot",
+   "peer_symbols": [
+    "CHOLAFIN",
+    "M&MFIN",
+    "MUTHOOTFIN"
+   ],
+   "nse_symbols": [
+    "SHRIRAMFIN"
+   ],
+   "keywords": [
+    "Shriram Finance",
+    "SHRIRAMFIN"
+   ],
+   "value_alt": {
+    "alts": "Cholamandalam",
+    "reason": "Stronger recent trend; not re-verified.",
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
    }
   },
   {
@@ -305,11 +365,11 @@
    "symbol": "TATACONSUM",
    "sector": "FMCG",
    "bias": "Downside bias",
-   "close": 1095.8,
-   "chg_pct": -2.58,
+   "close": 1057.2,
+   "chg_pct": -3.52,
    "why": [
-    "Fell 2.6% Tuesday after saying December-quarter margins will not expand, against earlier guidance of 50 to 70 bp.",
-    "Raw material and brand spending are the pressures; sales stay steady."
+    "Fell another 3.5% Wednesday, a day after saying December-quarter margins will not expand.",
+    "FMCG fell 1.8%; three straight days on the losers list."
    ],
    "peers": "HUL, Nestle India, Britannia",
    "peer_symbols": [
@@ -327,68 +387,7 @@
    "value_alt": {
     "alts": "None",
     "reason": "Wait for FMCG to stabilise.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
-   }
-  },
-  {
-   "name": "Bharat Electronics",
-   "symbol": "BEL",
-   "sector": "Defence",
-   "bias": "Downside bias",
-   "close": 400.0,
-   "chg_pct": -3.33,
-   "why": [
-    "Worst Nifty stock Tuesday (-3.3%) as defence fell 2%.",
-    "Now at Rs 400, a round-number test; the Sagar Defence IPO listing today may draw money."
-   ],
-   "peers": "HAL, BEML, Bharat Dynamics",
-   "peer_symbols": [
-    "HAL",
-    "BEML",
-    "BDL"
-   ],
-   "nse_symbols": [
-    "BEL"
-   ],
-   "keywords": [
-    "Bharat Electronics",
-    "BEL"
-   ],
-   "value_alt": {
-    "alts": "HAL",
-    "reason": "Direct Tejas beneficiary.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
-   }
-  },
-  {
-   "name": "State Bank of India",
-   "symbol": "SBIN",
-   "sector": "PSU bank",
-   "bias": "Downside bias",
-   "close": 1085.1,
-   "chg_pct": -1.52,
-   "why": [
-    "Fell 1.5% Tuesday as PSU banks dropped 1.5% and Bank Nifty fell 0.9%.",
-    "US 10-year yield above 5.1% and a possible January Fed hike weigh on banks."
-   ],
-   "peers": "Bank of Baroda, Canara Bank, PNB",
-   "peer_symbols": [
-    "BANKBARODA",
-    "CANBK",
-    "PNB"
-   ],
-   "nse_symbols": [
-    "SBIN"
-   ],
-   "keywords": [
-    "SBI",
-    "State Bank",
-    "SBIN"
-   ],
-   "value_alt": {
-    "alts": "Bank of Baroda",
-    "reason": "Lower valuation; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
    }
   },
   {
@@ -396,11 +395,11 @@
    "symbol": "HINDALCO",
    "sector": "Metals",
    "bias": "Downside bias",
-   "close": 901.7,
-   "chg_pct": -1.78,
+   "close": 875.05,
+   "chg_pct": -2.96,
    "why": [
-    "Fell 1.8% Tuesday, among the top Nifty losers.",
-    "A record-high dollar caps metal prices."
+    "Fell 3% Wednesday as metals were the worst sector (-2.2%).",
+    "Strong dollar and hawkish Fed weigh on metal prices."
    ],
    "peers": "Vedanta, Nalco, JSW Steel",
    "peer_symbols": [
@@ -418,95 +417,7 @@
    "value_alt": {
     "alts": "Nalco",
     "reason": "Cheaper aluminium play; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
-   }
-  },
-  {
-   "name": "JSW Steel",
-   "symbol": "JSWSTEEL",
-   "sector": "Steel",
-   "bias": "Either side",
-   "close": 1318.9,
-   "chg_pct": 0.69,
-   "why": [
-    "Rose 0.7% Tuesday while Hindalco fell.",
-    "The strong dollar is a headwind; trade with the market."
-   ],
-   "peers": "Tata Steel, SAIL",
-   "peer_symbols": [
-    "TATASTEEL",
-    "SAIL"
-   ],
-   "nse_symbols": [
-    "JSWSTEEL"
-   ],
-   "keywords": [
-    "JSW Steel",
-    "JSWSTEEL"
-   ],
-   "value_alt": {
-    "alts": "Tata Steel",
-    "reason": "Larger peer; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
-   }
-  },
-  {
-   "name": "Bharti Airtel",
-   "symbol": "BHARTIARTL",
-   "sector": "Telecom",
-   "bias": "Either side",
-   "close": 1954.0,
-   "chg_pct": 0.39,
-   "why": [
-    "Up 0.4% Tuesday after last week's fall.",
-    "Heavyweight; moves with FII flows."
-   ],
-   "peers": "Vodafone Idea, Indus Towers",
-   "peer_symbols": [
-    "IDEA",
-    "INDUSTOWER"
-   ],
-   "nse_symbols": [
-    "BHARTIARTL"
-   ],
-   "keywords": [
-    "Bharti Airtel",
-    "Airtel",
-    "BHARTIARTL"
-   ],
-   "value_alt": {
-    "alts": "Indus Towers",
-    "reason": "Lower-valuation tower business; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
-   }
-  },
-  {
-   "name": "Cipla",
-   "symbol": "CIPLA",
-   "sector": "Pharma",
-   "bias": "Either side",
-   "close": 1513.0,
-   "chg_pct": -1.68,
-   "why": [
-    "Fell 1.7% Tuesday even as pharma rose.",
-    "The weak rupee supports exporters, so a rebound is possible."
-   ],
-   "peers": "Sun Pharma, Lupin",
-   "peer_symbols": [
-    "SUNPHARMA",
-    "LUPIN"
-   ],
-   "nse_symbols": [
-    "CIPLA"
-   ],
-   "keywords": [
-    "Cipla",
-    "CIPLA"
-   ],
-   "value_alt": {
-    "alts": "Sun Pharma",
-    "reason": "Sector leader Tuesday.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+    "source": "https://angelone.in/news/market-updates/top-gainers-and-losers-on-december-30-2026-power-grid-and-ultratech-gain-while-bse-drops-over-6"
    }
   },
   {
@@ -514,11 +425,11 @@
    "symbol": "YESBANK",
    "sector": "Private bank",
    "bias": "Either side",
-   "close": null,
-   "chg_pct": null,
+   "close": 22.02,
+   "chg_pct": 3.82,
    "why": [
-    "Board meets today on fundraising, after Monday's 7.7% jump on SMBC stake hopes.",
-    "The terms decide the move: a premium deal helps, heavy dilution hurts."
+    "Rose 3.8% Wednesday after the board approved a large capital infusion by SMBC (subject to approvals).",
+    "Reports differ on the deal size; dilution at Rs 22.10 per share caps the upside."
    ],
    "peers": "IDFC First Bank, RBL Bank",
    "peer_symbols": [
@@ -536,7 +447,95 @@
    "value_alt": {
     "alts": "IDFC First Bank",
     "reason": "Similar turnaround story; not re-verified.",
-    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-29-december-2026.html"
+    "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
+   }
+  },
+  {
+   "name": "Bajaj Finance",
+   "symbol": "BAJFINANCE",
+   "sector": "NBFC",
+   "bias": "Either side",
+   "close": 1115.4,
+   "chg_pct": 2.3,
+   "why": [
+    "Rose 2.3% Wednesday while financials fell 1.5%.",
+    "Hawkish Fed minutes could cap NBFCs today."
+   ],
+   "peers": "Shriram Finance, Cholamandalam",
+   "peer_symbols": [
+    "SHRIRAMFIN",
+    "CHOLAFIN"
+   ],
+   "nse_symbols": [
+    "BAJFINANCE"
+   ],
+   "keywords": [
+    "Bajaj Finance",
+    "BAJFINANCE"
+   ],
+   "value_alt": {
+    "alts": "Bajaj Finserv",
+    "reason": "Holding company; not re-verified.",
+    "source": "https://angelone.in/news/market-updates/top-gainers-and-losers-on-december-30-2026-power-grid-and-ultratech-gain-while-bse-drops-over-6"
+   }
+  },
+  {
+   "name": "Oil and Natural Gas Corporation",
+   "symbol": "ONGC",
+   "sector": "Oil and gas",
+   "bias": "Either side",
+   "close": null,
+   "chg_pct": null,
+   "why": [
+    "Oil and gas was one of only two rising sectors Wednesday (+0.3%).",
+    "Brent swung from a 4% fall to a 1.4% rise after a sixth tanker attack near Hormuz."
+   ],
+   "peers": "Oil India, Reliance",
+   "peer_symbols": [
+    "OIL",
+    "RELIANCE"
+   ],
+   "nse_symbols": [
+    "ONGC"
+   ],
+   "keywords": [
+    "ONGC",
+    "Oil India"
+   ],
+   "value_alt": {
+    "alts": "Oil India",
+    "reason": "Smaller upstream peer; not re-verified.",
+    "source": "https://upstox.com/news/market-news/stocks/gift-nifty-futures-signal-positive-open-for-final-day-of-2026-on-dec-31-amid-a-4-4-pullback-in-crude-oil-prices/article-205850/"
+   }
+  },
+  {
+   "name": "Dr Reddy's Laboratories",
+   "symbol": "DRREDDY",
+   "sector": "Pharma",
+   "bias": "Either side",
+   "close": 1324.9,
+   "chg_pct": -2.44,
+   "why": [
+    "Fell 2.4% Wednesday, giving back Monday's gain, while Sun Pharma rose.",
+    "The record-low rupee supports exporters; a rebound is possible."
+   ],
+   "peers": "Sun Pharma, Cipla, Lupin",
+   "peer_symbols": [
+    "SUNPHARMA",
+    "CIPLA",
+    "LUPIN"
+   ],
+   "nse_symbols": [
+    "DRREDDY"
+   ],
+   "keywords": [
+    "Dr Reddy's",
+    "DRREDDY"
+   ],
+   "value_alt": {
+    "alts": "Sun Pharma",
+    "reason": "Sector leader this week.",
+    "source": "https://angelone.in/news/market-updates/top-gainers-and-losers-on-december-30-2026-power-grid-and-ultratech-gain-while-bse-drops-over-6"
    }
   }
  ],
@@ -572,14 +571,14 @@
   {
    "key": "brent",
    "name": "Brent crude",
-   "price": 88.68,
+   "price": 86.74,
    "unit": "$/bbl",
-   "chg_pct": -0.77,
+   "chg_pct": 1.4,
    "bias": "Either side",
-   "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/",
+   "source": "https://upstox.com/news/market-news/stocks/gift-nifty-futures-signal-positive-open-for-final-day-of-2026-on-dec-31-amid-a-4-4-pullback-in-crude-oil-prices/article-205850/",
    "why": [
-    "Eased to about $88.7 as no new US-Cuba strikes were reported.",
-    "Any fresh attack could lift it again."
+    "Fell 4.2% Wednesday on a big US inventory build, then rose 1.4% after a sixth tanker attack near Hormuz.",
+    "Trump may meet his security team on resuming operations against Iran."
    ],
    "related": "ONGC, Oil India (gain); BPCL, HPCL, IOC, IndiGo, paints, tyres (lose)"
   },
@@ -615,50 +614,50 @@
  "events": [
   [
    "Before 9:15 AM",
-   "Higher open signalled; four IPOs list (Sagar Defence, Krishna Buildspace, Supreet Chemicals, NDR InvIT)."
-  ],
-  [
-   "Wednesday",
-   "Yes Bank board meets on fundraising; Nifty index changes and passive rebalancing."
+   "Higher open signalled; Fed minutes leaned hawkish; Japan and Korea closed."
   ],
   [
    "Thursday 31 Dec",
-   "Last session of 2026; US Fed minutes at 12:30 AM IST."
+   "Last trading day of 2026; India November fiscal deficit data; IRCTC dividend record-date cutoff."
   ],
   [
-   "1-2 Jan",
-   "December auto sales; US AI chip export law takes effect 2 Jan; TCS results 12 Jan."
+   "Friday 1 Jan",
+   "NSE open, US closed; December auto sales; EU ban on Russian LNG starts."
+  ],
+  [
+   "2-12 Jan",
+   "US chip export law from 2 Jan; Nifty weekly expiry 5 Jan; TCS results 12 Jan."
   ]
  ],
  "rbi_map": [
   [
-   "Rupee at record low near 93.57, DXY 106.8",
+   "Fed minutes: more aggressive hikes possible in 2027",
+   "Exporters",
+   "NBFCs, banks, realty"
+  ],
+  [
+   "Rupee record low 93.67; RBI lets refiners buy dollars in the market",
    "IT and pharma exporters",
    "Importers, oil marketers, airlines"
   ],
   [
-   "US 10-year yield above 5.1%",
-   "Exporters",
-   "NBFCs, PSU banks, realty"
-  ],
-  [
-   "Brent eased to about $88.7",
-   "Airlines, paints, oil marketers",
-   "ONGC, Oil India"
+   "Tanker attacks near Hormuz; Brent about $86.7",
+   "ONGC, Oil India",
+   "Airlines, paints, oil marketers"
   ]
  ],
  "strategies": {
-  "Trending up (Nifty above 25,400)": [
-   "Ride the gap-up in retail, autos and pharma; book before Thursday's Fed minutes."
+  "Trending up (Nifty above 25,300)": [
+   "Year-end gap-up: ride utilities, cement and pharma; book before the close."
   ],
-  "Trending down (Nifty below 25,140)": [
-   "Sell rallies in PSU banks, defence and Tata Consumer with stops above Tuesday's highs."
+  "Trending down (Nifty below 25,027)": [
+   "Sell rallies in NBFCs, metals and capital-market stocks with stops above Wednesday's highs."
   ],
-  "Sideways (25,140-25,400)": [
-   "Range trades; pair long Sun Pharma / short Tata Consumer fits Tuesday."
+  "Sideways (25,027-25,300)": [
+   "Range trades; pair long Power Grid / short Shriram Finance fits this week."
   ],
   "Volatile / whipsaw": [
-   "Index rebalancing and IPO listings today: small size, wait for the first 30 minutes."
+   "Last day of the year and thin trade: small size, no overnight risk into 1 Jan."
   ]
  },
  "context": {
@@ -670,10 +669,10 @@
    "India-US trade deal signed 14 Dec at the G20 (takes effect after the final text and Indian legal steps). India-Canada CEPA talks concluded. Proposal to make ABS mandatory on two-wheelers. Supreme Court order on bank pensions."
   ],
   "Flows": [
-   "29 Dec daily figures not yet found. NSDL: FIIs net bought about Rs 32,887 cr in December to 29 Dec (exchange cash data to 24 Dec showed FIIs -Rs 4,665 cr; the two measures differ)."
+   "30 Dec daily figures not yet found. NSDL: FIIs net bought about Rs 32,887 cr in December to 29 Dec (exchange cash data to 24 Dec showed FIIs -Rs 4,665 cr; the two measures differ)."
   ],
   "Results and calendar": [
-   "30 Dec: Yes Bank fundraising meeting, Nifty rebalancing, four IPO listings. 31 Dec: last session of 2026, Fed minutes. 1 Jan: auto sales. 2 Jan: US chip export law. 12 Jan: TCS results."
+   "31 Dec: last session of 2026, fiscal deficit data. 1 Jan: auto sales, US closed. 2 Jan: US chip export law. 5 Jan: weekly expiry. 12 Jan: TCS results."
   ]
  },
  "live": {
@@ -702,22 +701,22 @@
   {
    "factor": "Crude oil (Brent)",
    "ticker": "BZ=F",
-   "snapshot": "About $88.7, easing",
-   "reading": "Easing",
+   "snapshot": "About $86.7 after a 4% fall and a rebound on Hormuz tanker attacks",
+   "reading": "Volatile",
    "impact": "India imports about 85% of its oil. Higher crude widens the trade deficit, weakens the rupee, lifts inflation (which makes RBI hikes likelier) and squeezes margins of fuel users. Analysts commonly estimate each $10/bbl rise adds roughly 0.3–0.4 percentage points to CPI.",
    "winners": "ONGC, Oil India, Reliance (export-duty cut)",
    "losers": "BPCL, HPCL, IOC, IndiGo, Asian Paints, Berger, tyre makers, chemicals",
-   "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/"
+   "source": "https://upstox.com/news/market-news/stocks/gift-nifty-futures-signal-positive-open-for-final-day-of-2026-on-dec-31-amid-a-4-4-pullback-in-crude-oil-prices/article-205850/"
   },
   {
    "factor": "Dollar index (DXY)",
    "ticker": "DX-Y.NYB",
-   "snapshot": "106.81, up 2.6% in a month; rupee at a record low of 93.57",
+   "snapshot": "Dollar firm; rupee at a record low of 93.67, set for a ninth yearly fall",
    "reading": "Strong",
    "impact": "A strong dollar pulls foreign money out of emerging markets (FIIs sold ₹1,096 cr Thursday) and pushes the rupee down. That helps exporters' earnings but hurts importers and companies with dollar debt.",
    "winners": "IT services (Infosys, TCS, Cyient), pharma exporters (Dr. Reddy's, Sun Pharma), textiles",
    "losers": "Oil marketers, airlines, electronics importers (Dixon), firms with foreign-currency loans",
-   "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/"
+   "source": "https://www.marketcalls.in/futures-and-options/post-market-report-30-december-2026.html"
   },
   {
    "factor": "Gold",
@@ -752,12 +751,12 @@
   {
    "factor": "US market",
    "ticker": "^GSPC",
-   "snapshot": "29 Dec: Dow 50,455 (-0.05%), S and P 500 7,393 (-0.3%), Nasdaq 100 27,755 (-0.6%); all Magnificent 7 fell. US 10-year yield above 5.1%.",
-   "reading": "Slightly weaker",
-   "impact": "Mild drag, but GIFT Nifty still points higher.",
+   "snapshot": "30 Dec: Dow 49,962 (-1.0%), S and P 500 7,331 (-0.8%), Nasdaq 100 27,555 (-0.7%); Fed minutes showed members weighing more aggressive hikes in 2027.",
+   "reading": "Falling",
+   "impact": "Hawkish signal; caps any rally in financials.",
    "winners": "Exporters",
-   "losers": "Tech, rate-sensitive stocks",
-   "source": "https://upstox.com/news/market-news/stocks/strong-day-ahead-for-indian-stocks-gift-nifty-futures-signal-positive-opening-on-dec-30-5-things-to-know-today/article-205787/"
+   "losers": "Rate-sensitive stocks, NBFCs",
+   "source": "https://upstox.com/news/market-news/stocks/gift-nifty-futures-signal-positive-open-for-final-day-of-2026-on-dec-31-amid-a-4-4-pullback-in-crude-oil-prices/article-205850/"
   },
   {
    "factor": "European market",
